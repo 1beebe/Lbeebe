@@ -96,6 +96,7 @@ Ligaya writes for SMB owners and ops leads with practical questions about AI: ho
 - [Who should own AI adoption at a small company?](https://lbeebe.com/blog/who-should-own-ai-adoption-at-a-small-company/): The person who answers for the budget should own it. Pick one workflow, put a number on it, and check it after 30 days.
 - [How can a small business in Southwest Florida get its team trained on AI?](https://lbeebe.com/blog/how-can-a-small-business-in-southwest-florida-get-its-team-trained-on-ai/): Start with free local sessions from Fort Myers to Tampa Bay, see whether a state grant can cover part of a trainer, and practice on your own work.
 - [How do you roll out AI to non-technical employees?](https://lbeebe.com/blog/how-do-you-roll-out-ai-to-non-technical-employees/): Start with one team's real work, get managers using it in the open, write the rules down, and measure the work instead of the logins.
+- [How do you decide which AI pilots to scale and which to kill?](https://lbeebe.com/blog/how-do-you-decide-which-ai-pilots-to-scale-and-which-to-kill/): Judge each pilot on two things: whether its value is proven against a baseline, and what it takes to keep running. Then scale it, fix it, give it a deadline, or stop it.
 - [Editorial standards](https://lbeebe.com/editorial-standards/): How the blog is made. Ligaya Beebe is the named editor; nothing publishes itself.
 
 ## Contact
