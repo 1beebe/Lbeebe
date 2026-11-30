@@ -283,7 +283,9 @@ p { max-width: 62ch; text-wrap: pretty; }
 .post .card img { width: 100%; height: auto; border: 2px solid var(--ink); }
 .post .made { background: var(--white-2); padding: 1rem 1.25rem; font-size: var(--step-small); color: var(--ink-soft); border-left: 4px solid var(--accent); }
 .post .made a { color: var(--ink); }
-.post .answer { font-size: var(--step-lead); line-height: 1.4; margin-top: 2rem; }
+.post .answer { margin-top: 2rem; }
+.post .answer > p { font-size: var(--step-lead); line-height: 1.4; margin: 0; }
+.post .answer ul { margin-top: .75rem; }
 .post .tldr { background: var(--sun); padding: 1.25rem 1.5rem 1.5rem; margin-top: 2rem; }
 .post .tldr .tldr-h { margin: 0 0 .6rem; font-family: var(--font-display); text-transform: uppercase; font-size: 1.75rem; line-height: 1; }
 .post ul, .post ol { padding-left: 1.4rem; max-width: 62ch; }
@@ -341,7 +343,16 @@ p { max-width: 62ch; text-wrap: pretty; }
 <figure class="card"><img src="/blog/how-do-you-decide-which-ai-pilots-to-scale-and-which-to-kill/og.png" width="1200" height="630" alt="How do you decide which AI pilots to scale and which to kill?"></figure>
 <p class="made"><strong>How this post was made:</strong> a site bot drafted this from Gartner&#x27;s press releases on abandoned AI projects and AI portfolios, McKinsey&#x27;s 2026 State of AI survey, BCG&#x27;s 2026 AI at Work survey, OpenAI Academy&#x27;s rollout guides, and ASQ&#x27;s description of the impact-effort matrix, then ran revision passes. Ligaya Beebe reviewed and approved it before it went live. <a href="/editorial-standards/">Nothing on this blog publishes itself.</a></p>
 
-<p class="answer"><strong>The short answer:</strong> ask two questions about every pilot. Has it proved its value against a number you measured before it started? And what will it take, in money, time and attention, to keep it running? Proven and cheap to run: scale it. Proven but costly: fix it or rethink it. Not proven but cheap: keep testing, with a deadline. Not proven and costly: stop. Gartner's forecasts for abandoned and canceled AI projects name the same failure points: rising costs, unclear business value, and weak risk controls.</p>
+<div class="answer">
+<p><strong>The short answer:</strong> ask two questions about every pilot: has it proved its value against a number you measured before it started, and what will it take, in money, time and attention, to keep it running?</p>
+<ul>
+<li>Proven and cheap to run: scale it.</li>
+<li>Proven but costly: fix it or rethink it.</li>
+<li>Not proven but cheap: keep testing, with a deadline.</li>
+<li>Not proven and costly: stop.</li>
+<li>Gartner's forecasts for abandoned and canceled AI projects name the same failure points: rising costs, unclear business value, and weak risk controls.</li>
+</ul>
+</div>
 
 <div class="tldr">
 <p class="tldr-h"><strong>TL;DR</strong></p>
