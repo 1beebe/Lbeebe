@@ -209,6 +209,60 @@ p { max-width: 62ch; text-wrap: pretty; }
 .video-preview .play svg { width: 1.35rem; height: 1.35rem; margin-left: .12rem; fill: var(--ink); }
 .video-preview:hover .play { background: var(--sun); }
 .video-preview:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+body.lb-open { overflow: hidden; }
+.lb-trigger { cursor: pointer; }
+.lb-trigger:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.lightbox {
+  position: fixed; inset: 0; z-index: 80;
+  background: rgba(21, 19, 15, .92);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: .75rem;
+  padding: max(1rem, env(safe-area-inset-top)) clamp(1rem, 3vw, 2rem) max(1.25rem, env(safe-area-inset-bottom));
+  color: var(--paper);
+}
+.lightbox[hidden] { display: none; }
+.lb-toolbar { display: flex; justify-content: flex-end; }
+.lb-close {
+  min-width: 2.75rem; min-height: 2.75rem;
+  padding: .4rem .7rem;
+  border: 2px solid var(--paper);
+  background: var(--accent);
+  color: var(--ink);
+  font: inherit; font-weight: 600;
+  box-shadow: 3px 4px 0 var(--ink);
+}
+.lb-close:hover { background: var(--sun); }
+.lb-stage {
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+.lb-stage img, .lb-stage svg, .lb-stage iframe {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto; height: auto;
+  background: #fbfaf6;
+}
+.lb-stage iframe {
+  width: min(100%, 56rem);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: min(70vh, 100%);
+  border: 0;
+  background: #000;
+}
+.lb-stage svg { width: min(100%, 52rem); background-color: #fbfaf6; background-image: linear-gradient(rgba(10,10,10,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(10,10,10,.055) 1px, transparent 1px); background-size: 18px 18px; }
+.lb-stage img { border: 2px solid var(--paper); }
+.lb-meta { max-width: 62rem; margin: 0 auto; width: 100%; }
+.lb-caption, .lb-alt { margin: 0; color: var(--paper); font-size: var(--step-small); max-width: 62ch; }
+.lb-alt { margin-top: .35rem; color: var(--paper-soft); }
+.lb-fallback { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .2rem; color: var(--sun); font-weight: 600; }
+.lb-fallback[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .lightbox { transition: none; }
+}
 @media (max-width: 1000px) {
   .jump ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cs-sum { grid-template-columns: 7.5rem minmax(0, 1fr); }
@@ -356,18 +410,18 @@ p { max-width: 62ch; text-wrap: pretty; }
     <span class="cs-title">
       <span class="cs-kicker hand">Articulate Rise · 14-module program · 2026</span>
       <h2 class="display" id="rise-h">Instructor training in Articulate Rise</h2>
-      <span class="cs-dek">Interactive modules for instructors of adult learners, built faster, with the source text left as written.</span>
+      <span class="cs-dek">The client’s content, built into interactive Rise modules for instructors of adult learners.</span>
     </span>
     <span class="cs-head-stat"><strong class="display">6.87 → 4.48</strong><span>hours to build a module</span></span>
     <span class="cs-toggle hand" aria-hidden="true"><span class="t-open">Read it</span><span class="t-close">Fold it up</span></span>
   </summary>
   <div class="cs-body">
-<section class="part"><h3>Audience and problem</h3><ul class="ticks"><li>Instructors of adult learners, in a fourteen-module training program</li><li>Each module is a Rise course that follows the same four-part pattern, so instructors know what to expect</li><li>One part is a source chapter whose wording has to stay as written</li><li>The challenge: consistent, interactive modules at a pace the program could afford</li></ul></section><section class="part"><h3>My role</h3><p>Instructional designer and developer on a subcontract.</p><ul class="ticks"><li>I built three modules through review, including the opening practice, the formatted source chapter, the group practice, and the questions that take the ideas back to the instructor’s own work.</li></ul></section><section class="part"><h3>Design decisions and why</h3><ul class="ticks"><li><b>The opening chapter does the most interactive work:</b> instructors draw on what they already know before they read. Adults learn by connecting new ideas to experience.</li><li><b>The source chapter stays as written:</b> it keeps the author’s words exactly and does its work through formatting, so it’s easy to scan. I did not rewrite it.</li><li><b>A coding agent drafts the whole module first:</b> Claude Code “lets me focus on instructional design decisions rather than copy-pasting,” and gives me a bird’s eye view of the whole module.</li><li><b>Consistency from that view:</b> formatting and photo choices stay consistent across chapters.</li><li><b>Custom blocks when Rise has no native way to do the practice I wanted:</b> a coding agent builds them.</li></ul></section><section class="part part-wide"><h3>What it looks like</h3><div class="fig-row">
+<section class="part"><h3>Audience and problem</h3><ul class="ticks"><li>Instructors of adult learners, in a fourteen-module training program</li><li>Each module had to follow the same four-part pattern already set for the program</li><li>One part is a source chapter whose wording has to stay as written</li><li>The challenge: consistent, interactive modules at a pace the program could afford</li></ul></section><section class="part"><h3>My role</h3><p>Rise developer on a subcontract.</p><ul class="ticks"><li>The client provided all of the content. I built three modules in Articulate Rise: the formatting, the interactions, the custom blocks, and an AI-assisted build workflow.</li></ul></section><section class="part"><h3>How I built it</h3><ul class="ticks"><li><b>The source chapter stays as written:</b> the client’s wording stays exactly as provided, and I did the work through formatting, so it is easy to scan.</li><li><b>A coding agent drafts the whole module first:</b> Claude Code “lets me focus on instructional design decisions rather than copy-pasting,” and gives me a bird’s eye view of the whole module.</li><li><b>Consistency from that view:</b> formatting and photo choices stay consistent across chapters.</li><li><b>Custom blocks when Rise has no native way to present part of the client’s content:</b> a coding agent builds them.</li></ul></section><section class="part part-wide"><h3>What it looks like</h3><div class="fig-row">
 <figure class="cs-fig">
-<p><a class="btn btn-dark" href="/portfolio/samples/practice-module/">Try a recreation of a custom practice block</a></p>
-<figcaption>A recreation of a custom block I built because Rise had no native way to do this practice. The interaction is mine. The example wording is original placeholder text I wrote for this portfolio.</figcaption>
+<p><a class="btn btn-dark" href="/portfolio/samples/practice-module/">Open the recreated practice block</a></p>
+<figcaption>A recreation of a custom block I built in Rise to present client-provided content. The example wording is original placeholder text I wrote for this portfolio.</figcaption>
 </figure>
-<figure class="cs-fig"><div class="graph fig-art"><svg class="doodle" viewBox="0 0 420 300" role="img" aria-label="The build workflow in four steps: the source chapter, kept as written; Claude Code drafts the whole module; I make the design calls, the highlighted step; then it is built in Rise">
+<figure class="cs-fig"><div class="graph fig-art"><svg class="doodle" viewBox="0 0 420 300" role="img" aria-label="The build workflow in four steps: the source chapter, kept as written; Claude Code drafts the whole module; I finish the build, the highlighted step; then it is built in Rise">
 <rect class="w-paper" x="24" y="20" width="168" height="110"/><rect class="pen" x="24" y="20" width="168" height="110"/>
 <text x="108" y="50" text-anchor="middle" font-size="19">1 Source chapter</text>
 <path class="pen thin" d="M48 70 h120 M48 86 h108 M48 102 h116"/>
@@ -375,7 +429,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 <text x="312" y="50" text-anchor="middle" font-size="21">2 Claude Code</text><text x="312" y="74" text-anchor="middle" font-size="21">drafts it all</text>
 <path class="pen thin" d="M262 94 h20 v18 h-20 z M292 94 h20 v18 h-20 z M322 94 h20 v18 h-20 z M352 94 h12 v18 h-12"/>
 <rect class="w-sun" x="24" y="170" width="168" height="110"/><rect class="pen" x="24" y="170" width="168" height="110"/>
-<text x="108" y="200" text-anchor="middle" font-size="21">3 I make the</text><text x="108" y="224" text-anchor="middle" font-size="21">design calls</text>
+<text x="108" y="200" text-anchor="middle" font-size="21">3 I finish</text><text x="108" y="224" text-anchor="middle" font-size="21">the build</text>
 <path class="pen" d="M62 250 l8 8 l14 -18 M104 250 l8 8 l14 -18 M146 250 l8 8 l14 -18"/>
 <rect class="w-gulf" x="228" y="170" width="168" height="110"/><rect class="pen" x="228" y="170" width="168" height="110"/>
 <text x="312" y="200" text-anchor="middle" font-size="21">4 Built in Rise</text>
@@ -383,7 +437,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 <path class="pen" d="M194 75 h28 M214 68 l8 7 l-8 7"/>
 <path class="pen" d="M312 134 q0 18 -100 18 q-100 0 -104 10 M114 154 l-6 8 l9 3"/>
 <path class="pen" d="M194 225 h28 M214 218 l8 7 l-8 7"/>
-</svg></div><figcaption>The build workflow I use now. The highlighted step is where my time goes: the design calls. That is how build time per module went from 6.87 hours to 4.48 hours on my timesheet.</figcaption></figure>
+</svg></div><figcaption>The build workflow I use now. The highlighted step is where my time goes: finishing the draft, including formatting, interactions, and consistency. That is how build time per module went from 6.87 hours to 4.48 hours on my timesheet.</figcaption></figure>
 </div></section><section class="part"><h3>Evidence</h3><ul class="stats"><li><strong class="display">6.87 → 4.48</strong><span>hours to build a module, from my timesheet</span></li><li><strong class="display">About 35%</strong><span>less build time per module</span></li><li><strong class="display">3</strong><span>modules delivered for review</span></li></ul></section>
   </div>
 </details>
@@ -537,6 +591,19 @@ p { max-width: 62ch; text-wrap: pretty; }
   </ul>
 </footer>
 
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lb-caption">
+  <div class="lb-toolbar">
+    <button type="button" class="lb-close" aria-label="Close">Close</button>
+  </div>
+  <div class="lb-stage"></div>
+  <div class="lb-meta">
+    <p id="lb-caption" class="lb-caption"></p>
+    <p class="lb-alt" hidden></p>
+    <a class="lb-fallback tlink" hidden target="_blank" rel="noopener">Open the walkthrough on YouTube</a>
+  </div>
+</div>
+
 <script>
 // open the case study a link or address points at, and scroll to it
 (() => {
@@ -554,6 +621,146 @@ p { max-width: 62ch; text-wrap: pretty; }
   let was = [];
   window.addEventListener('beforeprint', () => { was = [...all()].map(d => d.open); all().forEach(d => d.open = true); });
   window.addEventListener('afterprint', () => all().forEach((d, i) => d.open = was[i]));
+})();
+
+// accessible lightbox for case images, screenshots, SVGs, and the Canvas walkthrough
+(() => {
+  const box = document.getElementById("lightbox");
+  if (!box) return;
+  const stage = box.querySelector(".lb-stage");
+  const captionEl = document.getElementById("lb-caption");
+  const altEl = box.querySelector(".lb-alt");
+  const fallback = box.querySelector(".lb-fallback");
+  const closeBtn = box.querySelector(".lb-close");
+  let lastFocus = null;
+
+  const focusables = () =>
+    [...box.querySelectorAll("button, [href], iframe")].filter((el) => !el.hasAttribute("hidden") && !el.disabled);
+
+  const setMeta = (caption, alt) => {
+    captionEl.textContent = caption || "";
+    const extra = alt && alt !== caption ? alt : "";
+    altEl.textContent = extra;
+    altEl.hidden = !extra;
+  };
+
+  const open = () => {
+    lastFocus = document.activeElement;
+    box.hidden = false;
+    document.body.classList.add("lb-open");
+    closeBtn.focus();
+  };
+
+  const close = () => {
+    stage.replaceChildren();
+    box.hidden = true;
+    document.body.classList.remove("lb-open");
+    fallback.hidden = true;
+    fallback.removeAttribute("href");
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+  };
+
+  const bindTrigger = (el, activate, label) => {
+    el.classList.add("lb-trigger");
+    if (el.tagName !== "A" && el.tagName !== "BUTTON") {
+      el.setAttribute("role", "button");
+      el.setAttribute("tabindex", "0");
+    }
+    el.setAttribute("aria-label", "View full screen. " + label);
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      activate();
+    });
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        activate();
+      }
+    });
+  };
+
+  document.querySelectorAll("figure.cs-fig").forEach((fig) => {
+    const video = fig.querySelector("a.video-preview");
+    const img = fig.querySelector(".fig-photo img");
+    const svgArt = fig.querySelector(".fig-art.graph");
+    const caption = (fig.querySelector("figcaption")?.textContent || "").trim();
+
+    if (video) {
+      const url = video.getAttribute("href");
+      const alt = img?.alt || "";
+      bindTrigger(video, () => {
+        stage.replaceChildren();
+        const id = (url.match(/(?:youtu\.be\/|v=)([A-Za-z0-9_-]{6,})/) || [])[1];
+        if (id) {
+          const iframe = document.createElement("iframe");
+          iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
+          iframe.title = "Canvas orientation walkthrough";
+          iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+          iframe.setAttribute("allowfullscreen", "");
+          iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+          stage.appendChild(iframe);
+        }
+        fallback.hidden = false;
+        fallback.href = url;
+        setMeta(caption, alt);
+        open();
+      }, alt || caption || "Canvas walkthrough");
+      return;
+    }
+
+    if (img) {
+      const trigger = img.closest(".fig-art") || img;
+      bindTrigger(trigger, () => {
+        stage.replaceChildren();
+        const copy = document.createElement("img");
+        copy.src = img.currentSrc || img.src;
+        copy.alt = img.alt || "";
+        stage.appendChild(copy);
+        fallback.hidden = true;
+        setMeta(caption, img.alt || "");
+        open();
+      }, img.alt || caption);
+      return;
+    }
+
+    if (svgArt) {
+      const svg = svgArt.querySelector("svg");
+      if (!svg) return;
+      const label = svg.getAttribute("aria-label") || caption;
+      bindTrigger(svgArt, () => {
+        stage.replaceChildren();
+        stage.appendChild(svg.cloneNode(true));
+        fallback.hidden = true;
+        setMeta(caption, label);
+        open();
+      }, label);
+    }
+  });
+
+  closeBtn.addEventListener("click", close);
+  box.addEventListener("click", (e) => {
+    if (e.target === box) close();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (box.hidden) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      close();
+    }
+    if (e.key === "Tab") {
+      const items = focusables();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
 })();
 </script>
 </body>
