@@ -305,12 +305,14 @@ a { color: var(--theme-dark); }
 /* Flashcards */
 .cards {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
+  width: 100%;
 }
 .flip {
+  display: block;
   width: 100%;
-  min-height: 14rem;
+  height: 14rem;
   border: 0;
   padding: 0;
   background: transparent;
@@ -320,8 +322,9 @@ a { color: var(--theme-dark); }
 }
 .flip-inner {
   position: relative;
+  display: block;
   width: 100%;
-  min-height: 14rem;
+  height: 100%;
   transform-style: preserve-3d;
   transition: transform .5s ease;
   border-radius: 6px;
@@ -332,9 +335,13 @@ a { color: var(--theme-dark); }
 .flip.is-flipped .flip-inner { transform: rotateY(180deg); }
 .face {
   position: absolute; inset: 0;
+  width: 100%;
+  height: 100%;
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   padding: 1.25rem 1.15rem;
   display: flex; flex-direction: column; justify-content: space-between;
+  box-sizing: border-box;
 }
 .face-back { transform: rotateY(180deg); background: var(--theme-tint); }
 .face .hint { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--theme-dark); }
