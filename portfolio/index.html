@@ -239,11 +239,18 @@ body.lb-open { overflow: hidden; }
   display: grid;
   place-items: center;
 }
-.lb-stage img, .lb-stage svg, .lb-stage iframe {
+.lb-stage img, .lb-stage svg, .lb-stage iframe, .lb-stage video {
   max-width: 100%;
   max-height: 100%;
   width: auto; height: auto;
   background: #fbfaf6;
+}
+.lb-stage video {
+  width: min(100%, 56rem);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: min(70vh, 100%);
+  background: #000;
 }
 .lb-stage iframe {
   width: min(100%, 56rem);
@@ -467,7 +474,17 @@ body.lb-open { overflow: hidden; }
     <span class="cs-toggle hand" aria-hidden="true"><span class="t-open">Read it</span><span class="t-close">Fold it up</span></span>
   </summary>
   <div class="cs-body">
-<section class="part"><h3>Audience and problem</h3><ul class="ticks"><li>Health teachers for middle school and grade 9</li><li>The client had a set of comics and an approved curriculum outline, and needed a way for a teacher to walk into a classroom and teach with them</li><li>For a district to adopt the material, it had to align to California’s required standards</li></ul></section><section class="part"><h3>My role</h3><p>Freelance curriculum designer.</p><ul class="ticks"><li>I turned the client’s comics into a five-session scope and sequence for grades 7 and 8.</li><li>I wrote lesson plans for grades 7, 8 and 9, with slide decks, student worksheets and Kahoot quizzes, all aligned to the approved outline.</li></ul></section><section class="part"><h3>Design decisions and why</h3><ul class="ticks"><li><b>Standards in every session:</b> each maps to the California Healthy Youth Act and the state’s Health Education Content Standards, because adoption depends on it.</li><li><b>One comic per session,</b> so the client’s content stays at the center.</li><li><b>Practice in every session:</b> values cards, an anonymous question box, jigsaw, a true or false game, role-play, exit tickets and a personal action plan, so students practice and teachers get quick checks for understanding.</li><li><b>An action table in every plan:</b> what the facilitator does beside what students do, so a teacher new to the topic can run the session as written.</li><li><b>Teacher-ready files a health teacher can use in class,</b> because that is how they actually work.</li></ul></section><section class="part"><h3>What it looks like</h3><figure class="cs-fig"><div class="graph fig-art"><svg class="doodle" viewBox="0 0 420 300" role="img" aria-label="One comic anchors one session: the lesson plan names the standard it meets, the activities around the comic, and an action table of what the facilitator does and what students do">
+<section class="part"><h3>Audience and problem</h3><ul class="ticks"><li>Health teachers for middle school and grade 9</li><li>The client had a set of comics and an approved curriculum outline, and needed a way for a teacher to walk into a classroom and teach with them</li><li>For a district to adopt the material, it had to align to California’s required standards</li></ul></section><section class="part"><h3>My role</h3><p>Freelance curriculum designer.</p><ul class="ticks"><li>I turned the client’s comics into a five-session scope and sequence for grades 7 and 8.</li><li>I wrote lesson plans for grades 7, 8 and 9, with slide decks, student worksheets and Kahoot quizzes, all aligned to the approved outline.</li></ul></section><section class="part"><h3>Design decisions and why</h3><ul class="ticks"><li><b>Standards in every session:</b> each maps to the California Healthy Youth Act and the state’s Health Education Content Standards, because adoption depends on it.</li><li><b>One comic per session,</b> so the client’s content stays at the center.</li><li><b>Practice in every session:</b> values cards, an anonymous question box, jigsaw, a true or false game, role-play, exit tickets and a personal action plan, so students practice and teachers get quick checks for understanding.</li><li><b>An action table in every plan:</b> what the facilitator does beside what students do, so a teacher new to the topic can run the session as written.</li><li><b>Teacher-ready files a health teacher can use in class,</b> because that is how they actually work.</li></ul></section><section class="part part-wide"><h3>What it looks like</h3>
+<div class="fig-row">
+<figure class="cs-fig">
+  <a class="video-preview fig-art fig-photo" href="/portfolio/consent/ongoing-consent-ver2.mp4" data-kind="mp4" target="_blank" rel="noopener">
+    <img src="/portfolio/consent/poster.jpg" width="1920" height="1080" alt="Two smiling stick-figure characters sharing a kiss, from an animated consent-education comics sequence I built in Canva." loading="lazy">
+    <span class="play" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><polygon points="6,3 18,10 6,17"/></svg></span>
+    <span class="sr-only">Play the animated sequence</span>
+  </a>
+  <figcaption>Animated sequence I built in Canva for a consent-education comics series.</figcaption>
+</figure>
+<figure class="cs-fig"><div class="graph fig-art"><svg class="doodle" viewBox="0 0 420 300" role="img" aria-label="One comic anchors one session: the lesson plan names the standard it meets, the activities around the comic, and an action table of what the facilitator does and what students do">
 <rect class="w-pink" x="20" y="40" width="110" height="110"/><rect class="pen" x="20" y="40" width="110" height="110"/>
 <circle class="pen thin" cx="56" cy="104" r="14"/><circle class="pen thin" cx="96" cy="104" r="14"/>
 <ellipse class="w-paper" cx="58" cy="66" rx="24" ry="12"/><ellipse class="pen thin" cx="58" cy="66" rx="24" ry="12"/>
@@ -484,7 +501,8 @@ body.lb-open { overflow: hidden; }
 <path class="pen thin" d="M292 176 v94 M200 202 h184"/>
 <text x="246" y="194" text-anchor="middle" font-size="14">facilitator</text><text x="338" y="194" text-anchor="middle" font-size="14">students</text>
 <path class="pen thin" d="M212 220 h64 M212 238 h52 M212 256 h60 M304 220 h66 M304 238 h50 M304 256 h58"/>
-</svg></div><figcaption>How one comic becomes one session: the standard it meets, the activities around it, and the action table that carries a teacher through it.</figcaption></figure></section><section class="part"><h3>Evidence</h3><p>There’s no learner data, so the evidence is scope and rigor.</p><ul class="stats"><li><strong class="display">2</strong><span>grade bands</span></li><li><strong class="display">5</strong><span>sessions</span></li><li><strong class="display">3</strong><span>grades of lesson plans</span></li><li><strong class="display">Every</strong><span>session aligned to the standards</span></li></ul></section>
+</svg></div><figcaption>How one comic becomes one session: the standard it meets, the activities around it, and the action table that carries a teacher through it.</figcaption></figure>
+</div></section><section class="part"><h3>Evidence</h3><p>There’s no learner data, so the evidence is scope and rigor.</p><ul class="stats"><li><strong class="display">2</strong><span>grade bands</span></li><li><strong class="display">5</strong><span>sessions</span></li><li><strong class="display">3</strong><span>grades of lesson plans</span></li><li><strong class="display">Every</strong><span>session aligned to the standards</span></li></ul></section>
   </div>
 </details>
 <details class="cs" id="bootcamp">
@@ -504,11 +522,16 @@ body.lb-open { overflow: hidden; }
     <span class="cs-toggle hand" aria-hidden="true"><span class="t-open">Read it</span><span class="t-close">Fold it up</span></span>
   </summary>
   <div class="cs-body">
-<section class="part"><h3>Audience and problem</h3><ul class="ticks"><li>Very beginner digital marketers learning to use AI in their daily work, with ChatGPT as the main platform</li><li>They needed to build real things</li><li>The course had to work for people who couldn’t attend live</li></ul></section><section class="part"><h3>My role</h3><p>Curriculum designer and builder.</p><ul class="ticks"><li>I designed the five-week second version.</li><li>I built the school on LearnWorlds, 50 units in 21 sections, and I’m now moving it to HighLevel.</li></ul></section><section class="part"><h3>Design decisions and why</h3><ul class="ticks"><li><b>Async stands on its own:</b> “somebody should be able to join the course and only be able to build everything from the asynchronous assets.”</li><li><b>The learner picks by hand:</b> the core repurposing exercise splits extracting ideas from generating content, and the learner chooses in between, so judgment stays with the person.</li><li><b>A portfolio by week five:</b> a course buddy saves each week’s work, so learners finish with something to show.</li><li><b>Evaluation from day one:</b> a survey, knowledge checks and a post-survey, organized by Kirkpatrick level.</li></ul></section><section class="part part-wide"><h3>What it looks like</h3><div class="fig-row">
+<section class="part"><h3>Audience and problem</h3><ul class="ticks"><li>Very beginner digital marketers learning to use AI in their daily work, with ChatGPT as the main platform</li><li>They needed to build real things</li><li>The course had to work for people who couldn’t attend live</li></ul></section><section class="part"><h3>My role</h3><p>Curriculum designer and builder.</p><ul class="ticks"><li>I designed the five-week second version.</li><li>I built the school on LearnWorlds, 50 units in 21 sections, and I’m now moving it to HighLevel.</li><li>Built a graded SCORM knowledge check with Claude Code and loaded it into LearnWorlds as the bootcamp’s final check (8 of 10 to pass).</li></ul></section><section class="part"><h3>Design decisions and why</h3><ul class="ticks"><li><b>Async stands on its own:</b> “somebody should be able to join the course and only be able to build everything from the asynchronous assets.”</li><li><b>The learner picks by hand:</b> the core repurposing exercise splits extracting ideas from generating content, and the learner chooses in between, so judgment stays with the person.</li><li><b>A portfolio by week five:</b> a course buddy saves each week’s work, so learners finish with something to show.</li><li><b>Evaluation from day one:</b> a survey, knowledge checks and a post-survey, organized by Kirkpatrick level.</li></ul></section><section class="part part-wide"><h3>What it looks like</h3><div class="fig-row">
 <figure class="cs-fig"><div class="fig-art fig-photo">
 <img src="/portfolio/bootcamp-voice-practice.jpg" width="1334" height="1002" alt="LearnWorlds unit titled Does It Actually Sound Like You, an async practice where learners compare their writing to an AI draft.">
 </div>
 <figcaption>A practice unit I built in LearnWorlds. Learners have AI write something, write the same thing themselves, and compare the two, so they can hear whether the output actually sounds like them.</figcaption>
+</figure>
+<figure class="cs-fig"><div class="fig-art fig-photo">
+<img src="/portfolio/bootcamp-scorm-knowledge-check.jpg" width="1324" height="984" alt="A graded knowledge check titled What Stuck From the Bootcamp, showing question 1 of 10 about how an LLM generates text, with a passing score of 8 of 10.">
+</div>
+<figcaption>The graded SCORM knowledge check, running in LearnWorlds.</figcaption>
 </figure>
 <figure class="cs-fig"><div class="graph fig-art"><svg class="doodle" viewBox="0 0 420 300" role="img" aria-label="The repurposing exercise: the learner's own content goes in, AI extracts ideas, the learner picks the ideas by hand, then AI generates content from only those, and each week's work goes into a portfolio">
 <rect class="w-paper" x="20" y="24" width="96" height="120"/><rect class="pen" x="20" y="24" width="96" height="120"/>
@@ -636,7 +659,7 @@ body.lb-open { overflow: hidden; }
   let lastFocus = null;
 
   const focusables = () =>
-    [...box.querySelectorAll("button, [href], iframe")].filter((el) => !el.hasAttribute("hidden") && !el.disabled);
+    [...box.querySelectorAll("button, [href], iframe, video")].filter((el) => !el.hasAttribute("hidden") && !el.disabled);
 
   const setMeta = (caption, alt) => {
     captionEl.textContent = caption || "";
@@ -653,11 +676,13 @@ body.lb-open { overflow: hidden; }
   };
 
   const close = () => {
+    stage.querySelectorAll("video").forEach((v) => { v.pause(); v.removeAttribute("src"); v.load(); });
     stage.replaceChildren();
     box.hidden = true;
     document.body.classList.remove("lb-open");
     fallback.hidden = true;
     fallback.removeAttribute("href");
+    fallback.textContent = "Open the walkthrough on YouTube";
     if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
   };
 
@@ -689,23 +714,45 @@ body.lb-open { overflow: hidden; }
     if (video) {
       const url = video.getAttribute("href");
       const alt = img?.alt || "";
+      const isMp4 = video.dataset.kind === "mp4" || /\.mp4(\?|$)/i.test(url || "");
       bindTrigger(video, () => {
         stage.replaceChildren();
-        const id = (url.match(/(?:youtu\.be\/|v=)([A-Za-z0-9_-]{6,})/) || [])[1];
-        if (id) {
-          const iframe = document.createElement("iframe");
-          iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
-          iframe.title = "Canvas orientation walkthrough";
-          iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
-          iframe.setAttribute("allowfullscreen", "");
-          iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-          stage.appendChild(iframe);
+        if (isMp4) {
+          const media = document.createElement("video");
+          media.src = url;
+          media.controls = true;
+          media.muted = true;
+          media.loop = true;
+          media.playsInline = true;
+          media.setAttribute("playsinline", "");
+          media.setAttribute("muted", "");
+          media.preload = "metadata";
+          media.poster = img?.currentSrc || img?.src || "";
+          media.title = caption || "Animated sequence";
+          stage.appendChild(media);
+          const play = media.play();
+          if (play && typeof play.catch === "function") play.catch(() => {});
+          fallback.hidden = false;
+          fallback.href = url;
+          fallback.textContent = "Open the animation in a new tab";
+        } else {
+          const id = (url.match(/(?:youtu\.be\/|v=)([A-Za-z0-9_-]{6,})/) || [])[1];
+          if (id) {
+            const iframe = document.createElement("iframe");
+            iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
+            iframe.title = "Canvas orientation walkthrough";
+            iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+            iframe.setAttribute("allowfullscreen", "");
+            iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+            stage.appendChild(iframe);
+          }
+          fallback.hidden = false;
+          fallback.href = url;
+          fallback.textContent = "Open the walkthrough on YouTube";
         }
-        fallback.hidden = false;
-        fallback.href = url;
         setMeta(caption, alt);
         open();
-      }, alt || caption || "Canvas walkthrough");
+      }, alt || caption || (isMp4 ? "Animated sequence" : "Canvas walkthrough"));
       return;
     }
 
