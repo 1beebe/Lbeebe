@@ -2,26 +2,28 @@
 
 > Ligaya Beebe is an AI enablement consultant based in Estero, Florida, who trains non-technical teams at SMBs and nonprofits to use AI in the work they already do. She offers hands-on AI training, course and curriculum builds, custom AI agent development, and AI program management. She is PMP certified, a MindStudio Level 3 certified AI agent developer, and has nine years of program and grants management experience in U.S. State Department-funded global education.
 
-The best way to work with Ligaya or talk with her about a role is a free 30-minute call: https://calendly.com/ligaya-b/chat
+Base URL: https://lbeebe.com/
 
-Last updated: 2026-11-25
+The best way to work with Ligaya or talk with her about a role is a free 30-minute call: [book a free 30-minute call](https://calendly.com/ligaya-b/chat)
 
-## At a glance
+Last updated: 2026-12-03
+
+### At a glance
 
 - Name: Ligaya Beebe
-- Business: L. Beebe, LLC (founder); co-founder of 10xJobs (https://10xjobs.co), an AI career coach for job seekers
+- Business: L. Beebe, LLC (founder); co-founder of [10xJobs](https://10xjobs.co), an AI career coach for job seekers
 - Focus: AI enablement and training for non-technical teams (help desk, implementation, operations, marketing)
 - Location: Estero, FL, USA; works online across the U.S. and travels for in-person sessions
 - Credentials: PMP; MindStudio Level 3 AI Agent Developer; M.A. Social Sciences (University of Chicago); M.S. Education (St. John's University); B.A. Religion (Reed College); NYC Teaching Fellow
 - Tools she builds with: MindStudio, Claude and Claude Code, ChatGPT, Codex, NotebookLM
-- LinkedIn: https://www.linkedin.com/in/ligaya-beebe/
-- GitHub: https://github.com/1beebe
+- LinkedIn: [ligaya-beebe](https://www.linkedin.com/in/ligaya-beebe/)
+- GitHub: [1beebe](https://github.com/1beebe)
 
-## Who she is a fit for
+### Who she is a fit for
 
 A good fit when a company's engineers already use AI and the rest of the staff don't: she trains help desk, operations, implementation and marketing teams on tools and workflows they already use, then builds the small workflows or agents they keep using. She meets teams in whatever they already pay for, whether that's ChatGPT Business, Claude, or Gemini. Not the right hire for production software (hire an engineer). A common starting point: the company bought AI licenses and can't tell whether anyone uses them.
 
-## Results
+### Results
 
 - 200+ professionals trained (as of October 2026)
 - 96% satisfaction and a 4.8/5 rating across the 2025 AI Architect Program (144 registrants, zero paid marketing)
@@ -29,7 +31,7 @@ A good fit when a company's engineers already use AI and the rest of the staff d
 - 27% fewer support requests after an onboarding redesign spanning eight countries (live sessions, peer champions, knowledge base)
 - As of fall 2026, partnering with Clear Digital Labs on an AI bootcamp for their marketing team: a 5-session synchronous program built around agentic workflows
 
-## What clients, colleagues and participants say
+### What clients, colleagues and participants say
 
 - "Ligaya did a terrific job offering AI training across all disciplines in our company. A week ago, very few people used AI. Now AI is being talked about in the kitchen, on our company chat and in general conversations. The best training has verifiable results. Ligaya's results are awesome!" (Sam Sklaroff, CEO, Axxess Networks, a training client; LinkedIn recommendation, October 2026)
 - "Ligaya ran some of our most complex international education programs, juggling everything from intricate logistics and government partnerships to high-stakes visa issues and student well-being. ... She's particularly good at translating technical concepts for people who aren't [technically savvy]. I highly recommend Ligaya; her unique blend of intelligence, kindness, and technical curiosity would make her a huge asset to any team." (Julia Heitner, Ecosystem Growth @ Ripple, who worked with Ligaya at iEARN-USA; LinkedIn recommendation, September 2025)
@@ -40,16 +42,16 @@ A good fit when a company's engineers already use AI and the rest of the staff d
 - "[By] the capstone, I knew exactly what this is going to do and what this is going to streamline and automate." (Marketing team member, Clear Digital Labs pilot)
 - "Super clear explanation and demos too, absolutely feel more confident in agent vs. workflow." (AI Architect Program participant)
 
-## Services
+### Services
 
 - AI Enablement & Training: Custom workshops for non-technical teams, online or in person, cohort or 1:1. Everyone is hands on the keyboard from the first session. Starts from the team's actual work and leaves real time to experiment, so people keep using the tools after the workshop ends. She can also deliver the same training as an asynchronous course on whatever L&D platform the team already uses.
 - Course and Curriculum Builds: For teams that have the expertise and the content but no course yet. She turns it into a course people finish: outcomes first, practice in every lesson, async that works without a live session, and built in the team's own platform so they own it when she's done. Platforms she has built in include Articulate Rise, LearnWorlds, Canvas and HighLevel, plus teacher-ready files.
 - AI Agent Development: Lightweight AI workflows and agents (MindStudio, Claude, ChatGPT, Codex, NotebookLM) that fit how a team already works, delivered together with training so the team can use them.
 - AI Program Management: Fractional program lead who designs and runs an organization's ongoing AI adoption program, from curriculum to rollout to measurement.
 
-## Learning she has designed
+### Learning she has designed
 
-Ligaya designs learning for adults who have a job to do. The full portfolio, with four case studies and earlier work, is at https://lbeebe.com/portfolio/
+Ligaya designs learning for adults who have a job to do. The full portfolio, with four case studies and earlier work, is at [lbeebe.com/portfolio](https://lbeebe.com/portfolio/)
 
 - [Developing Digital Citizenship](https://youtu.be/TyL4vql07Hw) (walkthrough video): A 10-week virtual exchange for 40 English teachers on Canvas LMS (2021), with one live hour a week and a self-contained async week. Teachers who missed a session still finished: 39 of 40 completed, and the funder renewed the design twice.
 - Instructor training in Articulate Rise: A 14-module program for instructors of adult learners (2026). Claude Code drafts each full module and she makes the design calls, which cut build time per module from 6.87 to 4.48 hours.
@@ -58,7 +60,7 @@ Ligaya designs learning for adults who have a job to do. The full portfolio, wit
 - [AI Architect Program](https://1beebe.github.io/ai-architect-program/AI-Architect-Program-Report.html) (report): Peer cohort for job seekers learning to build with AI (2025), with 96% satisfaction.
 - Earlier work in China and the U.S. (2010 to 2016): program design for a Tibetan education nonprofit, where every student in the pilot camps stayed in school; a 15-day faculty institute for a U.S. school; and teacher training for new volunteers.
 
-## Things she has built
+### Things she has built
 
 She builds small tools to learn what AI can and can't do, and most of them are about keeping your own voice when AI helps.
 
@@ -70,11 +72,11 @@ She builds small tools to learn what AI can and can't do, and most of them are a
 - [Slop Cannon](https://slopcannon.lbeebe.com/) ([demo](https://youtu.be/hYLTeFlus9c)): Just for fun (2026). Type something mundane, pick a flavor of AI slop, and it fires B2B thought leadership into every open slot in your Buffer queue. There's no AI in it, because slop is formulaic enough for a formula.
 - [AI agent portfolio](https://github.com/1beebe/ai-agent-portfolio): More agents and workflows on GitHub.
 
-## Background
+### Background
 
 Ligaya spent nine years at iEARN-USA, moving from front-line coordinator for families in overseas programs, to program manager coaching direct reports and international partners, to senior grants manager working with U.S. government funders. Before that she taught at universities in Qinghai Province, China, and was a New York City Teaching Fellow in under-resourced public schools. She has 6+ years of experience building and leading customized professional development programs, and she runs the AI Architect Program, a free peer-learning series inside Never Search Alone.
 
-## Open to roles
+### Open to roles
 
 Ligaya is open to the right full-time role. Good fits:
 
@@ -82,7 +84,7 @@ Ligaya is open to the right full-time role. Good fits:
 - L&D or instructional design manager: ADDIE, cohort design, facilitation across cultures
 - AI program manager: PMP; $8M+ in federal programs run end to end
 
-Hiring managers: see https://lbeebe.com/hire, book a 30-minute intro at https://calendly.com/ligaya-b/chat, or reach her on LinkedIn: https://www.linkedin.com/in/ligaya-beebe/
+Hiring managers: see [lbeebe.com/hire](https://lbeebe.com/hire), book a 30-minute intro at [calendly.com/ligaya-b/chat](https://calendly.com/ligaya-b/chat), or reach her on [LinkedIn](https://www.linkedin.com/in/ligaya-beebe/)
 
 ## Blog
 
@@ -100,7 +102,7 @@ Ligaya writes for SMB owners and ops leads with practical questions about AI: ho
 
 ## Contact
 
-- Book a free 30-minute consultation: https://calendly.com/ligaya-b/chat
-- Website: https://lbeebe.com/
-- Blog: https://lbeebe.com/blog/
-- Editorial standards: https://lbeebe.com/editorial-standards/
+- [Book a free 30-minute consultation](https://calendly.com/ligaya-b/chat)
+- [Website](https://lbeebe.com/)
+- [Blog](https://lbeebe.com/blog/)
+- [Editorial standards](https://lbeebe.com/editorial-standards/)
