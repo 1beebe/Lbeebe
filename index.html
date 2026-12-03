@@ -468,6 +468,10 @@ p { max-width: 62ch; text-wrap: pretty; }
 .fit .lead { max-width: 46ch; }
 .fit .lead + p { margin-top: 1.25rem; max-width: 60ch; }
 .stats { background: var(--gulf); color: var(--ink); padding: clamp(2rem, 4vw, 3.25rem) var(--margin); }
+.trusted { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem 2rem; margin-bottom: clamp(1.75rem, 3vw, 2.5rem); padding-bottom: clamp(1.25rem, 2.5vw, 2rem); border-bottom: 2px solid var(--ink); }
+.trusted-label { font-size: var(--step-small); font-weight: 600; }
+.trusted-list { display: flex; flex-wrap: wrap; gap: .6rem clamp(1.5rem, 3vw, 2.75rem); }
+.trusted-list li { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.25rem, 1rem + .8vw, 1.75rem); line-height: 1; letter-spacing: .01em; }
 .stats .quote { margin-bottom: clamp(1.25rem, 2.5vw, 2rem); }
 .stats-rfp { margin: 0 0 clamp(1.15rem, 2vw, 1.5rem); max-width: 42em; }
 .stats .num strong { font-size: clamp(2.5rem, 1.6rem + 2.4vw, 4.25rem); }
@@ -764,6 +768,17 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
 
 <section class="stats" aria-labelledby="stats-h">
   <h2 class="sr-only" id="stats-h">Results</h2>
+  <div class="trusted">
+    <p class="trusted-label">Trusted by</p>
+    <ul class="trusted-list">
+      <li>Axxess Networks</li>
+      <li>VIA Programs</li>
+      <li>Chinese American International School</li>
+      <li>Australian Volunteers International</li>
+      <li>Red Boat Learning</li>
+      <li>Consent Comics</li>
+    </ul>
+  </div>
   <figure class="quote quote-lead"><blockquote>“Ligaya did a terrific job offering AI training across all disciplines in our company. A week ago, very few people used AI. Now AI is being talked about in the kitchen, on our company chat and in general conversations. The best training has verifiable results. Ligaya’s results are awesome!”</blockquote><figcaption>Sam Sklaroff, CEO, Axxess Networks · <a href="https://www.linkedin.com/in/ligaya-beebe/details/recommendations/" target="_blank" rel="noopener">LinkedIn recommendation</a></figcaption></figure>
   <p class="lead stats-rfp">After the Claude training, one Axxess team member estimated an RFP response would take 3 to 4 hours instead of 5 to 7.</p>
   <div class="nums">
@@ -829,7 +844,7 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
     <figure class="quote"><blockquote>“Super clear explanation and demos too, absolutely feel more confident in agent vs. workflow.”</blockquote><figcaption>AI Architect Program participant</figcaption></figure>
   </div>
   <button type="button" class="more-quotes" aria-controls="quotes" aria-expanded="false">Show one more quote</button>
-  <p class="partners"><b>Worked with:</b> Axxess Networks, iEARN-USA, State Department-funded exchanges, Clear Digital Labs, Never Search Alone, 10xJobs, universities in Qinghai, New York City public schools.</p>
+  <p class="partners"><b>Worked with:</b> iEARN-USA, State Department-funded exchanges, Clear Digital Labs, Never Search Alone, 10xJobs, universities in Qinghai, New York City public schools.</p>
 </section>
 
 
