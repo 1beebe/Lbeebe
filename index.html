@@ -626,6 +626,8 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
 .how-n { display: inline-block; margin-right: .35rem; font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; line-height: 1; letter-spacing: .02em; }
 .how-steps p { max-width: 36ch; }
 #ai-architect { scroll-margin-top: 1.5rem; }
+/* implementation: a short strip after the five offers, styled like how we start */
+.how.impl { margin: clamp(2.25rem, 4vw, 3.5rem) 0 0; padding: clamp(1.75rem, 3vw, 2.5rem) 0 0; border-bottom: 0; border-top: 2px solid var(--ink); position: relative; }
 
 /* services: stacking cards on wide screens (armed by script; the grid above is the fallback) */
 .svc-n { display: none; }
@@ -905,6 +907,23 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
   </ul>
   </div>
   </div>
+  <section class="how impl" aria-labelledby="impl-h">
+    <h2 class="h2 display" id="impl-h">Implementation</h2>
+    <ul class="how-steps">
+      <li>
+        <p class="how-title">Set up</p>
+        <p>I set up and run your Copilot, ChatGPT or Claude workspaces: seats, access and admin settings.</p>
+      </li>
+      <li>
+        <p class="how-title">Build</p>
+        <p>I build agents and workflows into the work your team already does.</p>
+      </li>
+      <li>
+        <p class="how-title">Go deeper</p>
+        <p>For deeper technical builds, I bring in an experienced engineer.</p>
+      </li>
+    </ul>
+  </section>
 </section>
 
 
