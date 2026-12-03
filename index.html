@@ -423,8 +423,6 @@ p { max-width: 62ch; text-wrap: pretty; }
 .ink path { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
 .ink.drawn path { stroke-dashoffset: 0; transition: stroke-dashoffset 650ms cubic-bezier(.65, 0, .35, 1); }
 .ink.drawn path + path { transition-delay: 220ms; }
-.ink-circle > .ink { left: -7%; top: -16%; width: 114%; height: 132%; }
-.hero-sub .ink-circle { margin-left: .18em; }
 .ink-under > .ink { left: -2%; width: 104%; bottom: -.16em; height: .24em; }
 @media (prefers-reduced-motion: reduce) { .ink.drawn path { transition: none; } }
 
@@ -732,7 +730,7 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
   <div>
     <p class="hero-eyebrow">AI implementation, training and courses</p>
     <h1 class="display">AI training and implementation</h1>
-    <p class="hero-sub lead"><strong>Your dev team gets it.<br>Now, <span class="ink-wrap ink-circle" id="hero-ink">everyone else.<svg class="ink" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M168 10 C 120 0, 40 2, 14 18 C -4 32, 10 54, 70 57 C 140 61, 196 50, 194 30 C 192 16, 172 8, 146 7"/></svg></span></strong></p>
+    <p class="hero-sub lead"><strong>Your dev team gets it.<br>Now, everyone else.</strong></p>
     <ul class="hero-does lead">
       <li>Train your help desk, operations and marketing teams, hands-on</li>
       <li>Run your AI adoption program</li>
@@ -1151,10 +1149,9 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
   });
 })();
 
-// ink marks: hero circle on load, close underline on arrival
+// ink mark: close underline on arrival
 (() => {
   const draw = el => el && el.querySelector('.ink').classList.add('drawn');
-  setTimeout(() => draw(document.getElementById('hero-ink')), 450);
   if (!('IntersectionObserver' in window)) { draw(document.getElementById('close-ink')); return; }
   const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); draw(e.target); }), { rootMargin: '0px 0px -25% 0px' });
   io.observe(document.getElementById('close-ink'));
