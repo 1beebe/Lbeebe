@@ -626,10 +626,6 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
 .how-n { display: inline-block; margin-right: .35rem; font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; line-height: 1; letter-spacing: .02em; }
 .how-steps p { max-width: 36ch; }
 #ai-architect { scroll-margin-top: 1.5rem; }
-/* implementation: a short strip after the five offers, styled like how we start */
-.how.impl .impl-more { grid-column: 2; margin-top: -.25rem; }
-@media (max-width: 1000px) { .how.impl .impl-more { grid-column: 1; } }
-.how.impl { margin: clamp(2.25rem, 4vw, 3.5rem) 0 0; padding: clamp(1.75rem, 3vw, 2.5rem) 0 0; border-bottom: 0; border-top: 2px solid var(--ink); position: relative; }
 
 /* services: stacking cards on wide screens (armed by script; the grid above is the fallback) */
 .svc-n { display: none; }
@@ -905,7 +901,7 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
 <path class="pen" d="M134 38 v-12"/><circle class="pen thin" cx="134" cy="21" r="5"/>
 <path class="pen" d="M170 66 h22 M186 60 l6 6 l-6 6"/>
 <circle class="w-gulf" cx="216" cy="66" r="17"/><circle class="pen" cx="216" cy="66" r="17"/><path class="pen" d="M207 66 l6 7 l12 -14"/>
-</svg><h3 class="display">Build the agent</h3><p>Lightweight workflows and agents that fit how your team already works, delivered with the training to run them.</p><ul class="ticks"><li>Built around a task your team already does</li><li>Stress-tested before your team relies on it</li><li>Training included, so your team learns to run and change it</li></ul><a class="tlink svc-proof" href="#work">See what I’ve built</a><a class="tlink svc-cta" href="https://calendly.com/ligaya-b/chat" target="_blank" rel="noopener">Book a free 30-minute call</a><p class="tags">Certified AI agent builder (MindStudio Level 3). Claude, ChatGPT, Codex, NotebookLM.</p></li>
+</svg><h3 class="display">Build the agent</h3><p>Lightweight workflows and agents that fit how your team already works, delivered with the training to run them.</p><ul class="ticks"><li>Built around a task your team already does</li><li>Stress-tested before your team relies on it</li><li>Training included, so your team learns to run and change it</li><li>For deeper technical builds, I bring in an experienced engineer</li></ul><a class="tlink svc-proof" href="#work">See what I’ve built</a><a class="tlink svc-cta" href="https://calendly.com/ligaya-b/chat" target="_blank" rel="noopener">Book a free 30-minute call</a><p class="tags">Certified AI agent builder (MindStudio Level 3). Claude, ChatGPT, Codex, NotebookLM.</p></li>
     <li class="svc"><p class="svc-n" aria-hidden="true">05 <span>/ 05</span></p><svg class="doodle svc-art" viewBox="0 0 240 120" aria-hidden="true" focusable="false">
 <rect class="w-paper" x="30" y="12" width="128" height="96" rx="6"/><rect class="pen" x="30" y="12" width="128" height="96" rx="6"/>
 <path class="pen thin" d="M44 36 h44 M44 60 h36 M44 84 h40"/>
@@ -914,28 +910,10 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
 <rect class="w-gulf" x="104" y="76" width="38" height="16" rx="8"/><rect class="pen thin" x="104" y="76" width="38" height="16" rx="8"/><circle class="w-paper" cx="134" cy="84" r="6"/><circle class="pen thin" cx="134" cy="84" r="6"/>
 <circle class="w-sun" cx="200" cy="40" r="15"/><circle class="pen" cx="200" cy="40" r="15"/><circle class="pen thin" cx="200" cy="40" r="5"/>
 <path class="pen" d="M200 55 V108 M200 88 h11 M200 100 h8"/>
-</svg><h3 class="display">Set up the tools</h3><p>I set up and run testing workspaces for your team in Copilot, ChatGPT or Claude, so people can try AI on their real work within your IT team’s guidelines.</p><ul class="ticks"><li>Accounts, seats and named-user access, handled</li><li>Admin settings configured to match your policies</li><li>A separate workspace for testing, kept apart from your main systems</li><li>Training included, so people use the seats you pay for</li></ul><a class="tlink svc-proof" href="/implementation/">See how implementation works</a><a class="tlink svc-cta" href="https://calendly.com/ligaya-b/chat" target="_blank" rel="noopener">Book a free 30-minute call</a><p class="svc-for">If your team is ready to test AI tools and your IT team wants a hand setting them up.</p><p class="tags">Microsoft 365 Copilot, ChatGPT Business and Claude Team.</p></li>
+</svg><h3 class="display">Set up the tools</h3><p>I set up and run testing workspaces for your team in Copilot, ChatGPT or Claude, so people can try AI on their real work within your IT team’s guidelines.</p><ul class="ticks"><li>Accounts, seats and named-user access, handled</li><li>Admin settings configured to match your policies</li><li>Testing accounts kept apart from your main systems, set up in your tenant or held by me, whichever your IT team prefers</li><li>Training included, so people use the seats you pay for</li></ul><a class="tlink svc-proof" href="/implementation/">See how implementation works</a><a class="tlink svc-cta" href="https://calendly.com/ligaya-b/chat" target="_blank" rel="noopener">Book a free 30-minute call</a><p class="svc-for">If your team is ready to test AI tools and your IT team wants a hand setting them up.</p><p class="tags">Microsoft 365 Copilot, ChatGPT Business and Claude Team.</p></li>
   </ul>
   </div>
   </div>
-  <section class="how impl" aria-labelledby="impl-h">
-    <h2 class="h2 display" id="impl-h">AI implementation</h2>
-    <ul class="how-steps">
-      <li>
-        <p class="how-title">Set up</p>
-        <p>I set up and run your Copilot, ChatGPT or Claude workspaces: seats, access and admin settings.</p>
-      </li>
-      <li>
-        <p class="how-title">Build</p>
-        <p>I build agents and workflows into the work your team already does.</p>
-      </li>
-      <li>
-        <p class="how-title">Go deeper</p>
-        <p>For deeper technical builds, I bring in an experienced engineer.</p>
-      </li>
-    </ul>
-    <p class="impl-more"><a class="tlink" href="/implementation/">More on AI implementation</a></p>
-  </section>
 </section>
 
 
@@ -1105,6 +1083,7 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
   <div class="close-actions">
     <a class="btn" href="https://calendly.com/ligaya-b/chat" target="_blank" rel="noopener">Book a free 30-minute call</a>
     <a class="tlink" href="https://www.linkedin.com/in/ligaya-beebe/" target="_blank" rel="noopener">Or message me on LinkedIn</a>
+    <a class="tlink" href="mailto:me@lbeebe.com">Or email me@lbeebe.com</a>
   </div>
 </section>
 
