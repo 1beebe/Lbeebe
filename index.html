@@ -411,7 +411,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 .btn { display: inline-flex; align-items: center; min-height: 3.25rem; padding: .85rem 1.4rem; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; transition: transform 140ms var(--ease-out), background-color 180ms ease, color 180ms ease; }
 .btn:hover { background: var(--ink); color: var(--paper); }
 .btn:active { transform: translateY(2px) scale(.98); }
-.btn-dark { background: var(--ink); color: var(--sun); }
+.btn-dark { background: var(--ink); color: var(--paper); }
 .btn-dark:hover { background: var(--accent); color: var(--accent-ink); }
 .tlink { font-weight: 600; }
 .tlink:hover { text-decoration-thickness: .14em; }
@@ -431,7 +431,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 .bar .mark { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; text-decoration: none; font-size: var(--step-body); }
 .bar ul { display: flex; gap: clamp(1rem, 2.4vw, 2rem); align-items: center; }
 .bar ul a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; font-weight: 600; }
-.bar ul a:hover { text-decoration: underline; }
+.bar ul a:hover, .bar ul a[aria-current] { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 2px; }
 @media (min-width: 641px) {
   html { scroll-padding-top: 4.5rem; }
   .bar { position: sticky; top: 0; z-index: 20; box-shadow: 0 1px 0 rgba(10, 10, 10, .1); }
@@ -455,7 +455,6 @@ p { max-width: 62ch; text-wrap: pretty; }
 .hero-me img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 22%; }
 .hero-me figcaption { margin-top: .9rem; font-size: var(--step-small); color: var(--sun-ink); }
 .hero-me figcaption a { color: var(--ink); font-weight: 600; }
-.hero-eyebrow { margin: 0 0 1rem; font-size: var(--step-small); font-weight: 600; letter-spacing: .04em; color: var(--sun-ink); }
 .hero-sub { margin-top: 1.75rem; max-width: 40ch; }
 .hero-sub strong { display: block; margin-bottom: .4rem; font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.25rem); line-height: 1.35; font-weight: 600; }
 .hero-does { list-style: none; margin: .75rem 0 0; padding: 0; max-width: 40ch; display: grid; gap: .3rem; }
@@ -487,6 +486,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 .quote-lead { background: var(--blackwater); color: var(--paper); }
 .quote-lead figcaption { color: var(--paper-soft); }
 .quote-lead figcaption a { color: var(--paper); }
+.proof-h, .about-h { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem); margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
 .partners { margin-top: 3.5rem; font-size: var(--step-small); color: var(--ink-soft); max-width: 80ch; }
 .partners b { color: var(--ink); font-weight: 600; }
 
@@ -519,6 +519,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 @keyframes team-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .teams button[aria-selected="true"] .team-ico .tp { animation: none; } }
 .picker-note { margin-top: 1.5rem; font-size: var(--step-small); color: var(--spoonbill-ink); }
+.exchange { min-height: 34rem; }
 .exchange-step + .exchange-step { margin-top: 1.75rem; }
 .exchange-step > p:first-child { font-weight: 600; }
 .call { margin-top: .6rem; padding: 1.1rem 1.3rem; background: var(--spoonbill-wash); font-size: var(--step-lead); line-height: 1.35; max-width: none; }
@@ -577,7 +578,7 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
 .close-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; align-items: center; }
 .close-actions .btn { background: var(--ink); color: var(--paper); }
 .close-actions .btn:hover { background: var(--sun); color: var(--ink); }
-.foot { background: var(--blackwater); color: var(--paper-soft); padding: 2rem var(--margin) calc(5.5rem + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem; font-size: var(--step-small); }
+.foot { background: var(--blackwater); color: var(--paper-soft); padding: 2rem var(--margin); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem; font-size: var(--step-small); }
 .foot ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: -.75rem; }
 .foot a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--paper); text-decoration: none; }
 .foot a:hover { text-decoration: underline; }
@@ -628,8 +629,8 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
 
 /* services: stacking cards on wide screens (armed by script; the grid above is the fallback) */
 .svc-n { display: none; }
-.svc-stack.is-armed { --top: 6.5rem; --run: 75svh; height: calc(var(--stage-h) + (var(--n) - 1) * var(--run)); margin-bottom: calc(-1 * var(--tuck, 0px)); }
-.svc-stack.is-armed .svc-stage { position: sticky; top: var(--top); height: var(--stage-h); overflow: hidden; margin-top: -1.5rem; padding-top: 1.5rem; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 7rem), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 7rem), transparent); }
+.svc-stack.is-armed { --top: 6.5rem; --run: 58svh; height: calc(var(--stage-h) + (var(--n) - 1) * var(--run)); margin-bottom: calc(-1 * var(--tuck, 0px)); }
+.svc-stack.is-armed .svc-stage { position: sticky; top: var(--top); height: var(--stage-h); overflow: hidden; margin-top: -1.5rem; padding-top: 1.5rem; -webkit-mask-image: linear-gradient(to bottom, #000 var(--fade, calc(100% - 7rem)), transparent); mask-image: linear-gradient(to bottom, #000 var(--fade, calc(100% - 7rem)), transparent); }
 .svc-stack.is-armed .svc-list { display: block; position: relative; height: 100%; }
 .svc-stack.is-armed .svc { position: absolute; left: 0; right: 0; top: 0; display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 0 clamp(2rem, 4vw, 4.5rem); align-content: start; clip-path: inset(-4rem -4rem var(--clip, -4rem) -4rem); padding: clamp(2rem, 3vw, 2.75rem); transform-origin: 50% 0; transform: translateY(var(--y, 0px)) scale(var(--s, 1)); box-shadow: 0 -1px 0 rgba(10, 10, 10, .08), 0 -1.25rem 2.5rem -1.75rem rgba(10, 10, 10, .45); will-change: transform; }
 .svc-stack.is-armed .svc > * { grid-column: 2; margin-top: 1rem; }
@@ -655,7 +656,7 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
 .card-art .doodle { width: 100%; height: 100%; }
 .card-body { padding: clamp(1.25rem, 2vw, 1.75rem); display: flex; flex-direction: column; gap: .8rem; flex: 1; }
 .card h3 { font-size: var(--step-lead); font-weight: 600; line-height: 1.2; }
-.card-label { font-family: var(--font-hand); font-size: 1.2rem; line-height: 1.3; color: var(--ink-soft); }
+.card-label { font-size: var(--step-small); line-height: 1.4; color: var(--ink-soft); }
 .facts { display: grid; gap: .45rem; font-size: var(--step-small); line-height: 1.45; }
 .facts b { font-weight: 600; }
 .card .tlink { margin-top: auto; padding-top: .35rem; align-self: flex-start; display: inline-flex; align-items: center; min-height: 2.75rem; }
@@ -696,6 +697,7 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
   .work-more { padding-left: 0; }
   .close h2 { font-size: 11.5vw; }
   .pin { left: var(--margin); right: var(--margin); justify-content: center; }
+  .foot { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
 }
 </style>
 </head>
@@ -728,7 +730,6 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
 <div class="hero-run" id="hero-run">
 <header class="hero">
   <div>
-    <p class="hero-eyebrow">AI implementation, training and courses</p>
     <h1 class="display">AI training and implementation</h1>
     <p class="hero-sub lead"><strong>Your dev team gets it.<br>Now, everyone else.</strong></p>
     <ul class="hero-does lead">
@@ -755,7 +756,7 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
   <div class="fit-body">
   <h2 class="h2 display" id="fit-h">Who trains non-technical teams to use AI?</h2>
   <div>
-    <p class="lead">L.&nbsp;Beebe, LLC is my AI training practice for small and mid-sized companies: I teach non-technical teams to apply tools like Claude and ChatGPT to the workflows they already run. I do this through hands-on workshops, custom agent builds, AI tool setup and fractional AI program leadership.</p>
+    <p class="lead">L.&nbsp;Beebe, LLC is my AI training practice for small and mid-sized companies and nonprofits: I teach non-technical teams to apply tools like Claude and ChatGPT to the workflows they already run. I do this through hands-on workshops, custom agent builds, AI tool setup and fractional AI program leadership.</p>
     <p>I’m a good fit if your engineers already use AI and the rest of the company doesn’t. I don’t build production software, but I’ll set up and run the AI tools your team relies on. If you bought licenses and can’t tell whether anyone uses them, that’s exactly where I start.</p>
   </div>
   </div>
@@ -779,7 +780,7 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
     <p class="picker-intro lead">Pick one to see how I’d start.</p>
     <div class="teams" role="tablist" aria-label="Teams">
       <button role="tab" id="t-help" aria-selected="true" aria-controls="p-help"><svg class="doodle team-ico" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path pathLength="1" class="tp" d="M16 46 V38 C16 22 28 12 40 12 C52 12 64 22 64 38 V46"/><rect pathLength="1" class="tp" x="10" y="40" width="12" height="20" rx="4"/><rect pathLength="1" class="tp" x="58" y="40" width="12" height="20" rx="4"/><path pathLength="1" class="tp" d="M64 60 C64 68 56 71 46 71"/><circle pathLength="1" class="tp" cx="42" cy="71" r="3"/></svg><span>Help desk</span></button>
-      <button role="tab" id="t-impl" aria-selected="false" aria-controls="p-impl" tabindex="-1"><svg class="doodle team-ico" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path pathLength="1" class="tp" d="M56 12 C44 8 34 18 38 28 L14 52 C9 57 16 66 21 61 L45 37 C55 41 66 34 64 22 L56 28 L50 22 Z"/><circle pathLength="1" class="tp" cx="18" cy="57" r="1.5"/></svg><span>Implementation</span></button>
+      <button role="tab" id="t-impl" aria-selected="false" aria-controls="p-impl" tabindex="-1"><svg class="doodle team-ico" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path pathLength="1" class="tp" d="M56 12 C44 8 34 18 38 28 L14 52 C9 57 16 66 21 61 L45 37 C55 41 66 34 64 22 L56 28 L50 22 Z"/><circle pathLength="1" class="tp" cx="18" cy="57" r="1.5"/></svg><span>Onboarding</span></button>
       <button role="tab" id="t-ops" aria-selected="false" aria-controls="p-ops" tabindex="-1"><svg class="doodle team-ico" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><rect pathLength="1" class="tp" x="18" y="14" width="44" height="56" rx="3"/><rect pathLength="1" class="tp" x="30" y="8" width="20" height="10" rx="2"/><path pathLength="1" class="tp" d="M26 33 l5 5 l9 -10 M46 34 H56"/><path pathLength="1" class="tp" d="M26 51 l5 5 l9 -10 M46 52 H56"/></svg><span>Operations</span></button>
       <button role="tab" id="t-mkt" aria-selected="false" aria-controls="p-mkt" tabindex="-1"><svg class="doodle team-ico" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path pathLength="1" class="tp" d="M12 34 H24 L54 18 V62 L24 46 H12 Z"/><path pathLength="1" class="tp" d="M20 46 L24 62 H30 L29 46"/><path pathLength="1" class="tp" d="M62 30 C67 34 67 46 62 50 M68 22 C77 30 77 50 68 58"/></svg><span>Marketing</span></button>
       <button role="tab" id="t-lead" aria-selected="false" aria-controls="p-lead" tabindex="-1"><svg class="doodle team-ico" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path pathLength="1" class="tp" d="M30 70 V12"/><path pathLength="1" class="tp" d="M30 14 C42 8 50 20 62 14 V36 C50 42 42 30 30 36"/><path pathLength="1" class="tp" d="M8 70 C26 61 54 61 72 70"/></svg><span>Leadership</span></button>
@@ -821,14 +822,14 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
 </section>
 
 <section class="proof" aria-labelledby="proof-h">
-  <h2 class="sr-only" id="proof-h">What participants say</h2>
+  <h2 class="proof-h display" id="proof-h">What participants say</h2>
   <div class="quotes" id="quotes">
     <figure class="quote"><blockquote>“I use ChatGPT and that’s about it. This is the first time I’ve ever gone in. I didn’t know that you could create AI agents.”</blockquote><figcaption>Marketing team member, Clear Digital Labs AI bootcamp pilot</figcaption></figure>
     <figure class="quote"><blockquote>“[By] the capstone, I knew exactly what this is going to do and what this is going to streamline and automate.”</blockquote><figcaption>Marketing team member, Clear Digital Labs pilot</figcaption></figure>
     <figure class="quote"><blockquote>“Super clear explanation and demos too, absolutely feel more confident in agent vs. workflow.”</blockquote><figcaption>AI Architect Program participant</figcaption></figure>
   </div>
-  <button type="button" class="more-quotes" aria-controls="quotes" aria-expanded="false">More from clients and participants</button>
-  <p class="partners"><b>Worked with:</b> iEARN-USA, State Department-funded exchanges, Clear Digital Labs, Never Search Alone, 10xJobs, universities in Qinghai, New York City public schools.</p>
+  <button type="button" class="more-quotes" aria-controls="quotes" aria-expanded="false">Show one more quote</button>
+  <p class="partners"><b>Worked with:</b> Axxess Networks, iEARN-USA, State Department-funded exchanges, Clear Digital Labs, Never Search Alone, 10xJobs, universities in Qinghai, New York City public schools.</p>
 </section>
 
 
@@ -846,13 +847,13 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
       </li>
       <li>
         <p class="how-title"><span class="how-n" aria-hidden="true">3</span> The program</p>
-        <p>Custom, starting with the Session.</p>
+        <p>Built for your team. Most programs begin with training.</p>
       </li>
     </ol>
   </section>
   <div class="services-head">
     <div><h2 class="h2 display" id="svc-h">Five ways to work together</h2></div>
-    <p class="lead">Most teams start with training.</p>
+    <p class="lead">Start with one, and add another when your team is ready.</p>
   </div>
   <div class="svc-stack">
   <div class="svc-stage">
@@ -863,13 +864,13 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
 <path class="pen" d="M100 74 l-12 32 M140 74 l12 32"/>
 <circle class="w-paper" cx="32" cy="70" r="11"/><circle class="pen" cx="32" cy="70" r="11"/><path class="pen" d="M12 112 q20 -32 40 0"/>
 <circle class="w-paper" cx="208" cy="70" r="11"/><circle class="pen" cx="208" cy="70" r="11"/><path class="pen" d="M188 112 q20 -32 40 0"/>
-</svg><p class="svc-flag">Most teams start here</p><h3 class="display">Train the team</h3><p>Custom workshops for non-technical teams, online or in person, as a cohort or 1:1.</p><ul class="ticks"><li>Hands on the keyboard from the first session</li><li>Built on your team’s actual work</li><li>Real time to experiment, because curiosity is what keeps people using these tools</li><li>A recorded training library, so new hires get trained too</li></ul><a class="tlink svc-proof" href="#start">See how a first session goes</a><a class="tlink svc-cta" href="https://calendly.com/ligaya-b/chat" target="_blank" rel="noopener">Book a free 30-minute call</a><p class="svc-for">If you want a workshop or a recorded library for one team.</p><p class="tags">ChatGPT, Claude and Gemini.</p></li>
+</svg><p class="svc-flag">Most teams start here</p><h3 class="display">Train the team</h3><p>Custom workshops for non-technical teams, online or in person, as a cohort or 1:1.</p><ul class="ticks"><li>Hands on the keyboard from the first session</li><li>Built on your team’s actual work</li><li>Real time to experiment, because curiosity is what keeps people using these tools</li><li>A recorded training library, so new hires get trained too</li></ul><a class="tlink svc-proof" href="#start">See how a first session goes</a><a class="tlink svc-cta" href="https://calendly.com/ligaya-b/chat" target="_blank" rel="noopener">Book a free 30-minute call</a><p class="svc-for">If you want a workshop or a recorded library for one team.</p><p class="tags">Copilot, ChatGPT, Claude and Gemini.</p></li>
     <li class="svc"><p class="svc-n" aria-hidden="true">02 <span>/ 05</span></p><svg class="doodle svc-art" viewBox="0 0 240 120" aria-hidden="true" focusable="false">
 <path class="pen dash" d="M10 104 C50 104 56 72 98 74 S160 44 228 30"/>
 <path class="pen" d="M34 102 V70"/><path class="w-sun" d="M34 70 h24 l-7 8 l7 8 h-24 z"/><path class="pen thin" d="M34 70 h24 l-7 8 l7 8 h-24"/>
 <path class="pen" d="M108 72 V40"/><path class="w-pink" d="M108 40 h24 l-7 8 l7 8 h-24 z"/><path class="pen thin" d="M108 40 h24 l-7 8 l7 8 h-24"/>
 <path class="pen" d="M198 36 V6"/><path class="w-gulf" d="M198 6 h24 l-7 8 l7 8 h-24 z"/><path class="pen thin" d="M198 6 h24 l-7 8 l7 8 h-24"/>
-</svg><h3 class="display">Run the program</h3><p>A fractional lead for your AI adoption: curriculum, rollout, peer champions and measurement.</p><ul class="ticks"><li>A rollout plan and curriculum for each team</li><li>Training is how it’s delivered</li><li>Peer champions and communities of practice that keep learning going after launch</li><li>Measurement that shows who is actually using the tools</li><li>An acceptable-use policy and approved tool list your compliance team can sign off on</li></ul><a class="tlink svc-proof" href="#ai-architect">See a program I ran</a><a class="tlink svc-cta" href="https://calendly.com/ligaya-b/chat" target="_blank" rel="noopener">Book a free 30-minute call</a><p class="tags">PMP. Custom, starting with the Session.</p></li>
+</svg><h3 class="display">Run the program</h3><p>A fractional lead for your AI adoption: curriculum, rollout, peer champions and measurement.</p><ul class="ticks"><li>A rollout plan and curriculum for each team</li><li>Training is how it’s delivered</li><li>Peer champions and communities of practice that keep learning going after launch</li><li>Measurement that shows who is actually using the tools</li><li>An acceptable-use policy and approved tool list your compliance team can sign off on</li></ul><a class="tlink svc-proof" href="#ai-architect">See a cohort I ran</a><a class="tlink svc-cta" href="https://calendly.com/ligaya-b/chat" target="_blank" rel="noopener">Book a free 30-minute call</a><p class="tags">PMP. Custom, starting with the $700 Opportunity Session.</p></li>
     <li class="svc"><p class="svc-n" aria-hidden="true">03 <span>/ 05</span></p><svg class="doodle svc-art" viewBox="0 0 240 120" aria-hidden="true" focusable="false">
 <rect class="w-gulf" x="62" y="20" width="72" height="88" transform="rotate(-7 98 64)"/><rect class="pen" x="62" y="20" width="72" height="88" transform="rotate(-7 98 64)"/>
 <rect class="w-paper" x="80" y="12" width="72" height="92"/><rect class="pen" x="80" y="12" width="72" height="92"/>
@@ -1021,9 +1022,7 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
   </div>
   <div>
     <ol class="ledger">
-      <li><a class="row is-on" data-p="iv" aria-describedby="cap-iv" href="https://interviewer.lbeebe.com/" target="_blank" rel="noopener"><span class="row-thumb"><img src="videos/interviewer-poster.jpg" alt="" width="1200" height="750" loading="lazy"></span><span class="name">The Interviewer</span><span class="kind">Buffer Commit build, 2026</span><span class="taught">Interviews you for 10 to 15 minutes about what you built that week, then turns your own words into drafts saved to Buffer.</span><span class="go">Try it</span></a><a class="row-demo" href="https://youtu.be/T2Qh6Vj58Es" target="_blank" rel="noopener" aria-label="Watch The Interviewer demo on YouTube"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8.2"/><path d="M8 6.4 L14 10 L8 13.6 Z"/></svg>Watch the demo</a></li>
-      <li><a class="row" data-p="lf" aria-describedby="cap-lf" href="https://longform.lbeebe.com/" target="_blank" rel="noopener"><span class="row-thumb"><img src="videos/longform-poster.jpg" alt="" width="1200" height="750" loading="lazy"></span><span class="name">Longform</span><span class="kind">Buffer Commit build, 2026</span><span class="taught">Plans a long-form piece around your Buffer queue and finds an open day to publish.</span><span class="go">Try it</span></a><a class="row-demo" href="https://www.youtube.com/watch?v=CaBGcP7nUK0" target="_blank" rel="noopener" aria-label="Watch the Longform demo on YouTube"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8.2"/><path d="M8 6.4 L14 10 L8 13.6 Z"/></svg>Watch the demo</a></li>
-      <li><div class="row" data-p="ev" aria-describedby="cap-ev" tabindex="0"><span class="row-thumb graph"><svg class="doodle" viewBox="0 0 320 240" aria-hidden="true" focusable="false">
+      <li><div class="row is-on" data-p="ev" aria-describedby="cap-ev" tabindex="0"><span class="row-thumb graph"><svg class="doodle" viewBox="0 0 320 240" aria-hidden="true" focusable="false">
 <rect class="w-paper" x="30" y="20" width="160" height="200"/><rect class="pen" x="30" y="20" width="160" height="200"/>
 <path class="pen thin" d="M46 60 h120 M46 72 h96"/>
 <circle class="w-green" cx="58" cy="104" r="11"/><circle class="pen thin" cx="58" cy="104" r="11"/><path class="pen thin" d="M53 104 l4 4 l7 -8"/><path class="pen thin" d="M78 104 h90"/>
@@ -1033,6 +1032,8 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
 <text x="244" y="96" text-anchor="middle" font-size="20">73%?</text>
 <text x="244" y="114" text-anchor="middle" font-size="12">source?</text>
 </svg></span><span class="name">Quality check for a nonprofit’s writing agent</span><span class="kind">Agent evaluation in MindStudio, 2026</span><span class="taught">A green, yellow and red checklist staff can run on every draft. The stress tests caught invented stats and the agent’s habit of slipping em dashes into headlines.</span></div></li>
+      <li><a class="row" data-p="iv" aria-describedby="cap-iv" href="https://interviewer.lbeebe.com/" target="_blank" rel="noopener"><span class="row-thumb"><img src="videos/interviewer-poster.jpg" alt="" width="1200" height="750" loading="lazy"></span><span class="name">The Interviewer</span><span class="kind">Built for Buffer’s Commit contest, 2026</span><span class="taught">Interviews you for 10 to 15 minutes about what you built that week, then turns your own words into drafts saved to Buffer.</span><span class="go">Try it</span></a><a class="row-demo" href="https://youtu.be/T2Qh6Vj58Es" target="_blank" rel="noopener" aria-label="Watch The Interviewer demo on YouTube"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8.2"/><path d="M8 6.4 L14 10 L8 13.6 Z"/></svg>Watch the demo</a></li>
+      <li><a class="row" data-p="lf" aria-describedby="cap-lf" href="https://longform.lbeebe.com/" target="_blank" rel="noopener"><span class="row-thumb"><img src="videos/longform-poster.jpg" alt="" width="1200" height="750" loading="lazy"></span><span class="name">Longform</span><span class="kind">Built for Buffer’s Commit contest, 2026</span><span class="taught">Plans a long-form piece around your Buffer queue and finds an open day to publish.</span><span class="go">Try it</span></a><a class="row-demo" href="https://www.youtube.com/watch?v=CaBGcP7nUK0" target="_blank" rel="noopener" aria-label="Watch the Longform demo on YouTube"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8.2"/><path d="M8 6.4 L14 10 L8 13.6 Z"/></svg>Watch the demo</a></li>
       <li><a class="row" data-p="xc" aria-describedby="cap-xc" href="https://10xcolleges.co/" target="_blank" rel="noopener"><span class="row-thumb"><img src="videos/10xcolleges-poster.jpg" alt="" width="492" height="1044"></span><span class="name">10xcolleges</span><span class="kind">Live AI admissions coach I built with a product agent, 2026</span><span class="taught">A product agent pointed at an open-source project built a full app, with frontend, backend and logins, in a few hours.</span><span class="go">App</span></a></li>
       <li><a class="row" data-p="qs" aria-describedby="cap-qs" href="https://github.com/1beebe/beebe-qualitative-skills" target="_blank" rel="noopener"><span class="row-thumb"><img src="videos/lakoff-poster.jpg" alt="" width="960" height="600"></span><span class="name">Beebe Qualitative Skills</span><span class="kind">Claude Code skills for my father’s research method, 2026</span><span class="taught">My first agent, Lakoff Lens, was aimed at James Beebe’s method from day one and wasn’t good enough yet. Six months later, these skills run his method on his own archive.</span><span class="go">GitHub</span></a></li>
     </ol>
@@ -1040,9 +1041,9 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
   </div>
   <div class="preview" aria-hidden="true">
     <div class="preview-frame">
-      <figure data-p="iv" class="is-on"><div class="media"><video muted loop playsinline preload="none" poster="videos/interviewer-4x5-poster.jpg" data-src="videos/interviewer-4x5.mp4" data-rate="1"></video></div><figcaption id="cap-iv">Every draft comes from something you said in the interview, so the posts still sound like you.</figcaption></figure>
+      <figure data-p="iv"><div class="media"><video muted loop playsinline preload="none" poster="videos/interviewer-4x5-poster.jpg" data-src="videos/interviewer-4x5.mp4" data-rate="1"></video></div><figcaption id="cap-iv">Every draft comes from something you said in the interview, so the posts still sound like you.</figcaption></figure>
       <figure data-p="lf"><div class="media"><video muted loop playsinline preload="none" poster="videos/longform-video-poster.jpg" data-src="videos/longform.mp4"></video></div><figcaption id="cap-lf">It reads what’s already in your queue, so the launch day doesn’t compete with your own posts.</figcaption></figure>
-      <figure data-p="ev"><div class="media"><video muted loop playsinline preload="none" poster="videos/eval-walkthrough-poster.jpg" data-src="videos/eval-walkthrough.mp4" data-rate="1"></video></div><figcaption id="cap-ev">Drawn in code, not a screen recording: the findings belong to the client, so this card names no one.</figcaption></figure>
+      <figure data-p="ev" class="is-on"><div class="media"><video muted loop playsinline preload="none" poster="videos/eval-walkthrough-poster.jpg" data-src="videos/eval-walkthrough.mp4" data-rate="1"></video></div><figcaption id="cap-ev">Drawn in code, not a screen recording: the findings belong to the client, so this card names no one.</figcaption></figure>
       <figure data-p="xc"><div class="media"><video muted loop playsinline preload="none" poster="videos/10xcolleges-poster.jpg" data-src="videos/10xcolleges.mp4"></video></div><figcaption id="cap-xc">Honest about odds, sources every fact, coaches essays without writing them, runs spoken mock interviews. I built the app on Yong Tian’s open-source counseling skills.</figcaption></figure>
       <figure data-p="qs"><div class="media"><video muted loop playsinline preload="none" poster="videos/lakoff-poster.jpg" data-src="videos/lakoff.mp4"></video></div><figcaption id="cap-qs">Shown: Lakoff Lens, the first try. The skills find themes across interviews and archives, quoting every source verbatim.</figcaption></figure>
     </div>
@@ -1051,7 +1052,7 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
 
 <section class="about" id="about" aria-labelledby="about-h">
   <div>
-    <h2 class="sr-only" id="about-h">About Ligaya Beebe</h2>
+    <h2 class="about-h display" id="about-h">About me</h2>
     <div class="story">
       <p>I’ve spent my career helping people learn unfamiliar things. I taught at universities in <mark>Qinghai Province</mark> and in New York City public schools as a Teaching Fellow, then spent nine years at <mark>iEARN-USA</mark>, from front-line coordinator to senior grants manager.</p>
       <p>Now I run L.&nbsp;Beebe, LLC, co-founded <mark>10xJobs</mark>, and host the AI Architect Program inside Never Search Alone. I build every day in MindStudio, Claude Code, and Codex, so what I teach is what I use.</p>
@@ -1119,7 +1120,12 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
   let svcPassed = false, closeIn = false;
   const ctasIn = new Set();
   const set = () => { const on = phone.matches && svcPassed && !closeIn && !ctasIn.size; pin.classList.toggle('show', on); pin.tabIndex = on ? 0 : -1; };
-  new IntersectionObserver(([e]) => { svcPassed = !e.isIntersecting && e.boundingClientRect.top < 0; set(); }).observe(svc);
+  // read the position on scroll too: a jump from the bottom back to the top never crosses the
+  // services section, so an observer alone would leave the button showing
+  let tick = 0;
+  const check = () => { tick = 0; const past = svc.getBoundingClientRect().bottom < 0; if (past !== svcPassed) { svcPassed = past; set(); } };
+  addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(check); }, { passive: true });
+  check();
   new IntersectionObserver(([e]) => { closeIn = e.isIntersecting; set(); }).observe(close);
   // the picker has its own booking button; don't stack a second one on top of it
   const ctaObs = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? ctasIn.add(e.target) : ctasIn.delete(e.target)); set(); });
@@ -1129,11 +1135,22 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
   phone.addEventListener ? phone.addEventListener('change', set) : phone.addListener(set);
 })();
 
+// nav: mark the link for the section in view
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  const links = [...document.querySelectorAll('.bar ul a[href^="#"]')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => a.getAttribute('href') === '#' + e.target.id ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach(a => { const t = document.getElementById(a.getAttribute('href').slice(1)); if (t) io.observe(t); });
+})();
+
 // quotes: on phones, show two and let people open the rest
 (() => {
   const btn = document.querySelector('.more-quotes'), q = document.getElementById('quotes');
   if (!btn || !q) return;
-  btn.addEventListener('click', () => { const open = q.classList.toggle('open'); btn.setAttribute('aria-expanded', open); btn.textContent = open ? 'Show fewer' : 'More from clients and participants'; });
+  btn.addEventListener('click', () => { const open = q.classList.toggle('open'); btn.setAttribute('aria-expanded', open); btn.textContent = open ? 'Show fewer' : 'Show one more quote'; });
 })();
 
 // team picker
@@ -1268,13 +1285,17 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
       let y = 0;
       if (c > 0) {
         // the next card waits just below the one before it, then slides up to its place in the stack
-        const peek = Math.min(h - 7 * r, (c - 1) * step + H[c - 1] + 3 * r);
+        // it never overlaps the card on top, so that card's links and tags stay readable
+        const peek = (c - 1) * step + H[c - 1] + 2 * r;
         const slide = clamp01(e - (c - 1)), rise = clamp01(e - (c - 2) - 0.35);
         y = slide > 0 ? peek + (c * step - peek) * slide : off + (peek - off) * rise;
       }
       ys[c] = y;
       ss[c] = 1 - Math.min(Math.max(0, e - c), 3) * 0.035;
     });
+    // the fade at the bottom of the stage starts below whichever card is on top
+    const top = Math.min(n - 1, Math.round(e)), bottom = ys[top] + H[top] * ss[top];
+    stage.style.setProperty('--fade', Math.min(h - r, Math.max(h - 7 * r, bottom + r)).toFixed(1) + 'px');
     cards.forEach((card, c) => {
       // a card covered by a shorter one is trimmed to that card's bottom edge, so the stack stays even
       let bound = Infinity;
@@ -1292,6 +1313,7 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
     sk.classList.remove('is-armed');
     ['--n', '--stage-h', '--tuck'].forEach(v => sk.style.removeProperty(v));
     cards.forEach(c => ['--y', '--s', '--dim', '--clip'].forEach(v => c.style.removeProperty(v)));
+    stage.style.removeProperty('--fade');
     if (!mq.matches) return;
     sk.classList.add('is-armed');
     H = cards.map(c => c.offsetHeight);

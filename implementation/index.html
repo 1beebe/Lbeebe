@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Implementation for Non-Technical Teams · L. Beebe, LLC</title>
+<title>AI implementation for non-technical teams · L. Beebe, LLC</title>
 <meta name="description" content="Ligaya Beebe sets up and runs AI workspaces in Microsoft 365 Copilot, ChatGPT Business or Claude Team, builds agents and workflows, and trains the team to use them. For deeper technical work, she partners with an experienced engineer.">
 <link rel="canonical" href="https://lbeebe.com/implementation/">
 <script type="application/ld+json">
@@ -12,7 +12,7 @@
   "@type": "WebPage",
   "@id": "https://lbeebe.com/implementation/#webpage",
   "url": "https://lbeebe.com/implementation/",
-  "name": "AI Implementation for Non-Technical Teams · L. Beebe, LLC",
+  "name": "AI implementation for non-technical teams · L. Beebe, LLC",
   "isPartOf": { "@id": "https://lbeebe.com/#website" },
   "about": { "@id": "https://lbeebe.com/#ligaya" },
   "dateModified": "2026-12-03",
@@ -30,7 +30,7 @@
 <meta name="theme-color" content="#ffd249">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800&family=Public+Sans:wght@400;600&family=Gochi+Hand&display=swap" rel="stylesheet">
 <style>
 /* Shared tokens and base styles, copied from index.html. Keep in sync. */
 :root {
@@ -56,6 +56,7 @@
 
   --font-display: "Big Shoulders", "Arial Narrow", Impact, sans-serif;
   --font-text: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-hand: "Gochi Hand", "Comic Sans MS", cursive;
 
   --step-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
   --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
@@ -87,8 +88,7 @@ ul, ol { list-style: none; }
 a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 0.07em; }
 ::selection { background: var(--accent); color: var(--accent-ink); }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.quote-lead :focus-visible, .foot :focus-visible { outline-color: var(--sun); }
-.pin:focus-visible { outline-offset: -6px; }
+.quote :focus-visible { outline-color: var(--sun); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: var(--margin); top: -4rem; background: var(--ink); color: var(--sun); padding: .6rem 1rem; z-index: 20; }
 .skip:focus { top: .75rem; }
@@ -103,7 +103,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 .btn { display: inline-flex; align-items: center; min-height: 3.25rem; padding: .85rem 1.4rem; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; transition: transform 140ms var(--ease-out), background-color 180ms ease, color 180ms ease; }
 .btn:hover { background: var(--ink); color: var(--paper); }
 .btn:active { transform: translateY(2px) scale(.98); }
-.btn-dark { background: var(--ink); color: var(--sun); }
+.btn-dark { background: var(--ink); color: var(--paper); }
 .btn-dark:hover { background: var(--accent); color: var(--accent-ink); }
 .tlink { font-weight: 600; }
 .tlink:hover { text-decoration-thickness: .14em; }
@@ -113,36 +113,57 @@ p { max-width: 62ch; text-wrap: pretty; }
 .bar .mark { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; text-decoration: none; font-size: var(--step-body); }
 .bar ul { display: flex; gap: clamp(1rem, 2.4vw, 2rem); align-items: center; }
 .bar ul a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; font-weight: 600; }
-.bar ul a:hover { text-decoration: underline; }
+.bar ul a:hover { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 2px; }
+@media (min-width: 641px) {
+  .bar { position: sticky; top: 0; z-index: 20; box-shadow: 0 1px 0 rgba(10, 10, 10, .1); }
+  .bar ul a.bar-book { padding: 0 1.1rem; background: var(--accent); color: var(--accent-ink); text-decoration: none; transition: background-color 180ms ease, color 180ms ease; }
+  .bar ul a.bar-book:hover { background: var(--ink); color: var(--paper); }
+}
 
 
 
 /* implementation: a calmer page, white with one sun band */
-.impl-head { padding: clamp(3rem, 2rem + 5vw, 6.5rem) var(--margin) clamp(2.5rem, 2rem + 3vw, 4.5rem); border-bottom: 2px solid var(--ink); }
-.impl-head .eyebrow { font-size: var(--step-small); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
-.impl-head h1 { margin-top: .75rem; font-size: var(--step-head); max-width: 16ch; }
+.impl-head { padding: clamp(3rem, 2rem + 5vw, 6.5rem) var(--margin) clamp(2.5rem, 2rem + 3vw, 4.5rem); border-bottom: 2px solid var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) clamp(12rem, 18vw, 16rem); gap: clamp(2rem, 4vw, 4rem); align-items: end; }
+.impl-head h1 { font-size: var(--step-head); max-width: 16ch; }
 .impl-head .lead { margin-top: 1.25rem; max-width: 44ch; }
+.impl-head .lead + p { margin-top: 1rem; max-width: 52ch; }
+.impl-me img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 22%; }
+.impl-me figcaption { margin-top: .8rem; font-size: var(--step-small); color: var(--ink-soft); }
 .impl-head .actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
 .impl-list { padding: 0 var(--margin); }
 .impl-row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(1rem, 4vw, 4rem); padding: clamp(2rem, 1.5rem + 2vw, 3.25rem) 0; border-bottom: 1px solid var(--paper-soft); }
 .impl-row h2 { font-size: clamp(1.75rem, 1.1rem + 1.8vw, 2.75rem); max-width: 14ch; }
 .impl-row p + ul, .impl-row p + p { margin-top: 1rem; }
-.impl-row ul li { position: relative; padding-left: 1.4rem; }
+.impl-row ul li { position: relative; padding-left: 1.6rem; }
 .impl-row ul li + li { margin-top: .35rem; }
-.impl-row ul li::before { content: ""; position: absolute; left: 0; top: .62em; width: .55rem; height: .55rem; background: var(--sun); outline: 2px solid var(--ink); outline-offset: -2px; }
+.impl-row ul li::before { content: "\2713"; position: absolute; left: 0; top: -.15em; font-family: var(--font-hand); font-size: 1.35rem; color: var(--ink); }
+.impl-row ul + p { margin-top: 1rem; }
+.impl-proof { margin: clamp(3rem, 2rem + 4vw, 5.5rem) var(--margin) 0; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 1.25rem; }
+.quote { background: var(--blackwater); color: var(--paper); padding: clamp(1.5rem, 3vw, 2.5rem); }
+.quote blockquote { font-size: var(--step-lead); line-height: 1.35; }
+.quote figcaption { margin-top: 1.25rem; font-size: var(--step-small); color: var(--paper-soft); }
+.quote figcaption a { color: var(--paper); }
+.impl-stat { background: var(--gulf); padding: clamp(1.5rem, 3vw, 2.5rem); font-size: var(--step-lead); line-height: 1.38; }
 .impl-row .tools { margin-top: 1rem; font-size: var(--step-small); color: var(--ink-soft); }
 .impl-start { margin: clamp(3rem, 2rem + 4vw, 5.5rem) var(--margin); padding: clamp(2rem, 1.5rem + 3vw, 3.5rem); background: var(--sun); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 1.5rem 3rem; align-items: center; }
 .impl-start h2 { font-size: clamp(2rem, 1.2rem + 2.4vw, 3.5rem); }
 .impl-start p { margin-top: .75rem; max-width: 46ch; }
-.impl-start .btn { justify-self: start; }
+.impl-start .cta { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
 .impl-cred { padding: 0 var(--margin) clamp(3rem, 2rem + 4vw, 5rem); font-size: var(--step-small); color: var(--ink-soft); }
 .impl-cred a { color: var(--ink); }
 .foot { background: var(--white-2); color: var(--ink-soft); padding: 2rem var(--margin); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem; font-size: var(--step-small); }
 .foot ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: -.75rem; }
 .foot a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink); text-decoration: none; }
 .foot a:hover { text-decoration: underline; }
-@media (max-width: 800px) { .impl-row, .impl-start { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 640px) { .bar ul li:not(:last-child) { display: none; } }
+@media (max-width: 800px) {
+  .impl-row, .impl-start, .impl-proof, .impl-head { grid-template-columns: minmax(0, 1fr); }
+  .impl-me { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1.1rem; align-items: center; max-width: 34rem; }
+  .impl-me figcaption { margin-top: 0; }
+}
+@media (max-width: 640px) {
+  .bar { flex-wrap: wrap; row-gap: 0; }
+  .bar ul { width: 100%; justify-content: space-between; gap: .5rem; }
+}
 </style>
 </head>
 <body>
@@ -153,29 +174,36 @@ p { max-width: 62ch; text-wrap: pretty; }
   <a class="mark" href="/">Ligaya Beebe</a>
   <ul>
     <li><a href="/#services">Services</a></li>
+    <li><a href="/#designed">Courses</a></li>
     <li><a href="/portfolio/">Portfolio</a></li>
     <li><a href="/blog/">Blog</a></li>
-    <li><a class="tlink" href="https://calendly.com/ligaya-b/chat" target="_blank" rel="noopener">Book a call</a></li>
+    <li><a class="tlink bar-book" href="https://calendly.com/ligaya-b/chat" target="_blank" rel="noopener">Book a call<span class="sr-only"> (opens in a new tab)</span></a></li>
   </ul>
 </nav>
 
 <main id="main">
 <header class="impl-head">
-  <p class="eyebrow">L. Beebe, LLC</p>
-  <h1 class="display">AI implementation</h1>
-  <p class="lead">I set up the AI tools your team needs, build what they’ll use, and train them to run it.</p>
-  <div class="actions">
-    <a class="btn" href="https://calendly.com/ligaya-b/chat" target="_blank" rel="noopener">Book a free 30-minute call</a>
+  <div>
+    <h1 class="display">AI implementation</h1>
+    <p class="lead">I set up the AI tools your team needs, build what they’ll use, and train them to run it.</p>
+    <p>If you bought licenses and can’t tell whether anyone uses them, that’s exactly where I start.</p>
+    <div class="actions">
+      <a class="btn" href="https://calendly.com/ligaya-b/chat" target="_blank" rel="noopener">Book a free 30-minute call<span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
   </div>
+  <figure class="impl-me">
+    <img src="/portrait.jpg" width="896" height="1152" alt="Ligaya Beebe, a woman with shoulder-length dark hair, in a black blazer over a cream top, smiling slightly in a warmly lit room">
+    <figcaption>Ligaya Beebe. 200+ professionals trained as of October 2026, most of whom would never call themselves technical.</figcaption>
+  </figure>
 </header>
 
 <div class="impl-list">
   <section class="impl-row" aria-labelledby="r1">
-    <h2 class="display" id="r1">Set up and run the tools</h2>
+    <h2 class="display" id="r1">Set up the tools</h2>
     <div>
       <p>I set up and run testing workspaces for your team in Copilot, ChatGPT or Claude, so people can try AI on their real work within your IT team’s guidelines.</p>
       <ul>
-        <li>Accounts, seats and named-user access</li>
+        <li>Accounts, seats and named-user access, handled</li>
         <li>Admin settings configured to match your policies</li>
         <li>A separate workspace for testing, kept apart from your main systems</li>
         <li>Ongoing administration once it’s running</li>
@@ -184,42 +212,69 @@ p { max-width: 62ch; text-wrap: pretty; }
     </div>
   </section>
   <section class="impl-row" aria-labelledby="r2">
-    <h2 class="display" id="r2">Build agents and workflows</h2>
+    <h2 class="display" id="r2">Build the agent</h2>
     <div>
-      <p>Lightweight agents and workflows built around tasks your team already does, and stress-tested before anyone relies on them.</p>
+      <p>Lightweight workflows and agents that fit how your team already works.</p>
+      <ul>
+        <li>Built around a task your team already does</li>
+        <li>Stress-tested before your team relies on it</li>
+        <li>For deeper technical builds, I bring in an experienced engineer</li>
+      </ul>
+      <p class="tools">Certified AI agent builder (MindStudio Level 3). Claude, ChatGPT, Codex, NotebookLM.</p>
     </div>
   </section>
   <section class="impl-row" aria-labelledby="r3">
     <h2 class="display" id="r3">Train the team</h2>
     <div>
       <p>Hands-on training on your own tools and your team’s real work, so people use the seats you pay for and can run what we built.</p>
+      <ul>
+        <li>Hands on the keyboard from the first session</li>
+        <li>Built on your team’s actual work</li>
+        <li>A recorded training library, so new hires get trained too</li>
+      </ul>
     </div>
   </section>
   <section class="impl-row" aria-labelledby="r4">
-    <h2 class="display" id="r4">Deeper technical work</h2>
+    <h2 class="display" id="r4">For your IT team</h2>
     <div>
-      <p>I don’t build production software. For deeper technical work, I partner with an experienced engineer.</p>
+      <p>I work within your IT team’s guidelines, alongside them.</p>
+      <ul>
+        <li>Admin settings matched to your policies</li>
+        <li>Testing kept in a separate workspace, apart from your main systems</li>
+        <li>An acceptable-use policy and approved tool list your compliance team can sign off on</li>
+        <li>Training, so your team can run and change what we built</li>
+      </ul>
     </div>
   </section>
 </div>
 
+<section class="impl-proof" aria-labelledby="proof-h">
+  <h2 class="sr-only" id="proof-h">Results</h2>
+  <figure class="quote"><blockquote>“Ligaya did a terrific job offering AI training across all disciplines in our company. A week ago, very few people used AI. Now AI is being talked about in the kitchen, on our company chat and in general conversations. The best training has verifiable results. Ligaya’s results are awesome!”</blockquote><figcaption>Sam Sklaroff, CEO, Axxess Networks · <a href="https://www.linkedin.com/in/ligaya-beebe/details/recommendations/" target="_blank" rel="noopener">LinkedIn recommendation<span class="sr-only"> (opens in a new tab)</span></a></figcaption></figure>
+  <p class="impl-stat">After the Claude training, one Axxess team member estimated an RFP response would take 3 to 4 hours instead of 5 to 7.</p>
+</section>
+
 <section class="impl-start" aria-labelledby="start-h">
   <div>
     <h2 class="display" id="start-h">How it starts</h2>
-    <p>A free 30-minute call about what your team wants to test and what IT can support today.</p>
+    <p>A free 30-minute call about what your team wants to test and what IT can support today. No pitch deck.</p>
   </div>
-  <a class="btn btn-dark" href="https://calendly.com/ligaya-b/chat" target="_blank" rel="noopener">Book a free 30-minute call</a>
+  <div class="cta">
+    <a class="btn btn-dark" href="https://calendly.com/ligaya-b/chat" target="_blank" rel="noopener">Book a free 30-minute call<span class="sr-only"> (opens in a new tab)</span></a>
+    <a class="tlink" href="https://www.linkedin.com/in/ligaya-beebe/" target="_blank" rel="noopener">Or message me on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+  </div>
 </section>
 
-<p class="impl-cred">PMP. Certified AI agent builder (MindStudio Level 3). <a class="tlink" href="/">See all five ways to work together</a>.</p>
+<p class="impl-cred">Project Management Professional (PMP). <a class="tlink" href="/#services">See all five services</a>.</p>
 </main>
 
 <footer class="foot">
   <p>© 2026 L.&nbsp;Beebe, LLC, Estero, Florida. Updated <time datetime="2026-12-03">December 3, 2026</time>.</p>
   <ul>
-    <li><a href="/">For teams</a></li>
+    <li><a href="/#services">All services</a></li>
+    <li><a href="/hire">For hiring managers</a></li>
     <li><a href="/portfolio/">Portfolio</a></li>
-    <li><a href="https://github.com/1beebe" target="_blank" rel="noopener">GitHub</a></li>
+    <li><a href="https://github.com/1beebe" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
     <li><a href="/llms.txt">For AI agents</a></li>
     <li><a href="#main">Back to top</a></li>
   </ul>
