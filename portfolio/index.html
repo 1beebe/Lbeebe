@@ -189,6 +189,87 @@ p { max-width: 62ch; text-wrap: pretty; }
 .pf-close h2 { font-size: var(--step-head); max-width: 14ch; }
 .pf-close .actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
 .pf-close .tlink { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+.part-wide { grid-column: 1 / -1; }
+.fig-row { display: grid; gap: clamp(1.25rem, 3vw, 2rem); align-items: start; }
+.fig-row .cs-fig:has(.fig-photo) { grid-column: 1 / -1; }
+.cs-fig .fig-art.fig-photo { padding: 0; max-width: 52rem; background: #111; }
+.cs-fig .fig-art.fig-photo img { width: 100%; height: auto; }
+.video-preview { position: relative; display: block; color: inherit; text-decoration: none; }
+.video-preview .play {
+  position: absolute; left: 50%; top: 50%;
+  width: 4.25rem; height: 4.25rem;
+  margin: -2.125rem 0 0 -2.125rem;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 4px 0 var(--ink);
+  display: grid; place-items: center;
+}
+.video-preview .play svg { width: 1.35rem; height: 1.35rem; margin-left: .12rem; fill: var(--ink); }
+.video-preview:hover .play { background: var(--sun); }
+.video-preview:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+body.lb-open { overflow: hidden; }
+.lb-trigger { cursor: pointer; }
+.lb-trigger:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.lightbox {
+  position: fixed; inset: 0; z-index: 80;
+  background: rgba(21, 19, 15, .92);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: .75rem;
+  padding: max(1rem, env(safe-area-inset-top)) clamp(1rem, 3vw, 2rem) max(1.25rem, env(safe-area-inset-bottom));
+  color: var(--paper);
+}
+.lightbox[hidden] { display: none; }
+.lb-toolbar { display: flex; justify-content: flex-end; }
+.lb-close {
+  min-width: 2.75rem; min-height: 2.75rem;
+  padding: .4rem .7rem;
+  border: 2px solid var(--paper);
+  background: var(--accent);
+  color: var(--ink);
+  font: inherit; font-weight: 600;
+  box-shadow: 3px 4px 0 var(--ink);
+}
+.lb-close:hover { background: var(--sun); }
+.lb-stage {
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+.lb-stage img, .lb-stage svg, .lb-stage iframe, .lb-stage video {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto; height: auto;
+  background: #fbfaf6;
+}
+.lb-stage video {
+  width: min(100%, 56rem);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: min(70vh, 100%);
+  background: #000;
+}
+.lb-stage iframe {
+  width: min(100%, 56rem);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: min(70vh, 100%);
+  border: 0;
+  background: #000;
+}
+.lb-stage svg { width: min(100%, 52rem); background-color: #fbfaf6; background-image: linear-gradient(rgba(10,10,10,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(10,10,10,.055) 1px, transparent 1px); background-size: 18px 18px; }
+.lb-stage img { border: 2px solid var(--paper); }
+.lb-meta { max-width: 62rem; margin: 0 auto; width: 100%; }
+.lb-caption, .lb-alt { margin: 0; color: var(--paper); font-size: var(--step-small); max-width: 62ch; }
+.lb-alt { margin-top: .35rem; color: var(--paper-soft); }
+.lb-fallback { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .2rem; color: var(--sun); font-weight: 600; }
+.lb-fallback[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .lightbox { transition: none; }
+}
 @media (max-width: 1000px) {
   .jump ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cs-sum { grid-template-columns: 7.5rem minmax(0, 1fr); }
@@ -293,7 +374,15 @@ p { max-width: 62ch; text-wrap: pretty; }
     <span class="cs-toggle hand" aria-hidden="true"><span class="t-open">Read it</span><span class="t-close">Fold it up</span></span>
   </summary>
   <div class="cs-body">
-<section class="part"><h3>Audience and problem</h3><ul class="ticks"><li>Forty English teachers outside the US, most of them non-native English speakers</li><li>A ten-week virtual exchange, October to December 2021, across time zones</li><li>It had to build their skill at teaching digital citizenship and end in something they could use in their own classrooms, even for teachers who couldn’t make every live session</li></ul></section><section class="part"><h3>My role</h3><p>Program designer and project manager.</p><ul class="ticks"><li>I designed the program in the winning proposal. It won funding and was renewed twice on that design, around $140,000 in new grant revenue.</li><li>I set the course up on Canvas and wrote the Canvas orientation walkthrough.</li><li>I onboarded facilitators through three workshops (Canvas, engagement strategies, and module review with async plans), then ran weekly facilitator meetings.</li></ul></section><section class="part"><h3>Design decisions and why</h3><ul class="ticks"><li><b>One live hour, about three hours async:</b> a teacher who missed the live session still had a complete week.</li><li><b>Pods of about ten per facilitator:</b> feedback stayed personal at a distance.</li><li><b>A unit plan at the end:</b> adults commit to learning they can put to work right away.</li><li><b>Tasks over open discussion:</b> when the data showed task-based async activities drew more engagement, I shifted the recommendations for the next round toward tasks and a lighter weekly load.</li></ul></section><section class="part"><h3>What it looks like</h3><figure class="cs-fig"><div class="graph fig-art"><svg class="doodle" viewBox="0 0 420 300" role="img" aria-label="One week of the course: a live hour, then four async parts in order: Prepare, Interact, Apply and Extend, Supplemental">
+<section class="part"><h3>Audience and problem</h3><ul class="ticks"><li>Forty English teachers outside the US, most of them non-native English speakers</li><li>A ten-week virtual exchange, October to December 2021, across time zones</li><li>It had to build their skill at teaching digital citizenship and end in something they could use in their own classrooms, even for teachers who couldn’t make every live session</li></ul></section><section class="part"><h3>My role</h3><p>Program designer and project manager.</p><ul class="ticks"><li>I designed the program in the winning proposal. It won funding and was renewed twice on that design, around $140,000 in new grant revenue.</li><li>I set the course up on Canvas and wrote the Canvas orientation walkthrough.</li><li>I onboarded facilitators through three workshops (Canvas, engagement strategies, and module review with async plans), then ran weekly facilitator meetings.</li></ul></section><section class="part"><h3>Design decisions and why</h3><ul class="ticks"><li><b>One live hour, about three hours async:</b> a teacher who missed the live session still had a complete week.</li><li><b>Pods of about ten per facilitator:</b> feedback stayed personal at a distance.</li><li><b>A unit plan at the end:</b> adults commit to learning they can put to work right away.</li><li><b>Tasks over open discussion:</b> the first-run data showed that task-based async activities drew more engagement than open discussion, so I recommended that the next round lean on tasks and a lighter weekly load.</li></ul></section><section class="part part-wide"><h3>What it looks like</h3><div class="fig-row">
+<figure class="cs-fig"><a class="video-preview fig-art fig-photo" href="https://youtu.be/TyL4vql07Hw" target="_blank" rel="noopener">
+<img src="/portfolio/digital-citizenship-walkthrough.jpg" width="1280" height="720" alt="Screenshot from the Canvas orientation walkthrough I recorded, showing the course in student view.">
+<span class="play" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><polygon points="6,3 18,10 6,17"/></svg></span>
+<span class="sr-only">Watch the Canvas walkthrough on YouTube</span>
+</a>
+<figcaption>The Canvas orientation walkthrough I wrote and recorded, so facilitators could see the course the way a teacher would. It shows the live-plus-async week in the platform learners actually used.</figcaption>
+</figure>
+<figure class="cs-fig"><div class="graph fig-art"><svg class="doodle" viewBox="0 0 420 300" role="img" aria-label="One week of the course: a live hour, then four async parts in order: Prepare, Interact, Apply and Extend, Supplemental">
 <rect class="w-sun" x="120" y="14" width="180" height="44" rx="6"/><rect class="pen" x="120" y="14" width="180" height="44" rx="6"/>
 <text x="210" y="43" text-anchor="middle" font-size="21">1 live hour</text>
 <path class="pen dash" d="M210 62 V84"/>
@@ -308,7 +397,8 @@ p { max-width: 62ch; text-wrap: pretty; }
 <path class="pen" d="M194 128 h28 M214 121 l8 7 l-8 7"/>
 <path class="pen" d="M312 170 q0 14 -100 14 q-100 0 -104 6 M114 184 l-6 8 l9 3"/>
 <path class="pen" d="M194 232 h28 M214 225 l8 7 l-8 7"/>
-</svg></div><figcaption>Each week: one live hour, then async work in four parts, in this order.</figcaption><a class="tlink" href="https://youtu.be/TyL4vql07Hw" target="_blank" rel="noopener">Watch the Canvas walkthrough</a></figure></section><section class="part"><h3>Evidence</h3><ul class="stats"><li><strong class="display">39 of 40</strong><span>teachers finished</span></li><li><strong class="display">80%</strong><span>earned certificates (31 teachers)</span></li><li><strong class="display">About 92%</strong><span>met or exceeded objectives on the funder’s post-survey</span></li><li><strong class="display">56%</strong><span>average live attendance, so the async design carried the course for everyone who couldn’t attend</span></li></ul><p>The funder renewed the design twice.</p></section>
+</svg></div><figcaption>Each week: one live hour, then async work in four parts, in this order.</figcaption></figure>
+</div></section><section class="part"><h3>Evidence</h3><ul class="stats"><li><strong class="display">39 of 40</strong><span>teachers finished</span></li><li><strong class="display">80%</strong><span>earned certificates (31 teachers)</span></li><li><strong class="display">About 92%</strong><span>met or exceeded objectives on the funder’s post-survey</span></li><li><strong class="display">56%</strong><span>average live attendance, so the async design carried the course for everyone who couldn’t attend</span></li></ul><p>The funder renewed the design twice.</p></section>
   </div>
 </details>
 <details class="cs" id="rise">
@@ -327,13 +417,18 @@ p { max-width: 62ch; text-wrap: pretty; }
     <span class="cs-title">
       <span class="cs-kicker hand">Articulate Rise · 14-module program · 2026</span>
       <h2 class="display" id="rise-h">Instructor training in Articulate Rise</h2>
-      <span class="cs-dek">Interactive modules for instructors of adult learners, built faster without changing a word of the source text.</span>
+      <span class="cs-dek">The client’s content, built into interactive Rise modules for instructors of adult learners.</span>
     </span>
     <span class="cs-head-stat"><strong class="display">6.87 → 4.48</strong><span>hours to build a module</span></span>
     <span class="cs-toggle hand" aria-hidden="true"><span class="t-open">Read it</span><span class="t-close">Fold it up</span></span>
   </summary>
   <div class="cs-body">
-<section class="part"><h3>Audience and problem</h3><ul class="ticks"><li>Instructors of adult learners, in a fourteen-module training program</li><li>Each module is a Rise course in four chapters: Pre-Learning, Reading, a Small Group Case Study, and Questions to Guide Your Practice</li><li>The Reading chapter is a formatted textbook chapter whose text can’t change</li><li>The challenge: consistent, interactive modules at a pace the program could afford</li></ul></section><section class="part"><h3>My role</h3><p>Instructional designer and developer on a subcontract.</p><ul class="ticks"><li>I built three modules: Connecting with Adult Learners, Outcome-Based Education, and Creating a Culture of Feedback.</li></ul></section><section class="part"><h3>Design decisions and why</h3><ul class="ticks"><li><b>Pre-Learning does the most:</b> it’s the most interactive chapter, so instructors draw on what they already know before they read. Adults learn by connecting new ideas to experience.</li><li><b>The reading stays as written:</b> the chapter keeps the author’s words exactly and does its work through formatting, so it’s easy to scan.</li><li><b>AI drafts the whole module first:</b> Claude Code “lets me focus on instructional design decisions rather than copy-pasting,” and gives me a bird’s eye view of the whole module.</li><li><b>Consistency from that view:</b> formatting and photo choices stay consistent across chapters.</li><li><b>Custom blocks when Rise can’t:</b> a coding agent builds them.</li></ul></section><section class="part"><h3>What it looks like</h3><figure class="cs-fig"><div class="graph fig-art"><svg class="doodle" viewBox="0 0 420 300" role="img" aria-label="The build workflow in four steps: the source chapter, kept as written; Claude Code drafts the whole module; I make the design calls, the highlighted step; then it is built in Rise">
+<section class="part"><h3>Audience and problem</h3><ul class="ticks"><li>Instructors of adult learners, in a fourteen-module training program</li><li>Each module had to follow the same four-part pattern already set for the program</li><li>One part is a source chapter whose wording has to stay as written</li><li>The challenge: consistent, interactive modules at a pace the program could afford</li></ul></section><section class="part"><h3>My role</h3><p>Rise developer on a subcontract.</p><ul class="ticks"><li>The client provided all of the content. I built three modules in Articulate Rise: the formatting, the interactions, the custom blocks, and an AI-assisted build workflow.</li></ul></section><section class="part"><h3>How I built it</h3><ul class="ticks"><li><b>The source chapter stays as written:</b> the client’s wording stays exactly as provided, and I did the work through formatting, so it is easy to scan.</li><li><b>A coding agent drafts the whole module first,</b> which cut my build time per module from 6.87 hours to 4.48 hours, about 35%.</li><li><b>Consistency across chapters:</b> formatting and photo choices stay consistent from the full-module draft.</li><li><b>Custom blocks when Rise has no native way to present part of the client’s content:</b> a coding agent builds them.</li></ul></section><section class="part part-wide"><h3>What it looks like</h3><div class="fig-row">
+<figure class="cs-fig">
+<p><a class="btn btn-dark" href="/portfolio/samples/practice-module/">Open the recreated practice block</a></p>
+<figcaption>A recreation of a custom block I built in Rise to present client-provided content. The example wording is original placeholder text I wrote for this portfolio.</figcaption>
+</figure>
+<figure class="cs-fig"><div class="graph fig-art"><svg class="doodle" viewBox="0 0 420 300" role="img" aria-label="The build workflow in four steps: the source chapter, kept as written; Claude Code drafts the whole module; I finish the build, the highlighted step; then it is built in Rise">
 <rect class="w-paper" x="24" y="20" width="168" height="110"/><rect class="pen" x="24" y="20" width="168" height="110"/>
 <text x="108" y="50" text-anchor="middle" font-size="19">1 Source chapter</text>
 <path class="pen thin" d="M48 70 h120 M48 86 h108 M48 102 h116"/>
@@ -341,7 +436,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 <text x="312" y="50" text-anchor="middle" font-size="21">2 Claude Code</text><text x="312" y="74" text-anchor="middle" font-size="21">drafts it all</text>
 <path class="pen thin" d="M262 94 h20 v18 h-20 z M292 94 h20 v18 h-20 z M322 94 h20 v18 h-20 z M352 94 h12 v18 h-12"/>
 <rect class="w-sun" x="24" y="170" width="168" height="110"/><rect class="pen" x="24" y="170" width="168" height="110"/>
-<text x="108" y="200" text-anchor="middle" font-size="21">3 I make the</text><text x="108" y="224" text-anchor="middle" font-size="21">design calls</text>
+<text x="108" y="200" text-anchor="middle" font-size="21">3 I finish</text><text x="108" y="224" text-anchor="middle" font-size="21">the build</text>
 <path class="pen" d="M62 250 l8 8 l14 -18 M104 250 l8 8 l14 -18 M146 250 l8 8 l14 -18"/>
 <rect class="w-gulf" x="228" y="170" width="168" height="110"/><rect class="pen" x="228" y="170" width="168" height="110"/>
 <text x="312" y="200" text-anchor="middle" font-size="21">4 Built in Rise</text>
@@ -349,7 +444,8 @@ p { max-width: 62ch; text-wrap: pretty; }
 <path class="pen" d="M194 75 h28 M214 68 l8 7 l-8 7"/>
 <path class="pen" d="M312 134 q0 18 -100 18 q-100 0 -104 10 M114 154 l-6 8 l9 3"/>
 <path class="pen" d="M194 225 h28 M214 218 l8 7 l-8 7"/>
-</svg></div><figcaption>The build workflow. The highlighted step is where my time goes now.</figcaption></figure></section><section class="part"><h3>Evidence</h3><ul class="stats"><li><strong class="display">6.87 → 4.48</strong><span>hours to build a module, from my timesheet</span></li><li><strong class="display">About 35%</strong><span>less build time per module</span></li><li><strong class="display">3</strong><span>modules delivered for review</span></li></ul></section>
+</svg></div><figcaption>The build workflow I use now. The highlighted step is where my time goes: finishing the draft, including formatting, interactions, and consistency.</figcaption></figure>
+</div></section><section class="part"><h3>Evidence</h3><ul class="stats"><li><strong class="display">6.87 → 4.48</strong><span>hours to build a module, from my timesheet</span></li><li><strong class="display">About 35%</strong><span>less build time per module</span></li><li><strong class="display">3</strong><span>modules delivered for review</span></li></ul></section>
   </div>
 </details>
 <details class="cs" id="consent">
@@ -378,7 +474,17 @@ p { max-width: 62ch; text-wrap: pretty; }
     <span class="cs-toggle hand" aria-hidden="true"><span class="t-open">Read it</span><span class="t-close">Fold it up</span></span>
   </summary>
   <div class="cs-body">
-<section class="part"><h3>Audience and problem</h3><ul class="ticks"><li>Health teachers for middle school and grade 9</li><li>The client had a set of comics and an approved curriculum outline, but no way for a teacher to walk into a classroom and teach with them</li><li>For a district to adopt the material, it had to align to California’s required standards</li></ul></section><section class="part"><h3>My role</h3><p>Freelance curriculum designer.</p><ul class="ticks"><li>I turned the client’s comics into a five-session scope and sequence for grades 7 and 8.</li><li>I wrote lesson plans for grades 7, 8 and 9, with slide decks, student worksheets and Kahoot quizzes, all aligned to the approved outline.</li></ul></section><section class="part"><h3>Design decisions and why</h3><ul class="ticks"><li><b>Standards in every session:</b> each maps to the California Healthy Youth Act and the state’s Health Education Content Standards, because adoption depends on it.</li><li><b>One comic per session:</b> the client’s content stays at the center.</li><li><b>Practice, not lecture:</b> values cards, an anonymous question box, jigsaw, a true or false game, role-play, exit tickets and a personal action plan, so students practice and teachers get quick checks for understanding.</li><li><b>An action table in every plan:</b> what the facilitator does beside what students do, so a teacher new to the topic can run the session as written.</li><li><b>Teacher-ready files, not an LMS course:</b> that’s how health teachers actually work.</li></ul></section><section class="part"><h3>What it looks like</h3><figure class="cs-fig"><div class="graph fig-art"><svg class="doodle" viewBox="0 0 420 300" role="img" aria-label="One comic anchors one session: the lesson plan names the standard it meets, the activities around the comic, and an action table of what the facilitator does and what students do">
+<section class="part"><h3>Audience and problem</h3><ul class="ticks"><li>Health teachers for middle school and grade 9</li><li>The client had a set of comics and an approved curriculum outline, and needed a way for a teacher to walk into a classroom and teach with them</li><li>For a district to adopt the material, it had to align to California’s required standards</li></ul></section><section class="part"><h3>My role</h3><p>Freelance curriculum designer.</p><ul class="ticks"><li>I turned the client’s comics into a five-session scope and sequence for grades 7 and 8.</li><li>I wrote lesson plans for grades 7, 8 and 9, with slide decks, student worksheets and Kahoot quizzes, all aligned to the approved outline.</li></ul></section><section class="part"><h3>Design decisions and why</h3><ul class="ticks"><li><b>Standards in every session:</b> each maps to the California Healthy Youth Act and the state’s Health Education Content Standards, because adoption depends on it.</li><li><b>One comic per session,</b> so the client’s content stays at the center.</li><li><b>Practice in every session:</b> values cards, an anonymous question box, jigsaw, a true or false game, role-play, exit tickets and a personal action plan, so students practice and teachers get quick checks for understanding.</li><li><b>An action table in every plan:</b> what the facilitator does beside what students do, so a teacher new to the topic can run the session as written.</li><li><b>Teacher-ready files a health teacher can use in class,</b> because that is how they actually work.</li></ul></section><section class="part part-wide"><h3>What it looks like</h3>
+<div class="fig-row">
+<figure class="cs-fig">
+  <a class="video-preview fig-art fig-photo" href="/portfolio/consent/ongoing-consent-ver2.mp4" data-kind="mp4" target="_blank" rel="noopener">
+    <img src="/portfolio/consent/poster.jpg" width="1920" height="1080" alt="Two smiling stick-figure characters sharing a kiss, from an animated consent-education comics sequence I built in Canva." loading="lazy">
+    <span class="play" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><polygon points="6,3 18,10 6,17"/></svg></span>
+    <span class="sr-only">Play the animated sequence</span>
+  </a>
+  <figcaption>Animated sequence I built in Canva for a consent-education comics series.</figcaption>
+</figure>
+<figure class="cs-fig"><div class="graph fig-art"><svg class="doodle" viewBox="0 0 420 300" role="img" aria-label="One comic anchors one session: the lesson plan names the standard it meets, the activities around the comic, and an action table of what the facilitator does and what students do">
 <rect class="w-pink" x="20" y="40" width="110" height="110"/><rect class="pen" x="20" y="40" width="110" height="110"/>
 <circle class="pen thin" cx="56" cy="104" r="14"/><circle class="pen thin" cx="96" cy="104" r="14"/>
 <ellipse class="w-paper" cx="58" cy="66" rx="24" ry="12"/><ellipse class="pen thin" cx="58" cy="66" rx="24" ry="12"/>
@@ -395,7 +501,8 @@ p { max-width: 62ch; text-wrap: pretty; }
 <path class="pen thin" d="M292 176 v94 M200 202 h184"/>
 <text x="246" y="194" text-anchor="middle" font-size="14">facilitator</text><text x="338" y="194" text-anchor="middle" font-size="14">students</text>
 <path class="pen thin" d="M212 220 h64 M212 238 h52 M212 256 h60 M304 220 h66 M304 238 h50 M304 256 h58"/>
-</svg></div><figcaption>How one comic becomes one session: the standard it meets, the activities around it, and the action table that carries a teacher through it.</figcaption></figure></section><section class="part"><h3>Evidence</h3><p>There’s no learner data, so the evidence is scope and rigor.</p><ul class="stats"><li><strong class="display">2</strong><span>grade bands</span></li><li><strong class="display">5</strong><span>sessions</span></li><li><strong class="display">3</strong><span>grades of lesson plans</span></li><li><strong class="display">Every</strong><span>session aligned to the standards</span></li></ul></section>
+</svg></div><figcaption>How one comic becomes one session: the standard it meets, the activities around it, and the action table that carries a teacher through it.</figcaption></figure>
+</div></section><section class="part"><h3>Evidence</h3><p>There’s no learner data, so the evidence is scope and rigor.</p><ul class="stats"><li><strong class="display">2</strong><span>grade bands</span></li><li><strong class="display">5</strong><span>sessions</span></li><li><strong class="display">3</strong><span>grades of lesson plans</span></li><li><strong class="display">Every</strong><span>session aligned to the standards</span></li></ul></section>
   </div>
 </details>
 <details class="cs" id="bootcamp">
@@ -415,7 +522,18 @@ p { max-width: 62ch; text-wrap: pretty; }
     <span class="cs-toggle hand" aria-hidden="true"><span class="t-open">Read it</span><span class="t-close">Fold it up</span></span>
   </summary>
   <div class="cs-body">
-<section class="part"><h3>Audience and problem</h3><ul class="ticks"><li>Very beginner digital marketers learning to use AI in their daily work, with ChatGPT as the main platform</li><li>They needed to build real things</li><li>The course had to work for people who couldn’t attend live</li></ul></section><section class="part"><h3>My role</h3><p>Curriculum designer and builder.</p><ul class="ticks"><li>I designed the five-week second version.</li><li>I built the school on LearnWorlds, 50 units in 21 sections, and I’m now moving it to HighLevel.</li></ul></section><section class="part"><h3>Design decisions and why</h3><ul class="ticks"><li><b>Async stands on its own:</b> “somebody should be able to join the course and only be able to build everything from the asynchronous assets.”</li><li><b>The learner picks by hand:</b> the core repurposing exercise splits extracting ideas from generating content, with the learner choosing in between, so judgment stays with the person, not the tool.</li><li><b>A portfolio by week five:</b> a course buddy saves each week’s work, so learners finish with something to show.</li><li><b>Evaluation from day one:</b> a survey, knowledge checks and a post-survey, organized by Kirkpatrick level.</li></ul></section><section class="part"><h3>What it looks like</h3><figure class="cs-fig"><div class="graph fig-art"><svg class="doodle" viewBox="0 0 420 300" role="img" aria-label="The repurposing exercise: the learner's own content goes in, AI extracts ideas, the learner picks the ideas by hand, then AI generates content from only those, and each week's work goes into a portfolio">
+<section class="part"><h3>Audience and problem</h3><ul class="ticks"><li>Very beginner digital marketers learning to use AI in their daily work, with ChatGPT as the main platform</li><li>They needed to build real things</li><li>The course had to work for people who couldn’t attend live</li></ul></section><section class="part"><h3>My role</h3><p>Curriculum designer and builder.</p><ul class="ticks"><li>I designed the five-week second version.</li><li>I built the school on LearnWorlds, 50 units in 21 sections, and I’m now moving it to HighLevel.</li><li>Built a graded SCORM knowledge check with Claude Code and loaded it into LearnWorlds as the bootcamp’s final check (8 of 10 to pass).</li></ul></section><section class="part"><h3>Design decisions and why</h3><ul class="ticks"><li><b>Async stands on its own:</b> “somebody should be able to join the course and only be able to build everything from the asynchronous assets.”</li><li><b>The learner picks by hand:</b> the core repurposing exercise splits extracting ideas from generating content, and the learner chooses in between, so judgment stays with the person.</li><li><b>A portfolio by week five:</b> a course buddy saves each week’s work, so learners finish with something to show.</li><li><b>Evaluation from day one:</b> a survey, knowledge checks and a post-survey, organized by Kirkpatrick level.</li></ul></section><section class="part part-wide"><h3>What it looks like</h3><div class="fig-row">
+<figure class="cs-fig"><div class="fig-art fig-photo">
+<img src="/portfolio/bootcamp-voice-practice.jpg" width="1334" height="1002" alt="LearnWorlds unit titled Does It Actually Sound Like You, an async practice where learners compare their writing to an AI draft.">
+</div>
+<figcaption>A practice unit I built in LearnWorlds. Learners have AI write something, write the same thing themselves, and compare the two, so they can hear whether the output actually sounds like them.</figcaption>
+</figure>
+<figure class="cs-fig"><div class="fig-art fig-photo">
+<img src="/portfolio/bootcamp-scorm-knowledge-check.jpg" width="1324" height="984" alt="A graded knowledge check titled What Stuck From the Bootcamp, showing question 1 of 10 about how an LLM generates text, with a passing score of 8 of 10.">
+</div>
+<figcaption>The graded SCORM knowledge check, running in LearnWorlds.</figcaption>
+</figure>
+<figure class="cs-fig"><div class="graph fig-art"><svg class="doodle" viewBox="0 0 420 300" role="img" aria-label="The repurposing exercise: the learner's own content goes in, AI extracts ideas, the learner picks the ideas by hand, then AI generates content from only those, and each week's work goes into a portfolio">
 <rect class="w-paper" x="20" y="24" width="96" height="120"/><rect class="pen" x="20" y="24" width="96" height="120"/>
 <path class="pen thin" d="M36 52 h64 M36 70 h56 M36 88 h62 M36 106 h48"/>
 <text x="68" y="172" text-anchor="middle" font-size="18">your content</text>
@@ -435,7 +553,8 @@ p { max-width: 62ch; text-wrap: pretty; }
 <text x="310" y="266" text-anchor="middle" font-size="18">week 5 portfolio</text>
 <text x="40" y="246" font-size="17">saved by your</text><text x="40" y="268" font-size="17">course buddy</text>
 <path class="pen thin" d="M160 252 h40 M192 246 l8 6 l-8 6"/>
-</svg></div><figcaption>The repurposing exercise. AI extracts the ideas and drafts the posts, and the learner chooses in between.</figcaption></figure></section><section class="part"><h3>Evidence</h3><p>The cohort is running now. Until the post-survey, the evidence is the build and the plan to measure it.</p><ul class="stats"><li><strong class="display">5</strong><span>weeks</span></li><li><strong class="display">50</strong><span>units in 21 sections</span></li><li><strong class="display">3</strong><span>evaluation points: a survey, knowledge checks and a post-survey</span></li></ul></section>
+</svg></div><figcaption>The repurposing exercise. AI extracts the ideas and drafts the posts, and the learner chooses in between.</figcaption></figure>
+</div></section><section class="part"><h3>Evidence</h3><p>The cohort is running now. Until the post-survey, the evidence is the build and the plan to measure it.</p><ul class="stats"><li><strong class="display">5</strong><span>weeks</span></li><li><strong class="display">50</strong><span>units in 21 sections</span></li><li><strong class="display">3</strong><span>evaluation points: a survey, knowledge checks and a post-survey</span></li></ul></section>
   </div>
 </details>
 <details class="cs ew" id="earlier-work">
@@ -463,15 +582,15 @@ p { max-width: 62ch; text-wrap: pretty; }
   <div class="ew-grid">
     <div class="ew-note "><p class="cs-kicker hand">Since September 2026</p><h3>Vibecoding community of practice</h3><ul class="ticks"><li>I took over hosting and started the roster and attendance tracking.</li><li>75 people have registered since September 24, and nine regulars have come to three or more sessions.</li><li>Members have presented or hosted at least six sessions, so the group runs on its members’ own builds.</li></ul></div>
     <div class="ew-note "><p class="cs-kicker hand">Peer cohort · 2025</p><h3>AI Architect Program</h3><ul class="ticks"><li>A peer cohort for job seekers learning to build with AI.</li><li>144 registrants and 96% satisfaction.</li></ul><a class="tlink" href="https://1beebe.github.io/ai-architect-program/AI-Architect-Program-Report.html" target="_blank" rel="noopener">Read the report</a></div>
-    <div class="ew-note "><p class="cs-kicker hand">2024</p><h3>First organization-wide AI training at iEARN</h3><ul class="ticks"><li>A lunch and learn on using ChatGPT for education program design, held before the organization had an AI use policy.</li><li>Afterward, I saw one department that attended begin using ChatGPT extensively for its teacher training materials.</li></ul></div>
+    <div class="ew-note "><p class="cs-kicker hand">2024</p><h3>Organization-wide AI training at iEARN</h3><ul class="ticks"><li>A lunch and learn on using ChatGPT for education program design.</li><li>Afterward, some teams began using it in their own training materials.</li></ul></div>
   </div>
   <h3 class="ew-group">2009 to 2016</h3>
   <div class="ew-grid">
-    <div class="ew-note wide"><p class="cs-kicker hand">Qinghai, China · 2012 to 2015</p><h3>Xiangbala Foundation, project manager</h3><ul class="ticks"><li>I designed job readiness programs for Tibetan youth and moved the foundation from counting participants to showing impact, which made it more competitive for grants.</li><li><b>First Job Experience Program:</b> a train-the-trainer model. College students completed an eight-day intensive, then spent about two weeks of school holidays running career-awareness camps for middle and high school students.</li><li><b>Pilot results:</b> in the 2013 to 2014 Work Readiness Camps, 100% of camp participants stayed in school, and guardians and the students’ own teachers reported higher motivation to attend.</li><li><b>Scale-up, July 2014:</b> about 50 university students trained in resumes and interviews, 12 selected as camp teachers with 30+ hours of teacher training, and 60 students in three eight-day camps.</li><li><b>2015 to 2016:</b> an 18-week version for 20 unemployed graduates: six weeks of work readiness and financial literacy training, a six-week internship, and a six-week capstone running financial literacy workshops in their home villages.</li><li>The foundation’s language academy grew from 15 to 100 students.</li></ul></div>
+    <div class="ew-note wide"><p class="cs-kicker hand">Qinghai, China · 2012 to 2015</p><h3>Xiangbala Foundation, project manager</h3><ul class="ticks"><li>I designed job readiness programs for Tibetan youth and moved the foundation from counting participants to showing impact, which made it more competitive for grants.</li><li>First Job Experience Program: a train-the-trainer model. College students completed an eight-day intensive, then ran career-awareness camps for middle and high school students during school holidays.</li><li>In the 2013 to 2014 Work Readiness Camps, 100% of camp participants stayed in school, and guardians and the students’ own teachers reported higher motivation to attend. The July 2014 scale-up trained about 50 university students, selected 12 as camp teachers, and reached 60 students in three camps.</li><li>In 2015 to 2016, an 18-week version for 20 unemployed graduates combined work readiness and financial literacy, an internship, and a capstone of workshops in their home villages. The foundation’s language academy grew from 15 to 100 students.</li></ul></div>
     <div class="ew-note "><p class="cs-kicker hand">Yunnan · 2015</p><h3>A faculty institute in China for a US school</h3><ul class="ticks"><li>I designed and led a 15-day institute for 14 faculty from a US international school, on China’s education system, with school visits, a mini-conference and guided evening discussions.</li><li>The proposal was shortlisted in 2014 against a large tour operator for its focus on professional development and people-to-people exchange.</li><li>The school’s coordinator called the evaluations overall very positive.</li></ul><blockquote class="ew-quote hand"><p>“Led us with grace and patience.”</p><p>“Very knowledgeable and patient.”</p><footer>Participants’ evaluations</footer></blockquote></div>
     <div class="ew-note "><p class="cs-kicker hand">Summers 2010 to 2014</p><h3>Teacher training for VIA</h3><ul class="ticks"><li>As VIA’s seasonal teacher trainer for five summers, I designed and delivered a weeklong TESOL course for new VIA Fellows in Guangzhou, Xining and Chiang Mai.</li><li>Before that, at Aston School in 2009 and 2010, I trained over 30 new EFL teachers and observed their classes.</li></ul></div>
-    <div class="ew-note "><p class="cs-kicker hand">2010</p><h3>Cross-cultural communication for AVI</h3><ul class="ticks"><li>A two-hour session in AVI’s in-country orientation for a new volunteer heading to China.</li><li>Five parts: a warm-up, what culture means, Chinese themes such as guanxi, gifting and learning styles, practice scenarios built on real communication breakdowns, and best practices the group wrote together.</li><li>Task-first, borrowing the Aston training format, because people remember what they said and did more than what they heard.</li></ul></div>
-  </div>
+    <div class="ew-note "><p class="cs-kicker hand">2010</p><h3>Cross-cultural communication for AVI</h3><ul class="ticks"><li>A two-hour session in AVI’s in-country orientation for a new volunteer heading to China.</li><li>The session was task-first, in the format I had used at Aston, because people remember what they said and did more than what they heard: a warm-up, what culture means, themes such as guanxi, gifting and learning styles, practice scenarios built on real communication breakdowns, and best practices the group wrote together.</li></ul></div>
+</div>
   </div>
 </details>
   </div>
@@ -486,7 +605,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 </main>
 
 <footer class="foot">
-  <p>© 2026 L.&nbsp;Beebe, LLC, Estero, Florida. Updated <time datetime="2026-11-24">November 24, 2026</time>.</p>
+  <p>© 2026 L.&nbsp;Beebe, LLC, Estero, Florida. Updated <time datetime="2026-11-30">November 30, 2026</time>.</p>
   <ul>
     <li><a href="/hire">For hiring managers</a></li>
     <li><a href="https://github.com/1beebe" target="_blank" rel="noopener">GitHub</a></li>
@@ -495,6 +614,19 @@ p { max-width: 62ch; text-wrap: pretty; }
     <li><a href="#top">Back to top</a></li>
   </ul>
 </footer>
+
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lb-caption">
+  <div class="lb-toolbar">
+    <button type="button" class="lb-close" aria-label="Close">Close</button>
+  </div>
+  <div class="lb-stage"></div>
+  <div class="lb-meta">
+    <p id="lb-caption" class="lb-caption"></p>
+    <p class="lb-alt" hidden></p>
+    <a class="lb-fallback tlink" hidden target="_blank" rel="noopener">Open the walkthrough on YouTube</a>
+  </div>
+</div>
 
 <script>
 // open the case study a link or address points at, and scroll to it
@@ -513,6 +645,170 @@ p { max-width: 62ch; text-wrap: pretty; }
   let was = [];
   window.addEventListener('beforeprint', () => { was = [...all()].map(d => d.open); all().forEach(d => d.open = true); });
   window.addEventListener('afterprint', () => all().forEach((d, i) => d.open = was[i]));
+})();
+
+// accessible lightbox for case images, screenshots, SVGs, and the Canvas walkthrough
+(() => {
+  const box = document.getElementById("lightbox");
+  if (!box) return;
+  const stage = box.querySelector(".lb-stage");
+  const captionEl = document.getElementById("lb-caption");
+  const altEl = box.querySelector(".lb-alt");
+  const fallback = box.querySelector(".lb-fallback");
+  const closeBtn = box.querySelector(".lb-close");
+  let lastFocus = null;
+
+  const focusables = () =>
+    [...box.querySelectorAll("button, [href], iframe, video")].filter((el) => !el.hasAttribute("hidden") && !el.disabled);
+
+  const setMeta = (caption, alt) => {
+    captionEl.textContent = caption || "";
+    const extra = alt && alt !== caption ? alt : "";
+    altEl.textContent = extra;
+    altEl.hidden = !extra;
+  };
+
+  const open = () => {
+    lastFocus = document.activeElement;
+    box.hidden = false;
+    document.body.classList.add("lb-open");
+    closeBtn.focus();
+  };
+
+  const close = () => {
+    stage.querySelectorAll("video").forEach((v) => { v.pause(); v.removeAttribute("src"); v.load(); });
+    stage.replaceChildren();
+    box.hidden = true;
+    document.body.classList.remove("lb-open");
+    fallback.hidden = true;
+    fallback.removeAttribute("href");
+    fallback.textContent = "Open the walkthrough on YouTube";
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+  };
+
+  const bindTrigger = (el, activate, label) => {
+    el.classList.add("lb-trigger");
+    if (el.tagName !== "A" && el.tagName !== "BUTTON") {
+      el.setAttribute("role", "button");
+      el.setAttribute("tabindex", "0");
+    }
+    el.setAttribute("aria-label", "View full screen. " + label);
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      activate();
+    });
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        activate();
+      }
+    });
+  };
+
+  document.querySelectorAll("figure.cs-fig").forEach((fig) => {
+    const video = fig.querySelector("a.video-preview");
+    const img = fig.querySelector(".fig-photo img");
+    const svgArt = fig.querySelector(".fig-art.graph");
+    const caption = (fig.querySelector("figcaption")?.textContent || "").trim();
+
+    if (video) {
+      const url = video.getAttribute("href");
+      const alt = img?.alt || "";
+      const isMp4 = video.dataset.kind === "mp4" || /\.mp4(\?|$)/i.test(url || "");
+      bindTrigger(video, () => {
+        stage.replaceChildren();
+        if (isMp4) {
+          const media = document.createElement("video");
+          media.src = url;
+          media.controls = true;
+          media.muted = true;
+          media.loop = true;
+          media.playsInline = true;
+          media.setAttribute("playsinline", "");
+          media.setAttribute("muted", "");
+          media.preload = "metadata";
+          media.poster = img?.currentSrc || img?.src || "";
+          media.title = caption || "Animated sequence";
+          stage.appendChild(media);
+          const play = media.play();
+          if (play && typeof play.catch === "function") play.catch(() => {});
+          fallback.hidden = false;
+          fallback.href = url;
+          fallback.textContent = "Open the animation in a new tab";
+        } else {
+          const id = (url.match(/(?:youtu\.be\/|v=)([A-Za-z0-9_-]{6,})/) || [])[1];
+          if (id) {
+            const iframe = document.createElement("iframe");
+            iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
+            iframe.title = "Canvas orientation walkthrough";
+            iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+            iframe.setAttribute("allowfullscreen", "");
+            iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+            stage.appendChild(iframe);
+          }
+          fallback.hidden = false;
+          fallback.href = url;
+          fallback.textContent = "Open the walkthrough on YouTube";
+        }
+        setMeta(caption, alt);
+        open();
+      }, alt || caption || (isMp4 ? "Animated sequence" : "Canvas walkthrough"));
+      return;
+    }
+
+    if (img) {
+      const trigger = img.closest(".fig-art") || img;
+      bindTrigger(trigger, () => {
+        stage.replaceChildren();
+        const copy = document.createElement("img");
+        copy.src = img.currentSrc || img.src;
+        copy.alt = img.alt || "";
+        stage.appendChild(copy);
+        fallback.hidden = true;
+        setMeta(caption, img.alt || "");
+        open();
+      }, img.alt || caption);
+      return;
+    }
+
+    if (svgArt) {
+      const svg = svgArt.querySelector("svg");
+      if (!svg) return;
+      const label = svg.getAttribute("aria-label") || caption;
+      bindTrigger(svgArt, () => {
+        stage.replaceChildren();
+        stage.appendChild(svg.cloneNode(true));
+        fallback.hidden = true;
+        setMeta(caption, label);
+        open();
+      }, label);
+    }
+  });
+
+  closeBtn.addEventListener("click", close);
+  box.addEventListener("click", (e) => {
+    if (e.target === box) close();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (box.hidden) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      close();
+    }
+    if (e.key === "Tab") {
+      const items = focusables();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
 })();
 </script>
 </body>
