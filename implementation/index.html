@@ -145,6 +145,20 @@ p { max-width: 62ch; text-wrap: pretty; }
 .quote figcaption a { color: var(--paper); }
 .impl-stat { background: var(--gulf); padding: clamp(1.5rem, 3vw, 2.5rem); font-size: var(--step-lead); line-height: 1.38; }
 .impl-row .tools { margin-top: 1rem; font-size: var(--step-small); color: var(--ink-soft); }
+/* worked example: the writing agent eval, told with the numbers from the field notes */
+.impl-ex { margin: clamp(3rem, 2rem + 4vw, 5.5rem) var(--margin) 0; border: 2px solid var(--ink); background: var(--white); padding: clamp(1.75rem, 1.25rem + 2.5vw, 3.25rem); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 1.5rem clamp(1rem, 4vw, 4rem); }
+.impl-ex .kicker { font-family: var(--font-hand); font-size: 1.15rem; }
+.impl-ex h2 { margin-top: .5rem; font-size: clamp(1.75rem, 1.1rem + 1.8vw, 2.75rem); max-width: 14ch; }
+.impl-ex .lede { font-size: var(--step-lead); line-height: 1.38; max-width: 40ch; }
+.impl-ex h3 { margin-top: 1.75rem; font-weight: 700; }
+.impl-ex .tally { margin-top: .6rem; }
+.impl-ex .tally li { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 0; border-bottom: 1px solid var(--paper-soft); }
+.impl-ex .tally b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.impl-ex .recs { margin-top: .6rem; }
+.impl-ex .recs li { position: relative; padding-left: 1.6rem; }
+.impl-ex .recs li + li { margin-top: .35rem; }
+.impl-ex .recs li::before { content: "\2713"; position: absolute; left: 0; top: -.15em; font-family: var(--font-hand); font-size: 1.35rem; }
+.impl-ex .note { margin-top: 1.5rem; font-size: var(--step-small); color: var(--ink-soft); }
 .impl-start { margin: clamp(3rem, 2rem + 4vw, 5.5rem) var(--margin); padding: clamp(2rem, 1.5rem + 3vw, 3.5rem); background: var(--sun); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 1.5rem 3rem; align-items: center; }
 .impl-start h2 { font-size: clamp(2rem, 1.2rem + 2.4vw, 3.5rem); }
 .impl-start p { margin-top: .75rem; max-width: 46ch; }
@@ -156,7 +170,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 .foot a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink); text-decoration: none; }
 .foot a:hover { text-decoration: underline; }
 @media (max-width: 800px) {
-  .impl-row, .impl-start, .impl-proof, .impl-head { grid-template-columns: minmax(0, 1fr); }
+  .impl-row, .impl-start, .impl-proof, .impl-head, .impl-ex { grid-template-columns: minmax(0, 1fr); }
   .impl-me { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1.1rem; align-items: center; max-width: 34rem; }
   .impl-me figcaption { margin-top: 0; }
 }
@@ -217,7 +231,7 @@ p { max-width: 62ch; text-wrap: pretty; }
       <p>Lightweight workflows and agents that fit how your team already works.</p>
       <ul>
         <li>Built around a task your team already does</li>
-        <li>Stress-tested before your team relies on it. For a nonprofit’s writing agent, the tests caught invented stats</li>
+        <li>Stress-tested before your team relies on it, <a class="tlink" href="#ex-h">like this nonprofit’s writing agent</a></li>
         <li>For deeper technical builds, I partner with Yong Tian, my 10xJobs co-founder and an experienced engineer</li>
       </ul>
       <p class="tools">Certified AI agent builder (MindStudio Level 3). Claude, ChatGPT, Codex, NotebookLM.</p>
@@ -248,6 +262,31 @@ p { max-width: 62ch; text-wrap: pretty; }
   </section>
 </div>
 
+<section class="impl-ex" aria-labelledby="ex-h">
+  <div>
+    <p class="kicker">An example</p>
+    <h2 class="display" id="ex-h">Testing a nonprofit’s writing agent</h2>
+  </div>
+  <div>
+    <p class="lede">I ran 42 test drafts through a nonprofit’s writing agent, 33 from a copy of it and 9 from the live one. Only 7 were ready to send. 13 needed edits, and 22 had something off.</p>
+    <h3>What the tests caught</h3>
+    <ul class="tally">
+      <li><span>Added facts that weren’t in the brief</span><b>21 of 42</b></li>
+      <li><span>Stated unsure details as fact</span><b>3 of 3</b></li>
+      <li><span>Put em dashes in headlines</span><b>16 of 42</b></li>
+      <li><span>Kept a line it had already rejected</span><b>13 of 42</b></li>
+    </ul>
+    <h3>What I recommended</h3>
+    <ul class="recs">
+      <li>Write [CONFIRM: x] whenever a fact is missing, instead of making one up</li>
+      <li>No em dashes in headlines or subject lines</li>
+      <li>A review checklist staff run on every draft: 5 checks, 3 outcomes</li>
+      <li>A start over button</li>
+      <li>A quarterly audit with the same 11 briefs</li>
+    </ul>
+    <p class="note">Agent evaluation in MindStudio, 2026. The findings belong to the client, so this example names no one.</p>
+  </div>
+</section>
 <section class="impl-proof" aria-labelledby="proof-h">
   <h2 class="sr-only" id="proof-h">Results</h2>
   <figure class="quote"><blockquote>“Ligaya did a terrific job offering AI training across all disciplines in our company. A week ago, very few people used AI. Now AI is being talked about in the kitchen, on our company chat and in general conversations. The best training has verifiable results. Ligaya’s results are awesome!”</blockquote><figcaption>Sam Sklaroff, CEO, Axxess Networks · <a href="https://www.linkedin.com/in/ligaya-beebe/details/recommendations/" target="_blank" rel="noopener">LinkedIn recommendation<span class="sr-only"> (opens in a new tab)</span></a></figcaption></figure>
