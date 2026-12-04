@@ -666,6 +666,14 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
 .facts { display: grid; gap: .45rem; font-size: var(--step-small); line-height: 1.45; }
 .facts b { font-weight: 600; }
 .card .tlink { margin-top: auto; padding-top: .35rem; align-self: flex-start; display: inline-flex; align-items: center; min-height: 2.75rem; }
+/* learning cards: they slide up and stack as you scroll on wide screens (armed by script; the grid above is the fallback) */
+.cs-stack.is-armed { --top: 6.5rem; --run: 45svh; height: calc(var(--stage-h) + (var(--n) - 1) * var(--run)); margin-bottom: calc(-1 * var(--tuck, 0px)); }
+.cs-stack.is-armed .cs-stage { position: sticky; top: var(--top); height: var(--stage-h); overflow: hidden; margin-top: -1.5rem; padding-top: 1.5rem; -webkit-mask-image: linear-gradient(to bottom, #000 var(--fade, calc(100% - 7rem)), transparent); mask-image: linear-gradient(to bottom, #000 var(--fade, calc(100% - 7rem)), transparent); }
+.cs-stack.is-armed .cards { display: block; position: relative; height: 100%; }
+.cs-stack.is-armed .card { position: absolute; left: 0; right: 0; top: 0; display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); clip-path: inset(-4rem -4rem var(--clip, -4rem) -4rem); transform-origin: 50% 0; transform: translateY(var(--y, 0px)) scale(var(--s, 1)); box-shadow: 0 -1px 0 rgba(10, 10, 10, .08), 0 -1.25rem 2.5rem -1.75rem rgba(10, 10, 10, .45); will-change: transform; }
+.cs-stack.is-armed .card-art { border-bottom: 0; border-right: 2px solid var(--ink); }
+.cs-stack.is-armed .card-body { padding: clamp(1.5rem, 2.4vw, 2.25rem); }
+.cs-stack.is-armed .card::after { content: ""; position: absolute; inset: 0; background: var(--ink); opacity: var(--dim, 0); pointer-events: none; }
 
 /* builds: drawn thumbs and image previews */
 .row-thumb.graph { display: grid; place-items: center; padding: .35rem; }
@@ -928,6 +936,8 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
   <div class="designed-head">
     <div><h2 class="h2 display" id="des-h">Learning I’ve designed</h2><p class="lead">I design learning for adults who have a job to do.</p><p class="des-all"><a class="tlink" href="/portfolio/">See the full portfolio</a></p></div>
   </div>
+  <div class="cs-stack">
+  <div class="cs-stage">
   <ul class="cards">
     <li class="card">
       <div class="card-art graph"><svg class="doodle" viewBox="0 0 320 200" role="img" aria-label="Sketch of a laptop showing course modules beside ten weekly dots, with the note 39 of 40 finished">
@@ -960,33 +970,6 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
 </svg></div>
       <div class="card-body"><h3>Instructor training in Articulate Rise</h3><p class="card-label">Rise · 14-module program · 2026</p><ul class="facts"><li><b>For:</b> instructors of adult learners</li><li><b>How I build:</b> Claude Code drafts each full module, then I make the design calls</li><li><b>Result:</b> build time per module dropped from 6.87 to 4.48 hours</li></ul><a class="tlink" href="/portfolio/#rise">Read the case study</a></div>
     </li>
-    <li class="card">
-      <div class="card-art graph"><svg class="doodle" viewBox="0 0 320 200" role="img" aria-label="Sketch of three comic panels becoming a lesson plan, with quiz shapes below">
-<rect class="w-paper" x="16" y="16" width="58" height="58"/><rect class="pen" x="16" y="16" width="58" height="58"/>
-<rect class="w-paper" x="80" y="16" width="58" height="58"/><rect class="pen" x="80" y="16" width="58" height="58"/>
-<rect class="w-paper" x="144" y="16" width="58" height="58"/><rect class="pen" x="144" y="16" width="58" height="58"/>
-<circle class="pen thin" cx="34" cy="58" r="7"/><circle class="pen thin" cx="56" cy="58" r="7"/><ellipse class="pen thin" cx="40" cy="32" rx="15" ry="9"/><path class="pen thin" d="M36 40 l-3 7 l8 -6"/>
-<circle class="pen thin" cx="98" cy="58" r="7"/><circle class="pen thin" cx="120" cy="58" r="7"/><ellipse class="pen thin" cx="118" cy="32" rx="15" ry="9"/><path class="pen thin" d="M122 40 l3 7 l-8 -6"/>
-<circle class="pen thin" cx="162" cy="58" r="7"/><circle class="pen thin" cx="184" cy="58" r="7"/><path class="pen" d="M164 34 l5 6 l9 -12"/>
-<path class="pen" d="M208 46 q34 -6 40 30 M242 70 l6 8 l5 -9"/>
-<path class="w-paper" d="M222 86 h60 l16 16 v84 h-76 z"/><path class="pen" d="M222 86 h60 l16 16 v84 h-76 z M282 86 v16 h16"/>
-<path class="pen thin" d="M232 128 h52 M232 140 h44 M232 152 h50 M232 164 h36"/>
-<path class="w-pink" d="M30 132 l14 -24 l14 24 z"/><path class="pen thin" d="M30 132 l14 -24 l14 24 z"/>
-<path class="w-gulf" d="M86 108 l13 13 l-13 13 l-13 -13 z"/><path class="pen thin" d="M86 108 l13 13 l-13 13 l-13 -13 z"/>
-<circle class="w-sun" cx="128" cy="121" r="12"/><circle class="pen thin" cx="128" cy="121" r="12"/>
-<rect class="w-pink" x="156" y="109" width="24" height="24"/><rect class="pen thin" x="156" y="109" width="24" height="24"/>
-</svg></div>
-      <div class="card-body"><h3>Consent curriculum for middle school</h3><p class="card-label">Lesson plans · slides · Kahoot · 2025</p><ul class="facts"><li><b>For:</b> teachers of grades 7 to 9</li><li><b>What I designed:</b> teacher-ready lessons built from a set of comics</li><li><b>Standards:</b> aligned to California’s health education standards</li></ul><a class="tlink" href="/portfolio/#consent">Read the case study</a></div>
-    </li>
-    <li class="card">
-      <div class="card-art graph"><svg class="doodle" viewBox="0 0 320 200" role="img" aria-label="Sketch of five weekly steps climbing toward a portfolio folder">
-<rect class="w-sun" x="16" y="146" width="38" height="28"/><rect class="pen" x="16" y="146" width="38" height="28"/><text x="35" y="165" text-anchor="middle" font-size="14">wk 1</text><path class="pen dash" d="M35 144 q12 -18 30 -16"/><rect class="w-paper" x="60" y="126" width="38" height="28"/><rect class="pen" x="60" y="126" width="38" height="28"/><text x="79" y="145" text-anchor="middle" font-size="14">wk 2</text><path class="pen dash" d="M79 124 q12 -18 30 -16"/><rect class="w-sun" x="104" y="106" width="38" height="28"/><rect class="pen" x="104" y="106" width="38" height="28"/><text x="123" y="125" text-anchor="middle" font-size="14">wk 3</text><path class="pen dash" d="M123 104 q12 -18 30 -16"/><rect class="w-paper" x="148" y="86" width="38" height="28"/><rect class="pen" x="148" y="86" width="38" height="28"/><text x="167" y="105" text-anchor="middle" font-size="14">wk 4</text><path class="pen dash" d="M167 84 q12 -18 30 -16"/><rect class="w-sun" x="192" y="66" width="38" height="28"/><rect class="pen" x="192" y="66" width="38" height="28"/><text x="211" y="85" text-anchor="middle" font-size="14">wk 5</text>
-<path class="w-pink" d="M236 56 h24 l8 8 h40 v50 h-72 z"/><path class="pen" d="M236 56 h24 l8 8 h40 v50 h-72 z"/>
-<path class="pen thin" d="M246 76 h34 M246 86 h46 M246 96 h28"/>
-<text x="272" y="136" text-anchor="middle" font-size="17">portfolio</text>
-</svg></div>
-      <div class="card-body"><h3>AI bootcamp for digital marketers</h3><p class="card-label">LearnWorlds, then HighLevel · 5 weeks · 2026</p><ul class="facts"><li><b>What I designed:</b> async lessons that each stand on their own</li><li><b>Learners leave with:</b> a portfolio, because each week’s build becomes part of it</li></ul><a class="tlink" href="/portfolio/#bootcamp">Read the case study</a></div>
-    </li>
     <li class="card" id="ai-architect">
       <div class="card-art graph"><svg class="doodle" viewBox="0 0 320 200" role="img" aria-label="Sketch of six people around a table, with the notes 144 signed up and 96 percent satisfied">
 <ellipse class="w-sun" cx="110" cy="110" rx="70" ry="32"/><ellipse class="pen" cx="110" cy="110" rx="70" ry="32"/>
@@ -999,20 +982,9 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
 </svg></div>
       <div class="card-body"><h3>AI Architect Program</h3><p class="card-label">Peer cohort · 2025 · 144 registrants</p><ul class="facts"><li><b>For:</b> job seekers learning to build with AI</li><li><b>Result:</b> 96% satisfaction</li></ul><a class="tlink" href="https://1beebe.github.io/ai-architect-program/AI-Architect-Program-Report.html" target="_blank" rel="noopener">Read the report</a></div>
     </li>
-    <li class="card">
-      <div class="card-art graph"><svg class="doodle" viewBox="0 0 320 200" role="img" aria-label="Sketch map of the US and China joined by a dotted line, with a camp tent and a schoolhouse">
-<path class="w-gulf" d="M20 92 q8 -30 48 -30 q42 -6 58 18 q10 28 -24 40 q-40 14 -68 -2 q-18 -10 -14 -26 z"/><path class="pen" d="M20 92 q8 -30 48 -30 q42 -6 58 18 q10 28 -24 40 q-40 14 -68 -2 q-18 -10 -14 -26 z"/>
-<text x="66" y="100" text-anchor="middle" font-size="20">US</text>
-<path class="w-pink" d="M196 66 q30 -28 72 -12 q32 18 22 46 q-10 30 -52 30 q-36 0 -48 -26 q-8 -24 6 -38 z"/><path class="pen" d="M196 66 q30 -28 72 -12 q32 18 22 46 q-10 30 -52 30 q-36 0 -48 -26 q-8 -24 6 -38 z"/>
-<text x="244" y="96" text-anchor="middle" font-size="20">China</text>
-<path class="pen dash" d="M104 62 C136 10 178 10 206 52"/>
-<path class="pen" d="M198 46 l8 6 l1 -10"/>
-<path class="w-sun" d="M210 182 l20 -32 l20 32 z"/><path class="pen" d="M210 182 l20 -32 l20 32 z M230 182 v-14"/>
-<path class="w-paper" d="M46 182 v-22 l18 -14 l18 14 v22 z"/><path class="pen" d="M46 182 v-22 l18 -14 l18 14 v22 z M58 182 v-10 h12 v10 M64 146 v-12 l10 4 l-10 4"/>
-</svg></div>
-      <div class="card-body"><h3>Earlier work</h3><p class="card-label">China and the US · 2010 to 2016</p><ul class="facts"><li><b>Program design:</b> for a Tibetan education nonprofit, where every student in the pilot camps stayed in school</li></ul><a class="tlink" href="/portfolio/#earlier-work">Read more</a></div>
-    </li>
   </ul>
+  </div>
+  </div>
 </section>
 
 <section class="work" id="work" aria-labelledby="work-h">
@@ -1279,11 +1251,11 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
 })();
 </script>
 <script>
-// services: cards slide up and stack as you scroll (wide screens only; off for reduced motion or if a card would not fit)
+// learning I've designed: cards slide up and stack as you scroll (wide screens only; off for reduced motion or if a card would not fit)
 (() => {
-  const sk = document.querySelector('.svc-stack');
+  const sk = document.querySelector('.cs-stack');
   if (!sk) return;
-  const stage = sk.querySelector('.svc-stage'), cards = [...sk.querySelectorAll('.svc')], n = cards.length;
+  const stage = sk.querySelector('.cs-stage'), cards = [...sk.querySelectorAll('.card')], n = cards.length;
   const mq = matchMedia('(min-width: 1001px) and (min-height: 44rem) and (prefers-reduced-motion: no-preference)');
   const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
   const clamp01 = v => Math.min(1, Math.max(0, v));
