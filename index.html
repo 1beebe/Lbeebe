@@ -671,7 +671,7 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
 .cs-stack.is-armed .cs-stage { position: sticky; top: var(--top); height: var(--stage-h); overflow: hidden; margin-top: -1.5rem; padding-top: 1.5rem; -webkit-mask-image: linear-gradient(to bottom, #000 var(--fade, calc(100% - 7rem)), transparent); mask-image: linear-gradient(to bottom, #000 var(--fade, calc(100% - 7rem)), transparent); }
 .cs-stack.is-armed .cards { display: block; position: relative; height: 100%; }
 .cs-stack.is-armed .card { position: absolute; left: 0; right: 0; top: 0; display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); clip-path: inset(-4rem -4rem var(--clip, -4rem) -4rem); transform-origin: 50% 0; transform: translateY(var(--y, 0px)) scale(var(--s, 1)); box-shadow: 0 -1px 0 rgba(10, 10, 10, .08), 0 -1.25rem 2.5rem -1.75rem rgba(10, 10, 10, .45); will-change: transform; }
-.cs-stack.is-armed .card-art { border-bottom: 0; border-right: 2px solid var(--ink); }
+.cs-stack.is-armed .card-art { aspect-ratio: auto; align-self: stretch; border-bottom: 0; border-right: 2px solid var(--ink); }
 .cs-stack.is-armed .card-body { padding: clamp(1.5rem, 2.4vw, 2.25rem); }
 .cs-stack.is-armed .card::after { content: ""; position: absolute; inset: 0; background: var(--ink); opacity: var(--dim, 0); pointer-events: none; }
 
