@@ -498,8 +498,15 @@ section.band + section,section.band + section.band{margin-top:0}
 #breaks .fmi:nth-child(5) li::marker{color:#fff}
 #breaks .fmi a{color:#0063c4;font-weight:600}
 #breaks .fmi:nth-child(1) a{color:#fff}
-.hold .mini li b.inl{font-size:inherit;display:inline;margin:0}
-#days{margin-top:4.5rem}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:3.1rem;height:3.1rem;border-radius:50%;flex:none;margin-bottom:.7rem}
+.ico svg{width:1.7rem;height:1.7rem;fill:none;stroke:#170055;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico.lav{background:#b9a6f7}.ico.blu{background:#008aff}.ico.org{background:#ff6b1a}.ico.wht{background:#fff}
+.hold .mini .ico{display:flex}
+.agents .ag .ico{display:flex}
+.after90{display:grid;grid-template-columns:auto 1fr;gap:0 1rem;align-items:start}
+.after90 .ico{margin:0;grid-row:span 2}
+.btn .arw{width:.95em;height:.95em;margin-left:.35em;vertical-align:-.1em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hero .orig .arw,.whyme .colleagues .arw{width:.9em;height:.9em;margin-left:.25em;vertical-align:-.08em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -527,7 +534,7 @@ section.band + section,section.band + section.band{margin-top:0}
   <div class="kicker"><span class="tag">a plan, revised</span>&nbsp; AI Innovation &amp; Portfolio Lead</div>
   <h1 id="h-hero">My first 90 days at Year Up United</h1>
   <p class="why">Serving ten times more students by 2030 means AI work has to scale past pilots, at a lower cost per student.</p>
-  <p class="orig">I first shared this plan before the panel and my conversation with Pieter. I've revised it to show what I heard and how it changed my priorities. <a href="/for/year-up/original/">See my original plan →</a></p>
+  <p class="orig">I first shared this plan before the panel and my conversation with Pieter. I've revised it to show what I heard and how it changed my priorities. <a href="/for/year-up/original/">See my original plan<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a></p>
   <p class="lead2">The first 90 days now deliver:</p>
   <ul class="herolist">
    <li>One trusted view of every AI initiative in flight, starting with the five big bets</li>
@@ -565,7 +572,7 @@ section.band + section,section.band + section.band{margin-top:0}
   <h2 id="h-days">Day 30, 60 and 90, revised</h2>
   <p class="lede">This is my proposal. I'd still adjust it after the first month.</p>
   <div class="grid3 mt">
-   <div class="mini d30"><small>was <s>listen and map</s></small><b>By day 30: see the whole picture</b>
+   <div class="mini d30"><span class="ico wht" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><small>was <s>listen and map</s></small><b>By day 30: see the whole picture</b>
     <ul>
      <li>I start with the people I've already met, Pieter, Eduvijes, Ryan, Eka and Emily, and with SAIL. Each conversation ends with who I should talk to next, which grows into a listening tour across business units. Along the way I look for small quick wins.</li>
      <li>Every conversation uses the same five questions: what problem it solves, who owns it, what's measured, what would make us stop, and what's blocking it.</li>
@@ -576,7 +583,7 @@ section.band + section,section.band + section.band{margin-top:0}
     </ul>
     <p class="whyc">Why it changed: the first job is seeing everything in flight, not mapping from scratch.</p>
    </div>
-   <div class="mini d60"><small>was <s>co-design</s></small><b>By day 60: tell the story</b>
+   <div class="mini d60"><span class="ico wht" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 20.5h17"/><path d="M6.5 20.5v-6M11.5 20.5v-9M16.5 20.5v-5"/><path d="M5 10l5-4 4 3 5-5"/><circle cx="19" cy="4" r="1"/></svg></span><small>was <s>co-design</s></small><b>By day 60: tell the story</b>
     <ul>
      <li>By day 45, one of the five big bets has its impact story told with real data.</li>
      <li>The first portfolio view is shared with leadership and the teams: what's working, what isn't, and how each bet moves us toward cutting cost per student by 25% so we can serve more students.</li>
@@ -585,7 +592,7 @@ section.band + section,section.band + section.band{margin-top:0}
     </ul>
     <p class="whyc">Why it changed: the impact story sits right next to visibility, and my part in pilots is choosing which ones get built.</p>
    </div>
-   <div class="mini d90"><small>was <s>decide and share results</s></small><b>By day 90: decide and enable</b>
+   <div class="mini d90"><span class="ico wht" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 5-6"/></svg></span><small>was <s>decide and share results</s></small><b>By day 90: decide and enable</b>
     <ul>
      <li>A regular impact update reaches leadership and the teams.</li>
      <li>Each pilot in flight gets a clear go or stop call based on evidence. The ones that prove out go to the build teams as clear briefs: the problem, who it's for, and how we'll know it worked.</li>
@@ -594,7 +601,7 @@ section.band + section,section.band + section.band{margin-top:0}
     <p class="whyc">Why it changed: the backlog is bigger than one team can take on, so prioritizing and self-serve are the two ways through it.</p>
    </div>
   </div>
-  <div class="after90"><b>After day 90: grow the community</b>
+  <div class="after90"><span class="ico lav" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.4"/><path d="M3.5 19c.4-3.3 2.6-5 5.5-5s5.1 1.7 5.5 5"/><path d="M14.5 14.3c.6-.2 1.3-.3 2-.3 2.4 0 4 1.4 4.3 4"/></svg></span><b>After day 90: grow the community</b>
    <p>A community of practice and the AI Champions network, starting with a regular skill share, spreads good ideas across units and helps the ones that aren't ready yet build toward a big bet.</p>
   </div>
  </section>
@@ -604,9 +611,9 @@ section.band + section,section.band + section.band{margin-top:0}
   <h2 id="h-agents">Three agents I'd build for my own work</h2>
   <p class="lede">Built in Claude, inside Year Up's security guidance. They take routine work off my plate so more of my time goes to the business units.</p>
   <div class="grid3 agents">
-   <div class="ag"><b>Portfolio pulse agent</b><small>day 30</small><p>Keeps the portfolio view current, follows up with owners when an update is due, and flags anything stuck.</p></div>
-   <div class="ag"><b>Intake agent</b><small>day 60</small><p>One clear front door for new requests. It asks up front for the expected impact, owner, funding plan and capacity, then drafts a score against the rubric. People make the call.</p></div>
-   <div class="ag"><b>Comms agent</b><small>day 60</small><p>Drafts the regular impact update and short case studies from the portfolio data. I review every update before it goes out.</p></div>
+   <div class="ag"><span class="ico lav" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg></span><b>Portfolio pulse agent</b><small>day 30</small><p>Keeps the portfolio view current, follows up with owners when an update is due, and flags anything stuck.</p></div>
+   <div class="ag"><span class="ico blu" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13.5l2.5-7.5h11l2.5 7.5V19H4z"/><path d="M4 13.5h4.5l1 2h5l1-2H20"/></svg></span><b>Intake agent</b><small>day 60</small><p>One clear front door for new requests. It asks up front for the expected impact, owner, funding plan and capacity, then drafts a score against the rubric. People make the call.</p></div>
+   <div class="ag"><span class="ico org" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 5h15v10.5h-9L6 19.5v-4H4.5z"/><path d="M8 9h8M8 12h5"/></svg></span><b>Comms agent</b><small>day 60</small><p>Drafts the regular impact update and short case studies from the portfolio data. I review every update before it goes out.</p></div>
   </div>
  </section>
 
@@ -618,7 +625,7 @@ section.band + section,section.band + section.band{margin-top:0}
    <li>My AI learning community, the AI Architect Program, drew 144 registrants with no paid marketing.</li>
    <li>I co-founded 10xJobs, an AI career coach for job seekers. Building it has taught me what actually helps someone take their next career step, which is the work Year Up does every day.</li>
   </ul>
-  <p class="colleagues"><a href="https://1beebe.github.io/listening-tour-supplement/">What 13 former colleagues say about working with me →</a></p>
+  <p class="colleagues"><a href="https://1beebe.github.io/listening-tour-supplement/">What 13 former colleagues say about working with me<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a></p>
  </section>
 
  <section id="graduated" aria-labelledby="h-grad">
@@ -654,10 +661,10 @@ section.band + section,section.band + section.band{margin-top:0}
   <h2 id="h-close">Thank you for these conversations</h2>
   <p class="big2">They changed how I see this role, and this plan is better for it. I'd be glad to keep shaping it with you.</p>
   <div class="chips">
-   <a class="btn" href="https://1beebe.github.io/listening-tour-supplement/">What my colleagues say</a>
-   <a class="btn ghost" href="/for/year-up/original/">My original plan</a>
-   <a class="btn gulf" href="https://www.linkedin.com/in/ligaya-beebe/">LinkedIn</a>
-   <a class="btn ghost" href="https://lbeebe.com/">lbeebe.com</a>
+   <a class="btn" href="https://1beebe.github.io/listening-tour-supplement/">What my colleagues say<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+   <a class="btn ghost" href="/for/year-up/original/">My original plan<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+   <a class="btn gulf" href="https://www.linkedin.com/in/ligaya-beebe/">LinkedIn<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
+   <a class="btn ghost" href="https://lbeebe.com/">lbeebe.com<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a>
   </div>
  </section>
  </main>
