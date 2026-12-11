@@ -503,10 +503,10 @@ section.band + section,section.band + section.band{margin-top:0}
 .whyme .colleagues{margin:.8rem 0 0;font-weight:600}
 .whyme .colleagues a{color:#0063c4}
 #graduated .gradp{margin:0;font-size:1.03rem;line-height:1.6}
-#breaks .fmi:nth-child(4){background:#fff;color:var(--ink)}
-#breaks .fmi:nth-child(4) h3{color:var(--ink)}
-#breaks .fmi:nth-child(4) .lbl{color:#0063c4}
-#breaks .fmi:nth-child(4) li::marker{color:#c8102e}
+#breaks .fmi:nth-child(4){background:#0063c4;color:#fff}
+#breaks .fmi:nth-child(4) h3{color:#fff}
+#breaks .fmi:nth-child(4) .lbl{color:rgba(255,255,255,.9)}
+#breaks .fmi:nth-child(4) li::marker{color:#fff}
 #breaks .fmi:nth-child(5){background:#c8102e;color:#fff}
 #breaks .fmi:nth-child(5) h3,#breaks .fmi:nth-child(5) a{color:#fff}
 #breaks .fmi:nth-child(5) .lbl{color:rgba(255,255,255,.9)}
@@ -615,6 +615,23 @@ section.band + section,section.band + section.band{margin-top:0}
  .ppnotes{grid-template-columns:1fr;gap:.7rem}
 }
 
+/* polish: type, wrap, card rhythm, narrow screens */
+h1,h2,.hold .mini b,.hero-role{text-wrap:balance}
+.hero .kicker{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .65rem}
+.hero .why{max-width:46ch;text-wrap:balance}
+.hold .mini{display:flex;flex-direction:column}
+.hold .mini ul{line-height:1.45}
+.hold .mini .whyc{margin-top:auto}
+.topbar nav a{padding:.15rem 0}
+@media (max-width:1100px){
+  .hold .grid3{grid-template-columns:1fr}
+  .whyme ul{grid-template-columns:1fr 1fr}
+}
+@media (max-width:700px){
+  .hero .why{font-size:1.08rem;line-height:1.35;max-width:none}
+  h1{font-size:2.15rem}
+  .topbar nav{gap:.35rem .85rem}
+}
 </style>
 </head>
 <body>
@@ -638,9 +655,9 @@ section.band + section,section.band + section.band{margin-top:0}
    <polygon points="260,640 360,640 700,70 672,70" fill="#ffffff" fill-opacity=".2"/>
   </svg>
  <section class="hero" aria-labelledby="h-hero">
-  <div class="kicker"><span class="tag">a plan, revised</span>&nbsp; AI Innovation &amp; Portfolio Lead</div>
+  <div class="kicker"><span class="tag">a plan, revised</span><span class="hero-role">AI Innovation &amp; Portfolio Lead</span></div>
   <h1 id="h-hero">My first 90 days at Year Up United</h1>
-  <p class="why">Serving ten times more students by 2030 means AI work has to scale past pilots, at a lower cost per student.</p>
+  <p class="why">Serving ten times more students by&nbsp;2030 means AI work has to scale past pilots, at a lower cost per student.</p>
   <p class="orig">I first shared this plan before the panel round and my conversation with Pieter. I've revised it to show what I heard and how it changed my priorities. <a href="/for/year-up/original/">See my original plan<svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></a></p>
   <p class="lead2">The first 90 days now deliver:</p>
   <ul class="herolist">
@@ -662,7 +679,7 @@ section.band + section,section.band + section.band{margin-top:0}
    <li>Impact stories matter as much as the work: what worked, what didn't, and why.</li>
    <li>The business has more AI ideas than one team can take on. Part of the answer is deciding what comes next. The other part is helping teams do more on their own, within Year Up's AI safety and security policy.</li>
    <li>The product team moves fastest with business units that are ready: a clear picture of impact, an owner, a funding plan, and the capacity to pilot and keep things going.</li>
-   <li>Prioritization tools are already underway. The team is lean, and Claude reaches everyone in 2027.</li>
+   <li>Prioritization tools are already underway. The team is lean, and Claude reaches everyone in early 2027.</li>
   </ul>
   <div class="scw">
    <h3>From current state to desired future state</h3>
@@ -692,17 +709,17 @@ section.band + section,section.band + section.band{margin-top:0}
     <div class="pc" style="--x:56%;--y:81%;--r:-2deg;--fx:61%;--fy:74%;--xm:50%;--ym:85%;--fxm:70%;--fym:59%"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>RICE framework</div>
     <div class="pc long rd out" style="--x:83%;--y:82%;--r:2deg;--fx:86%;--fy:50%;--xm:50%;--ym:93%;--fxm:50%;--fym:88%"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 5-6"/></svg><span><span class="now">Business unit readiness. Is that written down or no?</span><span class="then">Business unit readiness</span></span></div>
    </div>
-   <p class="sccap" id="sccap" aria-live="polite">Current state: different business units own different documentation, different metrics, different people, different numbers. Lots of the same kind of information, living in different places, so it's a little bit all over the place. How do we bring it all together?</p>
+   <p class="sccap" id="sccap" aria-live="polite">Current state: different business units own different documentation, metrics, people, and numbers. Lots of the same kind of information, living in different places, so it's a little bit all over the place. How do we bring it all together?</p>
   </div>
-  <script>(function(){var b=document.getElementById("scbox"),c=document.getElementById("sccap"),t={now:c.textContent,fut:"Desired future state: a portfolio view that consolidates as much as possible, and maps where everything else is. We may not have a totally clean, clear process and all the metrics we want, but we can move in that direction and at least know where all the things are, how to look at them, and how to pull that data."};document.querySelectorAll(".sctog button").forEach(function(x){x.addEventListener("click",function(){var f=x.dataset.st==="fut";b.classList.toggle("fut",f);document.querySelectorAll(".sctog button").forEach(function(y){y.setAttribute("aria-pressed",y===x?"true":"false");});c.textContent=t[x.dataset.st];});});})();</script>
+  <script>(function(){var b=document.getElementById("scbox"),c=document.getElementById("sccap"),t={now:c.textContent,fut:"Desired future state: a portfolio view that consolidates as much as possible, and maps where everything else is. We may not have a clean, clear process and all the metrics we want, but we can move in that direction and at least know where all the things are, how to look at them, and how to pull that data."};document.querySelectorAll(".sctog button").forEach(function(x){x.addEventListener("click",function(){var f=x.dataset.st==="fut";b.classList.toggle("fut",f);document.querySelectorAll(".sctog button").forEach(function(y){y.setAttribute("aria-pressed",y===x?"true":"false");});c.textContent=t[x.dataset.st];});});})();</script>
  </section>
 
  <section class="changed" aria-labelledby="h-changed">
   <div class="kicker">what's different now</div>
   <h2 id="h-changed">How my thinking changed</h2>
-  <p>I came in leading with the community of practice, as the way to get good ideas into the funnel. These conversations showed me the first job is different. I need to wrap my arms around the whole picture of what's in flight, measure what it's changing, and make the impact stories easier to tell.</p>
+  <p>I came in leading with the community of practice as the way to get good ideas into the funnel. These conversations showed me the first job is different. I need to wrap my arms around the whole picture of what's in flight, measure what it's changing, and make the impact stories easier to tell.</p>
   <p>Pilots still live with me, but the focus is deciding which ones get built: listening across business units, carrying what one unit tried to the others, testing ideas quickly and cheaply, and stopping the ones that don't prove out.</p>
-  <p>The community still matters. But building up a more systemized or productized community of practice moves to after day 90. The community of practice is still eyes and ears on the ground, and it can also become a way to build readiness for business units that weren't quite ready to partner with TnT.</p>
+  <p>The community still matters. But building a more systemized or productized community of practice moves to after day 90. The community of practice is still eyes and ears on the ground, and it can also become a way to build readiness for business units that weren't quite ready to partner with TnT.</p>
  </section>
 
  <section id="picture" aria-labelledby="h-pic">
@@ -712,12 +729,12 @@ section.band + section,section.band + section.band{margin-top:0}
   <ol class="pp">
    <li><span class="ppn">1</span><b>Listen</b><p>A listening tour with TnT and business unit leaders, then SAIL and the AI Champions. Everyone gets the same five questions.</p></li>
    <li><span class="ppn">2</span><b>One tagged backlog</b><p>What I hear becomes one tagged backlog, the top of SAIL intake.</p></li>
-   <li><span class="ppn">3</span><b>The SAIL gate</b><p>A scoring rubric and a "ready to graduate" bar sort the backlog into now, later or no, with a reason people can see.</p></li>
+   <li><span class="ppn">3</span><b>The SAIL gate</b><p>A scoring rubric and a "ready to graduate" bar sort the backlog into now, later, or no, with a reason people can see.</p></li>
    <li><span class="ppn">4</span><b>Go or stop</b><p><span class="go">Go:</span> to the build teams as a clear brief.</p><p><span class="stop">Stop:</span> fast and cheap, and it counts as a win. It goes back to the team with why it's not ready yet and other options, like a Claude Skill.</p></li>
   </ol>
   <div class="ppfeed">
    <span class="ppk">feeds the portfolio</span>
-   <p>The five big bets and everything in flight, each with an owner, a measure and acceptance criteria.</p>
+   <p>The five big bets and everything in flight, each with an owner, a measure, and acceptance criteria.</p>
   </div>
   <div class="ppnotes">
    <p><b>Decision log.</b> Every go and stop, with its reason, shared with care.</p>
@@ -728,7 +745,7 @@ section.band + section,section.band + section.band{margin-top:0}
  <section id="days" class="hold" aria-labelledby="h-days">
   <div class="kicker">the plan</div>
   <h2 id="h-days">Day 30, 60 and 90, revised</h2>
-  <p class="lede">This is my proposal. It's a starting point and a living document. Pieter named the growth areas to focus on in the first 90 days: wrapping arms around it and telling the story, the backlog, and partnering with stakeholders. Day 30 wraps arms around it and sketches the portfolio as we go. Day 60 builds V1 of the portfolio, thinking about it as a product itself, so impact stories are easier to tell. Day 90 lands the full first portfolio view and works through the backlog. Partnering with stakeholders runs through all three. Each stage ends in deliverables you could hold me to. The right measures come after the inventory.</p>
+  <p class="lede">This is my proposal. It's a starting point and a living document. Pieter named the growth areas for the first 90 days: wrapping arms around it and telling the story, the backlog, and partnering with stakeholders. Day 30 wraps arms around it and sketches the portfolio as we go. Day 60 builds V1 of the portfolio as a product itself, so impact stories are easier to tell. Day 90 lands the full first portfolio view and works through the backlog. Partnering with stakeholders runs through all three. Each stage ends in deliverables you could hold me to. The right measures come after the inventory.</p>
   <div class="grid3 mt">
    <div class="mini d30"><span class="ico wht" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><small>was <s>listen and map</s></small><b>By day 30: see the whole picture</b>
     <div class="dlv"><span class="lbl">Deliverables</span>
@@ -739,7 +756,7 @@ section.band + section,section.band + section.band{margin-top:0}
      </ul>
      <p>I'd walk Pieter through all three around day 25.</p>
     </div>
-    <p class="whyc">Why it changed: the first job is seeing everything in flight, or as Pieter said, "getting arms around it." Someone on the panel said it's useful for a new person to come in and quickly ramp on how the business works. As an outsider, I'd start at a bit of a disadvantage, so that comes first.</p>
+    <p class="whyc">Why it changed: the first job is seeing everything in flight, or as Pieter said, "getting arms around it." Someone on the panel said it's useful for a new person to ramp quickly on how the business works. As an outsider, I'd start at a disadvantage, so that comes first.</p>
     <a class="howlink" href="#how30" data-open="how30">How I get there ↓</a>
    </div>
    <div class="mini d60"><span class="ico wht" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 20.5h17"/><path d="M6.5 20.5v-6M11.5 20.5v-9M16.5 20.5v-5"/><path d="M5 10l5-4 4 3 5-5"/><circle cx="19" cy="4" r="1"/></svg></span><small>was <s>co-design</s></small><b>By day 60: the portfolio as a product</b>
@@ -749,7 +766,7 @@ section.band + section,section.band + section.band{margin-top:0}
       <li>A prioritized backlog: now, later, or no, with a reason people can see</li>
       <li>Agreed impact measures for each big bet, including hidden costs, with a baseline where one is missing</li>
      </ul>
-     <p>Then we test it and iterate on it. Some of the impact might be uneven, and that's okay.</p>
+     <p>Then we test it and iterate. Some of the impact might be uneven, and that's okay.</p>
     </div>
     <p class="whyc">Why it changed: they don't want one impact story, they want a whole view that makes it easier to tell impact stories. My part in pilots is choosing which ones get built.</p>
     <a class="howlink" href="#how60" data-open="how60">How I get there ↓</a>
@@ -763,7 +780,7 @@ section.band + section,section.band + section.band{margin-top:0}
       <li>A guide for business units to run their own Claude projects and routines, inside security guidance</li>
       <li>Stakeholders connected to each other where different business units are solving similar problems in similar ways</li>
      </ul>
-     <p>Success at day 90: wrapping arms around and telling the story of the whole thing, getting clear on the laundry list of what the business is hungry for, and partnering with stakeholders to prioritize what to do.</p>
+     <p>Success at day 90: wrapping arms around it and telling the story of the whole thing, getting clear on the laundry list of what the business is hungry for, and partnering with stakeholders to prioritize what to do.</p>
     </div>
     <p class="whyc">Why it changed: the backlog is bigger than one team can take on, so prioritizing and self-serve are the two ways through it.</p>
     <a class="howlink" href="#how90" data-open="how90">How I get there ↓</a>
@@ -776,26 +793,26 @@ section.band + section,section.band + section.band{margin-top:0}
      <h4>Ramp fast on the business</h4>
      <ul>
       <li>Ramp fast on the business, and on the existing state of people, process, and technology</li>
-      <li>Understand the future state and inventory where we're at, while moving ahead toward that future state</li>
+      <li>Understand the future state and inventory where we're at, while moving toward it</li>
       <li>The last thing I want to do is come in and start doing duplicative work</li>
       <li>Figure out what is already on paper, where it is, and who owns it</li>
       <li>Then what is in people's heads that needs to get on paper</li>
      </ul>
      <h4>Capture the frameworks already in use</h4>
      <ul>
-      <li>Year Up is already operating with frameworks: the RICE scores, people, process, and technology, and a way of assessing how ready a business unit is to partner</li>
-      <li>Capture what frameworks are being used and put them on paper somewhere centralized</li>
+      <li>Year Up is already operating with frameworks: the RICE scores; people, process, and technology; and a way of assessing how ready a business unit is to partner</li>
+      <li>Capture the frameworks in use and put them on paper somewhere centralized</li>
       <li>Get processes and decision making out of people's heads and onto a living document</li>
      </ul>
      <h4>Map the stakeholders, before we even talk about AI</h4>
      <ul>
-      <li>Sit with my immediate team for a round of stakeholder mapping, starting with Pieter, Ryan, Eduvijes, and the others on the interview panel, since I already know them</li>
+      <li>Sit with my immediate team for stakeholder mapping, starting with Pieter, Ryan, Eduvijes, and the others on the interview panel, since I already know them</li>
       <li>First, get my arms around what the business looks like</li>
       <li>Then the map: who owns what, and who I need to talk to for what data</li>
       <li>Who the AI Champions are, and which business units they sit in</li>
       <li>Who's on the advisory board</li>
       <li>Who owns what communication channels, and who's a point of contact for what</li>
-      <li>All of that is a map, and it's necessary for the portfolio to be effective, so it happens concurrently with building the AI initiative portfolio</li>
+      <li>All of that is a map the portfolio needs, so it happens concurrently with building the AI initiative portfolio</li>
       <li>The mapping is part of wrapping my arms around it, and those first listening tour conversations are how I rapidly build trust with these new stakeholders</li>
      </ul>
      <h4>Sketch the portfolio as we go</h4>
@@ -805,9 +822,9 @@ section.band + section,section.band + section.band{margin-top:0}
      </ul>
      <h4>Listening tour</h4>
      <ul>
-      <li>Go to SAIL next, and end every conversation with who I should talk to next</li>
+      <li>Go to SAIL, and end every conversation with who I should talk to next</li>
       <li>Ask everyone the same five questions: what problem it solves, who owns it, what's measured, what would make us stop, and what's blocking it</li>
-      <li>Look for small quick wins along the way to build trust</li>
+      <li>Look for small, quick wins along the way to build trust</li>
       <li>Turn the existing lists of problems into one tagged backlog, so no one is asked twice</li>
       <li>By day 45, bring SAIL a draft scoring rubric and a draft "ready to graduate" bar</li>
      </ul>
@@ -823,13 +840,11 @@ section.band + section,section.band + section.band{margin-top:0}
    </details>
    <details id="how60" class="howd h60"><summary>Day 60: the portfolio as a product</summary>
     <div class="howb">
-     <h4>Treat the portfolio as a product itself</h4>
+     <h4>Think about the portfolio as a product itself</h4>
      <ul>
-      <li>Think about the portfolio as a product itself</li>
       <li>V1 is a whole view across all of the bets and the backlog: arms around the whole thing</li>
-      <li>They don't want one impact story, they want a whole view that makes it easier to tell impact stories</li>
       <li>Share it with leadership and the teams: what's working and what isn't</li>
-      <li>Then test it and iterate on it</li>
+      <li>Then test it and iterate</li>
       <li>Show how each bet moves us toward cutting cost per student by 25% so we can serve more students</li>
      </ul>
      <h4>Measure the right thing</h4>
@@ -837,10 +852,10 @@ section.band + section,section.band + section.band{margin-top:0}
       <li>There are hidden costs too</li>
       <li>Maybe a workflow saves me two hours writing a draft, but I end up spending two hours anyway redoing it</li>
       <li>So it doesn't actually save me any time, it just shifts it around</li>
-      <li>Before we agree on measures, get really clear on whether what we're measuring is the right thing</li>
+      <li>Before we agree on measures, get clear on whether what we're measuring is the right thing</li>
       <li>Some of the impact might be uneven, and that's okay</li>
       <li>Some teams might not have a before and after to measure</li>
-      <li>Things are in flight, moving at different speeds and different levels of readiness</li>
+      <li>Things are in flight, at different speeds and levels of readiness</li>
      </ul>
      <h4>Prioritize the backlog</h4>
      <ul>
@@ -853,18 +868,17 @@ section.band + section,section.band + section.band{margin-top:0}
     <div class="howb">
      <h4>What success at day 90 looks like</h4>
      <ul>
-      <li>Wrapping arms around and telling the story of the whole thing</li>
+      <li>Wrapping arms around it and telling the story of the whole thing</li>
       <li>Getting clear on the laundry list of what the business is hungry for</li>
       <li>Partnering with stakeholders to both prioritize what to do and connect them to each other</li>
      </ul>
      <h4>Land the full first portfolio view</h4>
      <ul>
       <li>The full first portfolio view lands, built from testing and iterating on V1</li>
-      <li>Some pieces take a while, like requesting a data connection from one app to another, which is part of why the full view lands here</li>
+      <li>Some pieces take a while, like requesting a data connection from one app to another, so the full view lands here</li>
      </ul>
      <h4>Connect stakeholders to each other</h4>
      <ul>
-      <li>Partner with stakeholders to prioritize what to do</li>
       <li>Connect stakeholders to each other when different business units are solving similar problems in similar ways</li>
      </ul>
      <h4>Hand off what proves out</h4>
@@ -882,7 +896,7 @@ section.band + section,section.band + section.band{margin-top:0}
   </div>
   <script>document.querySelectorAll(".howlink").forEach(function(a){a.addEventListener("click",function(){var d=document.getElementById(a.dataset.open);if(d)d.open=true;});});</script>
   <div class="after90"><span class="ico lav" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.4"/><path d="M3.5 19c.4-3.3 2.6-5 5.5-5s5.1 1.7 5.5 5"/><path d="M14.5 14.3c.6-.2 1.3-.3 2-.3 2.4 0 4 1.4 4.3 4"/></svg></span><b>After day 90: grow the community</b>
-   <p>A community of practice and the AI Champions network, starting with a regular skill share, spreads good ideas across units and helps the ones that aren't ready yet build toward a big bet.</p>
+   <p>A community of practice and the AI Champions network, starting with a regular skill share, spreads good ideas across units and helps units that aren't ready yet build toward a big bet.</p>
   </div>
  </section>
 
@@ -892,7 +906,7 @@ section.band + section,section.band + section.band{margin-top:0}
   <p class="lede">Built in Claude, inside Year Up's safety and security policies. These agents take routine work off my plate so more of my time goes to the business units.</p>
   <div class="grid3 agents">
    <div class="ag"><span class="ico lav" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg></span><b>Portfolio pulse agent</b><small>day 30</small><p>Keeps the portfolio view current, follows up with owners when an update is due, and flags anything stuck.</p></div>
-   <div class="ag"><span class="ico blu" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13.5l2.5-7.5h11l2.5 7.5V19H4z"/><path d="M4 13.5h4.5l1 2h5l1-2H20"/></svg></span><b>Intake agent</b><small>day 60</small><p>One clear front door for new requests. It asks up front for the expected impact, owner, funding plan and capacity, then drafts a score against the rubric. People make the call.</p></div>
+   <div class="ag"><span class="ico blu" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13.5l2.5-7.5h11l2.5 7.5V19H4z"/><path d="M4 13.5h4.5l1 2h5l1-2H20"/></svg></span><b>Intake agent</b><small>day 60</small><p>One clear front door for new requests. It asks up front for the expected impact, owner, funding plan, and capacity, then drafts a score against the rubric. People make the call.</p></div>
    <div class="ag"><span class="ico org" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 5h15v10.5h-9L6 19.5v-4H4.5z"/><path d="M8 9h8M8 12h5"/></svg></span><b>Comms agent</b><small>day 60</small><p>Drafts the regular impact update and short case studies from the portfolio data. I review every update before it goes out.</p></div>
   </div>
  </section>
@@ -900,7 +914,7 @@ section.band + section,section.band + section.band{margin-top:0}
  <section class="whyme" aria-label="Why me">
   <span class="whyk">why me</span>
   <ul>
-   <li><b class="wt">Teaching and programs</b><ul class="wbul"><li>Former NYC Teaching Fellow</li><li>Ran U.S. Department of State youth exchange programs with 12 international partners</li></ul></li>
+   <li><b class="wt">Teaching and programs</b><ul class="wbul"><li>Former NYC Teaching&nbsp;Fellow</li><li>Ran U.S. Department of State youth exchange programs with 12 international partners</li></ul></li>
    <li><b class="wt">AI enablement consultancy</b><ul class="wbul"><li>AI training and implementation for teams</li><li>In one rollout I designed, staff confidence using AI rose from 70% to 92%</li></ul></li>
    <li><b class="wt">AI Architect Program</b><ul class="wbul"><li>My AI learning community, a peer cohort for job seekers</li><li>144 registrants with no paid marketing</li></ul></li>
    <li><b class="wt">10xJobs co-founder</b><ul class="wbul"><li>An AI career coach for job seekers, built with my technical co-founder</li><li>Firsthand experience with the insane pace of AI product development: we're now moving from a paid platform to an open-source repo of agent skills</li></ul></li>
@@ -919,7 +933,7 @@ section.band + section,section.band + section.band{margin-top:0}
     <div class="ba"><div class="v"><b>3.0</b><span>staff satisfaction, before</span></div><span class="arr">→</span><div class="v after"><b>5.0</b><span>out of 5, after</span></div></div>
     <p class="src">Source: Year Up United 2025 Impact Report, "Investing in Technology."</p>
    </div>
-   <p class="gradp">The predictive internship matching tool in Year Up United's 2025 Impact Report is the best picture of what a graduated AI initiative looks like here. Matching one student took 58 minutes before and 4.5 after, and staff satisfaction rose from 3.0 to 5.0 out of 5. It solved a real bottleneck, measured a before and after, kept staff in charge of the final call, checked equity against EEOC guidelines, and lets placements grow without staffing costs growing at the same rate. That's the bar I'd use for the portfolio and for impact stories.</p>
+   <p class="gradp">The predictive internship matching tool in Year Up United's 2025 Impact Report is the best picture of what a graduated AI initiative looks like here. Matching one student took 58 minutes before and 4.5 minutes after, and staff satisfaction rose from 3.0 to 5.0 out of 5. It solved a real bottleneck, measured a before and after, kept staff in charge of the final call, checked equity against EEOC guidelines, and lets placements grow without staffing costs growing at the same rate. That's the bar I'd use for the portfolio and impact stories.</p>
   </div>
  </section>
 
@@ -930,10 +944,10 @@ section.band + section,section.band + section.band{margin-top:0}
   <div class="fmlist mt">
    <div class="fmi"><span class="lbl">way to fail #1</span><h3>Can't co-create</h3><ul><li><span class="instead">What I do instead:</span> I listen first and shape each request with the team that will use it.</li><li><b>Proof:</b> when eight international partners moved to one application portal, all eight adopted it and support requests dropped about 30%.</li></ul></div>
    <div class="fmi"><span class="lbl">way to fail #2</span><h3>Can't design</h3><ul><li><span class="instead">What I do instead:</span> I define the problem, the person, and what success looks like before anything is built.</li><li><b>Proof:</b> in a Claude for Teams rollout I designed, staff confidence using AI rose from 70% to 92%.</li></ul></div>
-   <div class="fmi"><span class="lbl">way to fail #3</span><h3>Can't share the value and business impact</h3><ul><li><span class="instead">What I do instead:</span> Because we define success up front, each impact story is mostly written before the work ends, told by the staff who did it. I tie each story to business impact, like cost per student, and share it on a regular rhythm: the impact update, a knowledge base, and a skill share.</li><li><b>Proof:</b> I told the AI Architect Program's story with data in a <a href="https://1beebe.github.io/ai-architect-program/AI-Architect-Program-Report.html">short impact report</a>: 144 registrants and 96% satisfaction, with no paid marketing. I was responsible for impact reporting at iEARN-USA and am comfortable telling data-driven stories and more qualitative case studies.</li></ul></div>
+   <div class="fmi"><span class="lbl">way to fail #3</span><h3>Can't share the value and business impact</h3><ul><li><span class="instead">What I do instead:</span> Because we define success up front, each impact story is mostly written before the work ends, told by the staff who did it. I tie each story to business impact, like cost per student, and share it regularly: the impact update, a knowledge base, and a skill share.</li><li><b>Proof:</b> I told the AI Architect Program's story with data in a <a href="https://1beebe.github.io/ai-architect-program/AI-Architect-Program-Report.html">short impact report</a>: 144 registrants and 96% satisfaction, with no paid marketing. I was responsible for impact reporting at iEARN-USA and am comfortable telling data-driven stories and qualitative case studies.</li></ul></div>
    <div class="fmi"><span class="lbl">way to fail #4</span><h3>Can't handle ambiguity</h3><ul><li><span class="instead">What I do instead:</span> I define success with others, document decisions, and add just enough structure to move.</li><li><b>Proof:</b> on a youth language program, we agreed on one key metric together, and learners meeting their goals went from 72% to 93%.</li></ul></div>
    <div class="fmi"><span class="lbl">way to fail #5</span><h3>Waits to be told what to do</h3><ul><li><span class="instead">What I do instead:</span> I look for what needs doing, start small, and bring people along.</li><li><b>Proof:</b> I built my AI enablement consultancy and co-founded 10xJobs on my own initiative.</li></ul></div>
-   <div class="fmi"><span class="lbl">way to fail #6</span><h3>Can't prioritize</h3><ul><li><span class="instead">What I do instead:</span> I score every idea against a shared rubric and the "ready to graduate" bar, give each one a now, later, or no with a reason people can see, and stop what doesn't prove out fast and cheap.</li><li><b>Proof:</b> at iEARN-USA, I introduced a rubric that scored grant opportunities before they reached the executive director, including whether the budget justified the cost of applying, so the go or no-go call stopped running on vibes.</li></ul></div>
+   <div class="fmi"><span class="lbl">way to fail #6</span><h3>Can't prioritize</h3><ul><li><span class="instead">What I do instead:</span> I score every idea against a shared rubric and the "ready to graduate" bar, give each one a now, later, or no with a reason people can see, and stop what doesn't prove out, fast and cheap.</li><li><b>Proof:</b> at iEARN-USA, I introduced a rubric that scored grant opportunities before they reached the executive director, including whether the budget justified the cost of applying, so the go or no-go call stopped running on vibes.</li></ul></div>
   </div>
  </section>
 

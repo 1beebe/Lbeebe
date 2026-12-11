@@ -458,6 +458,23 @@ section.band + section,section.band + section.band{margin-top:0}
 @media print{.band{box-shadow:none;clip-path:none;background:none;color:var(--ink)}}
 @media print{body{background:#fff}.mini,.wb,.big{box-shadow:none}.chips,.skip,#replay{display:none}}
 .revbanner{margin:0 0 1rem;padding:.7rem 1rem;border-radius:10px;background:#f3efff;font-weight:600}.revbanner a{color:#0063c4}
+
+/* polish: type, hero stripe, narrow screens */
+h1,h2,.hero-role,.thesis{text-wrap:balance}
+.hero .kicker{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .65rem}
+.hero .why{max-width:42ch;text-wrap:balance}
+.whyme li:nth-child(4){display:flex;align-items:center}
+.topbar nav a{padding:.15rem 0}
+.dg-scroll{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.swipe{color:var(--ink)}
+@media (max-width:800px){
+  .heroband::before{display:none}
+  .dg:not(.storying) .dg-scroll{-webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 36px),transparent)}
+  .hero .why{font-size:1.08rem;line-height:1.35;max-width:none}
+  h1{font-size:2.15rem}
+  .topbar nav{gap:.35rem .85rem}
+  .swipe{margin-top:.6rem}
+}
 </style>
 </head>
 <body>
@@ -474,9 +491,9 @@ section.band + section,section.band + section.band{margin-top:0}
  <main id="main">
  <div class="heroband">
  <section class="hero" aria-labelledby="h-hero">
-  <div class="kicker"><span class="tag">a plan</span>&nbsp; AI Innovation &amp; Portfolio Lead</div>
+  <div class="kicker"><span class="tag">a plan</span><span class="hero-role">AI Innovation &amp; Portfolio Lead</span></div>
   <h1 id="h-hero">My first 90 days at Year Up United</h1>
-  <p class="why">Serving ten times more students by 2030 means AI work has to scale past pilots.</p>
+  <p class="why">Serving ten times more students by&nbsp;2030 means AI work has to scale past pilots.</p>
   <p class="sub">Year Up United already has plenty of AI work underway. Here is how I'd deliver what the role calls for:</p>
   <ul class="herolist">
    <li>One trusted view of every AI initiative</li>
@@ -503,7 +520,7 @@ section.band + section,section.band + section.band{margin-top:0}
   <div class="kicker">the roadmap</div>
   <h2 id="h-road">Four tracks, 90 days</h2>
   <p class="thesis">Champions, the community of practice, and active discovery with business units are where people surface business problems. SAIL decides what's worth testing, and the portfolio tracks every initiative from intake to graduation, so leaders see one trusted picture.</p>
-  <p class="buildon">I'd start from what's already running: SAIL, the AI Champions, and the Lunch &amp; Learn. This plan builds on them instead of reinventing them. Being present in the Learning Community is how I stay close to the participants Year Up serves and understand their needs from a workforce readiness perspective.</p>
+  <p class="buildon">I'd start from what's already running: SAIL, the AI Champions, and the Lunch &amp; Learn. This plan builds on them instead of reinventing them. Being present in the Learning Community is how I stay close to the participants Year Up serves and understand their workforce readiness needs.</p>
   <ul class="tracks tcards">
    <li class="tc tc-champ"><div class="tc-h"><svg class="ti" viewBox="0 0 48 48" aria-hidden="true"><circle class="ic gold" cx="24" cy="24" r="17"/><path class="ic star" d="M24 13 L27 20.5 L35 21 L29 26 L31 34 L24 29.5 L17 34 L19 26 L13 21 L21 20.5 Z"/></svg><b>AI Champions</b></div><p>a national network of staff building with AI across every function, and the organization's eyes and ears. I would co-lead it.</p></li>
    <li class="tc tc-cop"><div class="tc-h"><svg class="ti" viewBox="0 0 48 48" aria-hidden="true"><ellipse class="ic gold" cx="24" cy="36" rx="17" ry="5"/><circle class="ic w" cx="12" cy="16" r="5"/><path class="ic" d="M4 29 Q12 21 20 29"/><circle class="ic w" cx="24" cy="12" r="5"/><path class="ic" d="M16 25 Q24 17 32 25"/><circle class="ic w" cx="36" cy="16" r="5"/><path class="ic" d="M28 29 Q36 21 44 29"/></svg><b>Community of practice</b></div><p>the innovation flywheel. People try something, share it, and get others to try. It starts with the Lunch &amp; Learn and the AI Champions who lead sessions. A shared knowledge base, an async channel like Slack, and an internal newsletter keep it going in between.</p></li>
@@ -520,7 +537,7 @@ section.band + section,section.band + section.band{margin-top:0}
     <div class="mini d90"><b>By day 90</b><small>decide and share results</small><ul><li>The first decisions are made against the rubric: graduate, not yet, or no.</li><li>The first before-and-after stories are shared.</li><li>A staff readiness plan is ready ahead of the early-2027 license rollout.</li></ul></div>
    </div>
   </div>
-  <p class="hint">Here's how the four tracks connect, one step at a time. Click Next to walk through it, or skip to the whole picture and tap a day to see what each track does by then.</p>
+  <p class="hint">Here's how the four tracks connect, one step at a time. Click Next to walk through it, or skip to the whole picture and choose a day to see what each track does by then.</p>
   <div class="dg" id="dg">
    <div class="story" id="story">
     <div class="story-top"><span class="story-k" id="storyk">1 of 7</span><span class="dots" id="dots"></span></div>
@@ -625,7 +642,7 @@ section.band + section,section.band + section.band{margin-top:0}
   <div class="measure"><b>How I'd measure the community of practice:</b>
    <ul><li>Repeat attendance and departments represented</li><li>Share of sessions led by Champions</li><li>Resources published to the knowledge base, and posts in the async channel</li><li>Ideas that reach SAIL, and how many get a yes</li></ul>
   </div>
-  <div class="bip"><span class="bip-k">the culture underneath it all</span><p>All four tracks rest on a culture of building in public. When people share what they're trying while it's still unfinished, others pick it up and try it too, and that's what keeps the flywheel turning. The same habit takes care of communicating value, because the work and its results are already out where leaders, employers, and funders can see them.</p></div>
+  <div class="bip"><span class="bip-k">the culture underneath it all</span><p>All four tracks rest on a culture of building in public. When people share what they're trying while it's still unfinished, others pick it up and try it too, and that's what keeps the flywheel turning. The same habit communicates the value, because the work and its results are already out where leaders, employers, and funders can see them.</p></div>
   </div>
  </section>
 
