@@ -553,7 +553,7 @@ section.band + section,section.band + section.band{margin-top:0}
 .sctog button{font:inherit;font-weight:700;font-size:.95rem;padding:.5rem 1rem;border:0;background:#fff;color:#2b1a6b;cursor:pointer}
 .sctog button[aria-pressed="true"]{background:#2b1a6b;color:#fff}
 .sctog button:focus-visible{outline:3px solid #008aff;outline-offset:-3px}
-.sc{position:relative;height:330px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.sc{position:relative;height:360px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
 .sc{transition:height .6s}
 .sc .home{position:absolute;left:22%;right:22%;top:7%;bottom:7%;border:2px solid #2b1a6b;border-radius:12px;background:var(--spoonbill-wash);opacity:0;transition:opacity .6s}
 .sc .home span{position:absolute;left:1rem;right:1rem;top:.6rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#0063c4}
@@ -564,6 +564,8 @@ section.band + section,section.band + section.band{margin-top:0}
 .sc.fut .home,.sc.fut .lines,.sc.fut .maplbl{opacity:1}
 .sc.fut .pc.out{border-color:#c8102e;border-style:dashed}
 .sc.fut .pc.rd{width:auto;white-space:nowrap}
+.sc .pc.key{font-weight:700}
+.sc.fut .pc.key{background:#2b1a6b;color:#fff;border-color:#2b1a6b}.sc.fut .pc.key svg{stroke:#fff}
 .sc .pc.rd{width:13rem}
 .sc .pc{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(var(--r));display:inline-flex;align-items:center;gap:.4rem;padding:.38rem .75rem .38rem .45rem;border-radius:999px;background:var(--spoonbill-wash);border:1.5px dashed #7d6cc4;font-size:.9rem;font-weight:600;color:#170055;white-space:nowrap;transition:left .8s ease,top .8s ease,transform .8s ease,background .5s,border-color .5s}
 .sc .pc svg{width:1.25rem;height:1.25rem;flex:none;fill:none;stroke:#170055;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -584,6 +586,33 @@ section.band + section,section.band + section.band{margin-top:0}
  .sctog button{font-size:.88rem;padding:.45rem .8rem}
 }
 @media (prefers-reduced-motion:reduce){.sc .pc,.sc .home{transition:none}}
+/* side room */
+.wrap{max-width:1080px;padding-left:clamp(1.5rem,6vw,4.5rem);padding-right:clamp(1.5rem,6vw,4.5rem)}
+/* portfolio process */
+.pp{list-style:none;counter-reset:none;padding:0;margin:1.6rem 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;position:relative}
+.pp li{position:relative;background:#fff;border:1px solid #e2dcf2;border-radius:12px;padding:1.1rem 1.1rem 1.2rem}
+.pp li:not(:last-child)::after{content:"";position:absolute;top:2.05rem;right:-1.45rem;width:1.3rem;height:2px;background:#b9a6f7}
+.pp .ppn{display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:50%;background:#2b1a6b;color:#fff;font-weight:700;font-size:.95rem;margin-bottom:.6rem}
+.pp b{display:block;font-family:var(--display);font-stretch:125%;font-weight:800;font-size:1.1rem;line-height:1.2;margin-bottom:.4rem}
+.pp p{margin:0 0 .45rem;font-size:.95rem;line-height:1.5}
+.pp p:last-child{margin-bottom:0}
+.pp .go{font-weight:700;color:#0063c4}.pp .stop{font-weight:700;color:#c8102e}
+.ppfeed{position:relative;margin-top:2.2rem;background:#2b1a6b;color:#fff;border-radius:12px;padding:1.1rem 1.3rem}
+.ppfeed::before{content:"";position:absolute;left:50%;top:-1.6rem;width:2px;height:1.2rem;background:#b9a6f7}
+.ppfeed .ppk{display:block;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#b9a6f7;margin-bottom:.3rem}
+.ppfeed p{margin:0;font-size:1.02rem}
+.ppnotes{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:1rem}
+.ppnotes p{margin:0;font-size:.95rem;line-height:1.5;color:#3d2f73}
+@media (max-width:860px){.pp{grid-template-columns:1fr 1fr}.pp li:nth-child(2)::after{display:none}}
+@media (max-width:640px){
+ .pp{grid-template-columns:1fr;gap:1.1rem}
+ .pp li:not(:last-child)::after{display:block;top:auto;bottom:-1.1rem;right:auto;left:2.05rem;width:2px;height:1.1rem}
+ .pp li{padding-left:3.6rem}
+ .pp .ppn{position:absolute;left:1rem;top:1rem;margin:0}
+ .ppfeed{margin-top:1.9rem}.ppfeed::before{left:2.05rem}
+ .ppnotes{grid-template-columns:1fr;gap:.7rem}
+}
+
 </style>
 </head>
 <body>
@@ -642,17 +671,19 @@ section.band + section,section.band + section.band{margin-top:0}
     <svg class="lines m" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M25 7V22M75 7V22M50 91V77"/></svg>
     <div class="home"><span>Portfolio view: consolidates as much as possible</span></div>
     <div class="maplbl">Mapped: where everything else lives</div>
-    <div class="pc" style="--x:11%;--y:18%;--r:-7deg;--fx:34%;--fy:38%;--xm:24%;--ym:8%;--fxm:30%;--fym:36%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></svg>Document</div>
+    <div class="pc" style="--x:11%;--y:18%;--r:-7deg;--fx:34%;--fy:52%;--xm:24%;--ym:8%;--fxm:30%;--fym:44%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></svg>Document</div>
     <div class="pc out" style="--x:35%;--y:11%;--r:4deg;--fx:11%;--fy:28%;--xm:74%;--ym:11%;--fxm:25%;--fym:7%"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-4 3.3-6 7-6s6.4 2 7 6"/></svg>Person</div>
-    <div class="pc" style="--x:63%;--y:17%;--r:-3deg;--fx:66%;--fy:38%;--xm:30%;--ym:22%;--fxm:30%;--fym:48%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4L8 20M16 4l-2 16M4.5 9h15M4 15h15"/></svg>Numbers</div>
-    <div class="pc" style="--x:89%;--y:24%;--r:6deg;--fx:50%;--fy:38%;--xm:78%;--ym:27%;--fxm:70%;--fym:36%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></svg>Document</div>
-    <div class="pc" style="--x:15%;--y:52%;--r:3deg;--fx:66%;--fy:62%;--xm:27%;--ym:38%;--fxm:70%;--fym:60%"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>RICE framework</div>
-    <div class="pc" style="--x:87%;--y:58%;--r:-5deg;--fx:34%;--fy:62%;--xm:80%;--ym:66%;--fxm:70%;--fym:48%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></svg>Metrics</div>
+    <div class="pc" style="--x:63%;--y:17%;--r:-3deg;--fx:66%;--fy:52%;--xm:30%;--ym:22%;--fxm:30%;--fym:54%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4L8 20M16 4l-2 16M4.5 9h15M4 15h15"/></svg>Numbers</div>
+    <div class="pc" style="--x:89%;--y:24%;--r:6deg;--fx:50%;--fy:52%;--xm:78%;--ym:27%;--fxm:70%;--fym:44%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></svg>Document</div>
+    <div class="pc" style="--x:15%;--y:52%;--r:3deg;--fx:66%;--fy:74%;--xm:27%;--ym:38%;--fxm:70%;--fym:64%"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>RICE framework</div>
+    <div class="pc" style="--x:87%;--y:58%;--r:-5deg;--fx:34%;--fy:74%;--xm:80%;--ym:66%;--fxm:70%;--fym:54%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></svg>Metrics</div>
     <div class="pc out" style="--x:22%;--y:85%;--r:5deg;--fx:89%;--fy:50%;--xm:20%;--ym:68%;--fxm:75%;--fym:7%"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-4 3.3-6 7-6s6.4 2 7 6"/></svg>Person</div>
-    <div class="pc" style="--x:69%;--y:88%;--r:-4deg;--fx:50%;--fy:62%;--xm:76%;--ym:94%;--fxm:30%;--fym:60%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6M12 20v-11M17 20v-8"/></svg>Graphs</div>
+    <div class="pc" style="--x:69%;--y:88%;--r:-4deg;--fx:50%;--fy:74%;--xm:76%;--ym:94%;--fxm:30%;--fym:64%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6M12 20v-11M17 20v-8"/></svg>Graphs</div>
+    <div class="pc key" style="--x:37%;--y:30%;--r:3deg;--fx:41%;--fy:30%;--xm:70%;--ym:40%;--fxm:30%;--fym:34%"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2"/></svg>Five big bets</div>
+    <div class="pc key" style="--x:46%;--y:86%;--r:-3deg;--fx:59%;--fy:30%;--xm:45%;--ym:82%;--fxm:70%;--fym:34%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.8" cy="6.5" r="1"/><circle cx="4.8" cy="12" r="1"/><circle cx="4.8" cy="17.5" r="1"/></svg>The backlog</div>
     <div class="pc long rd out" style="--x:52%;--y:50%;--r:-2deg;--fx:11%;--fy:74%;--xm:56%;--ym:53%;--fxm:50%;--fym:91%"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 5-6"/></svg><span><span class="now">Business unit readiness. Is that written down or no?</span><span class="then">Business unit readiness</span></span></div>
    </div>
-   <p class="sccap" id="sccap" aria-live="polite">Current state: pieces living in lots of different places. Documents, people, numbers, metrics, graphs and frameworks, all a little bit scattered around.</p>
+   <p class="sccap" id="sccap" aria-live="polite">Current state: pieces living in lots of different places. The five big bets, the backlog, documents, people, numbers, metrics, graphs and frameworks, all a little bit scattered around. How do we bring it all together?</p>
   </div>
   <script>(function(){var b=document.getElementById("scbox"),c=document.getElementById("sccap"),t={now:c.textContent,fut:"Desired future state: a portfolio view that consolidates as much as possible, and maps where everything else is. We may not have a totally clean, clear process and all the metrics we want, but we can move in that direction and at least know where all the things are, how to look at them, and how to pull that data."};document.querySelectorAll(".sctog button").forEach(function(x){x.addEventListener("click",function(){var f=x.dataset.st==="fut";b.classList.toggle("fut",f);document.querySelectorAll(".sctog button").forEach(function(y){y.setAttribute("aria-pressed",y===x?"true":"false");});c.textContent=t[x.dataset.st];});});})();</script>
  </section>
@@ -666,206 +697,25 @@ section.band + section,section.band + section.band{margin-top:0}
  </section>
 
  <section id="picture" aria-labelledby="h-pic">
-  <div class="kicker">the priorities in one picture</div>
-  <h2 id="h-pic">How the pieces fit now</h2>
-  <p class="lede">The portfolio comes first and frames everything else. Start with the whole picture, then step through how each piece builds.</p>
-  <div class="pzwrap" id="pz">
-   <div class="story">
-    <div class="story-top"><span class="story-k" id="pzk">1 of 7</span><span class="dots" id="pzdots"></span></div>
-    <p class="story-txt" id="pztxt" aria-live="polite"></p>
-    <div class="story-ctrl"><button type="button" class="btn ghost" id="pzback">← Back</button><button type="button" class="btn" id="pznext">Next →</button><button type="button" class="skip-all" id="pzall">Show the whole picture</button></div>
-   </div>
-   <div class="pzscroll">
-   <svg class="pzsvg d" viewBox="0 0 1000 640" role="img" aria-labelledby="pz-title pz-desc">
-    <title id="pz-title">How the pieces fit now</title>
-    <desc id="pz-desc">A portfolio view frames everything: the five big bets and everything in flight, each with an owner, a measure and acceptance criteria. Inside it, a listening tour with TnT and business unit leaders, SAIL and the AI Champions feeds one tagged backlog through the same five questions. The backlog narrows to the SAIL gate, where a scoring rubric and a ready-to-graduate bar sort it. Two exits leave the gate: go, to the build teams as a clear brief, and stop, fast and cheap, which counts as a win. Every go and stop goes into a decision log with its reason, shared with care, and a stop goes back to the team with why it is not ready yet and other options, like a Claude Skill. The impact story loops back to leaders and the teams. After day 90, the AI Champions and a community of practice grow around the whole picture.</desc>
-    <defs>
-     <marker id="pzah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#170055" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
-     <marker id="pzahr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#c8102e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
-    <marker id="pzaho" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#b84300" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
-    </defs>
-    <g data-s="7" class="pzcom">
-     <rect x="8" y="8" width="984" height="624" rx="26" fill="none" stroke="#b9a6f7" stroke-width="3" stroke-dasharray="12 9"/>
-     <text class="t-b" x="500" y="624" text-anchor="middle" fill="#5a43b8">After day 90: the AI Champions and a community of practice grow around it</text>
-    </g>
-    <g data-s="1">
-     <rect x="40" y="40" width="920" height="560" rx="18" fill="#f5f2ff" stroke="#2b1a6b" stroke-width="3"/>
-     <text class="t-h" x="66" y="86">Portfolio view</text>
-     <text class="t" x="282" y="74">the five big bets and everything in flight,</text>
-     <text class="t" x="282" y="96">each with an owner, a measure and acceptance criteria</text>
-    </g>
-    <g data-s="2">
-     <path d="M290 175 L560 300 L560 390 L290 515 Z" fill="#ddd3fc" stroke="#2b1a6b" stroke-width="2" stroke-linejoin="round"/>
-     <text class="t-b" x="395" y="338" text-anchor="middle">One tagged</text>
-     <text class="t-b" x="395" y="360" text-anchor="middle">backlog</text>
-     <path class="pzl" d="M160 228 L282 262" marker-end="url(#pzah)"/>
-     <path class="pzl" d="M160 345 L282 345" marker-end="url(#pzah)"/>
-     <path class="pzl" d="M160 462 L282 428" marker-end="url(#pzah)"/>
-     <circle cx="125" cy="225" r="30" fill="#b9a6f7"/>
-     <g transform="translate(107 207) scale(1.5)" class="pzi"><path d="M4.5 5h15v10.5h-9L6 19.5v-4H4.5z"/><path d="M8 9h8M8 12h5"/></g>
-     <text class="t" x="125" y="275" text-anchor="middle">TnT + business</text>
-     <text class="t" x="125" y="295" text-anchor="middle">unit leaders</text>
-     <circle cx="125" cy="345" r="30" fill="#008aff"/>
-     <g transform="translate(107 327) scale(1.5)" class="pzi"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 5-6"/></g>
-     <text class="t" x="125" y="395" text-anchor="middle">SAIL</text>
-     <circle cx="125" cy="465" r="30" fill="#ff6b1a"/>
-     <g transform="translate(107 447) scale(1.5)" class="pzi"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.4"/><path d="M3.5 19c.4-3.3 2.6-5 5.5-5s5.1 1.7 5.5 5"/><path d="M14.5 14.3c.6-.2 1.3-.3 2-.3 2.4 0 4 1.4 4.3 4"/></g>
-     <text class="t" x="125" y="515" text-anchor="middle">AI Champions</text>
-     <text class="t-b" x="125" y="560" text-anchor="middle">Listening tour</text>
-     <text class="t" x="125" y="582" text-anchor="middle">same five questions</text>
-    </g>
-    <g data-s="3">
-     <rect x="560" y="285" width="110" height="120" rx="10" fill="#2b1a6b"/>
-     <text class="t-h" x="615" y="340" text-anchor="middle" fill="#fff">SAIL</text>
-     <text class="t-b" x="615" y="366" text-anchor="middle" fill="#fff">gate</text>
-     <text class="t" x="615" y="436" text-anchor="middle">scoring rubric and</text>
-     <text class="t" x="615" y="458" text-anchor="middle">"ready to graduate" bar</text>
-    </g>
-    <g data-s="4">
-     <path class="pzl" d="M670 318 L734 250" marker-end="url(#pzah)"/>
-     <path class="pzl" d="M670 372 L734 440" marker-end="url(#pzah)"/>
-     <rect x="740" y="180" width="200" height="96" rx="12" fill="#008aff"/>
-     <text class="t-h" x="840" y="214" text-anchor="middle">Go</text>
-     <text class="t" x="840" y="240" text-anchor="middle">to the build teams</text>
-     <text class="t" x="840" y="262" text-anchor="middle">as a clear brief</text>
-     <rect x="740" y="420" width="200" height="96" rx="12" fill="#ff6b1a"/>
-     <text class="t-h" x="840" y="454" text-anchor="middle">Stop</text>
-     <text class="t" x="840" y="480" text-anchor="middle">fast and cheap,</text>
-     <text class="t" x="840" y="502" text-anchor="middle">and it counts as a win</text>
-    </g>
-    <g data-s="5">
-     <path d="M840 276 L840 290" fill="none" stroke="#2b1a6b" stroke-width="2" stroke-dasharray="4 4"/>
-     <path d="M840 406 L840 420" fill="none" stroke="#2b1a6b" stroke-width="2" stroke-dasharray="4 4"/>
-     <rect x="740" y="290" width="200" height="116" rx="12" fill="#fff" stroke="#2b1a6b" stroke-width="2"/>
-     <text class="t-b" x="840" y="318" text-anchor="middle">Decision log</text>
-     <text class="t" x="840" y="342" text-anchor="middle">every go and stop</text>
-     <text class="t" x="840" y="364" text-anchor="middle">with its reason,</text>
-     <text class="t" x="840" y="386" text-anchor="middle">shared with care</text>
-     <path d="M840 518 L840 566 Q840 578 828 578 L222 578" fill="none" stroke="#b84300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#pzaho)"/>
-     <text class="t" x="525" y="564" text-anchor="middle" fill="#b84300"><tspan font-weight="700">Back to the team:</tspan> why it's not ready yet, and other options, like a Claude Skill</text>
-    </g>
-    <g data-s="6">
-     <path d="M840 178 C840 145, 815 136, 780 136 L240 136 C195 136, 168 160, 152 193" fill="none" stroke="#c8102e" stroke-width="3" stroke-linecap="round" marker-end="url(#pzahr)"/>
-     <text class="t-b" x="480" y="162" text-anchor="middle" fill="#c8102e">Impact story, back to leaders and the teams</text>
-    </g>
-   </svg>
-   <svg class="pzsvg m" viewBox="0 0 400 940" role="img" aria-labelledby="pzm-title pzm-desc">
-    <title id="pzm-title">How the pieces fit now</title>
-    <desc id="pzm-desc">A portfolio view frames everything: the five big bets and everything in flight, each with an owner, a measure and acceptance criteria. Inside it, a listening tour with TnT and business unit leaders, SAIL and the AI Champions feeds one tagged backlog through the same five questions. The backlog narrows to the SAIL gate, where a scoring rubric and a ready-to-graduate bar sort it. Two exits leave the gate: go, to the build teams as a clear brief, and stop, fast and cheap, which counts as a win. Every go and stop goes into a decision log with its reason, shared with care, and a stop goes back to the team with why it is not ready yet and other options, like a Claude Skill. The impact story loops back to leaders and the teams. After day 90, the AI Champions and a community of practice grow around the whole picture.</desc>
-    <defs>
-     <marker id="pzahm" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#170055" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
-     <marker id="pzahrm" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#c8102e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
-     <marker id="pzahom" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#b84300" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
-    </defs>
-    <g data-s="7" class="pzcom">
-     <rect x="5" y="5" width="390" height="928" rx="20" fill="none" stroke="#b9a6f7" stroke-width="2.5" stroke-dasharray="10 8"/>
-     <text class="t-b" x="200" y="902" text-anchor="middle" fill="#5a43b8">After day 90: the AI Champions and a</text>
-     <text class="t-b" x="200" y="921" text-anchor="middle" fill="#5a43b8">community of practice grow around it</text>
-    </g>
-    <g data-s="1">
-     <rect x="16" y="16" width="368" height="862" rx="16" fill="#f5f2ff" stroke="#2b1a6b" stroke-width="2.5"/>
-     <text class="t-h" x="34" y="54">Portfolio view</text>
-     <text class="t" x="34" y="80">the five big bets and everything in flight,</text>
-     <text class="t" x="34" y="99">each with an owner, a measure and</text>
-     <text class="t" x="34" y="118">acceptance criteria</text>
-    </g>
-    <g data-s="2">
-     <circle cx="98" cy="200" r="28" fill="#b9a6f7"/>
-     <g transform="translate(81 183) scale(1.4)" class="pzi"><path d="M4.5 5h15v10.5h-9L6 19.5v-4H4.5z"/><path d="M8 9h8M8 12h5"/></g>
-     <text class="t" x="98" y="248" text-anchor="middle">TnT + business</text>
-     <text class="t" x="98" y="266" text-anchor="middle">unit leaders</text>
-     <circle cx="214" cy="200" r="28" fill="#008aff"/>
-     <g transform="translate(197 183) scale(1.4)" class="pzi"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 5-6"/></g>
-     <text class="t" x="214" y="248" text-anchor="middle">SAIL</text>
-     <circle cx="320" cy="200" r="28" fill="#ff6b1a"/>
-     <g transform="translate(303 183) scale(1.4)" class="pzi"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.4"/><path d="M3.5 19c.4-3.3 2.6-5 5.5-5s5.1 1.7 5.5 5"/><path d="M14.5 14.3c.6-.2 1.3-.3 2-.3 2.4 0 4 1.4 4.3 4"/></g>
-     <text class="t" x="320" y="248" text-anchor="middle">AI Champions</text>
-     <text class="t" x="214" y="294" text-anchor="middle"><tspan font-weight="700">Listening tour</tspan>, same five questions</text>
-     <path class="pzl" d="M100 304 L116 334" marker-end="url(#pzahm)"/>
-     <path class="pzl" d="M214 304 L212 334" marker-end="url(#pzahm)"/>
-     <path class="pzl" d="M320 304 L300 334" marker-end="url(#pzahm)"/>
-     <path d="M50 342 L350 342 L250 488 L150 488 Z" fill="#ddd3fc" stroke="#2b1a6b" stroke-width="2" stroke-linejoin="round"/>
-     <text class="t-b" x="200" y="398" text-anchor="middle">One tagged</text>
-     <text class="t-b" x="200" y="418" text-anchor="middle">backlog</text>
-    </g>
-    <g data-s="3">
-     <rect x="150" y="488" width="100" height="84" rx="9" fill="#2b1a6b"/>
-     <text class="t-h" x="200" y="526" text-anchor="middle" fill="#fff">SAIL</text>
-     <text class="t-b" x="200" y="550" text-anchor="middle" fill="#fff">gate</text>
-     <text class="t" x="262" y="512">scoring rubric</text>
-     <text class="t" x="262" y="531">and "ready to</text>
-     <text class="t" x="262" y="550">graduate" bar</text>
-    </g>
-    <g data-s="4">
-     <path class="pzl" d="M168 574 L128 634" marker-end="url(#pzahm)"/>
-     <path class="pzl" d="M232 574 L272 634" marker-end="url(#pzahm)"/>
-     <rect x="42" y="642" width="155" height="96" rx="11" fill="#008aff"/>
-     <text class="t-h" x="119.5" y="678" text-anchor="middle">Go</text>
-     <text class="t" x="119.5" y="703" text-anchor="middle">to the build teams</text>
-     <text class="t" x="119.5" y="722" text-anchor="middle">as a clear brief</text>
-     <rect x="205" y="642" width="160" height="96" rx="11" fill="#ff6b1a"/>
-     <text class="t-h" x="285" y="678" text-anchor="middle">Stop</text>
-     <text class="t" x="285" y="703" text-anchor="middle">fast and cheap,</text>
-     <text class="t" x="285" y="722" text-anchor="middle">and it counts as a win</text>
-    </g>
-    <g data-s="5">
-     <path d="M119.5 738 L119.5 762" fill="none" stroke="#2b1a6b" stroke-width="2" stroke-dasharray="4 4"/>
-     <path d="M222 738 L188 762" fill="none" stroke="#2b1a6b" stroke-width="2" stroke-dasharray="4 4"/>
-     <rect x="42" y="762" width="155" height="100" rx="11" fill="#fff" stroke="#2b1a6b" stroke-width="2"/>
-     <text class="t-b" x="119.5" y="788" text-anchor="middle">Decision log</text>
-     <text class="t" x="119.5" y="809" text-anchor="middle">every go and stop</text>
-     <text class="t" x="119.5" y="828" text-anchor="middle">with its reason,</text>
-     <text class="t" x="119.5" y="847" text-anchor="middle">shared with care</text>
-     <path d="M300 738 L300 756" fill="none" stroke="#b84300" stroke-width="2.5" stroke-linecap="round" marker-end="url(#pzahom)"/>
-     <rect x="205" y="762" width="160" height="100" rx="11" fill="#fff" stroke="#b84300" stroke-width="2"/>
-     <text class="t-b" x="285" y="788" text-anchor="middle" fill="#b84300">Back to the team</text>
-     <text class="t" x="285" y="809" text-anchor="middle">why it's not ready yet,</text>
-     <text class="t" x="285" y="828" text-anchor="middle">and other options,</text>
-     <text class="t" x="285" y="847" text-anchor="middle">like a Claude Skill</text>
-     <path d="M365 812 L372 812 Q378 812 378 806 L378 158 Q378 152 372 152 L326 152 Q320 152 320 158 L320 166" fill="none" stroke="#b84300" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#pzahom)"/>
-    </g>
-    <g data-s="6">
-     <path d="M42 690 L34 690 Q28 690 28 684 L28 158 Q28 152 34 152 L92 152 Q98 152 98 158 L98 166" fill="none" stroke="#c8102e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#pzahrm)"/>
-     <text class="t-b" x="36" y="143" fill="#c8102e">Impact story, back to leaders and the teams</text>
-    </g>
-   </svg>
-   </div>
+  <div class="kicker">what feeds the portfolio</div>
+  <h2 id="h-pic">The portfolio process</h2>
+  <p class="lede">This isn't the portfolio itself. It's the process that feeds the portfolio.</p>
+  <ol class="pp">
+   <li><span class="ppn">1</span><b>Listen</b><p>A listening tour with TnT and business unit leaders, then SAIL and the AI Champions. Everyone gets the same five questions.</p></li>
+   <li><span class="ppn">2</span><b>One tagged backlog</b><p>What I hear becomes one tagged backlog, the top of SAIL intake.</p></li>
+   <li><span class="ppn">3</span><b>The SAIL gate</b><p>A scoring rubric and a "ready to graduate" bar sort the backlog into now, later or no, with a reason people can see.</p></li>
+   <li><span class="ppn">4</span><b>Go or stop</b><p><span class="go">Go:</span> to the build teams as a clear brief.</p><p><span class="stop">Stop:</span> fast and cheap, and it counts as a win. It goes back to the team with why it's not ready yet and other options, like a Claude Skill.</p></li>
+  </ol>
+  <div class="ppfeed">
+   <span class="ppk">feeds the portfolio</span>
+   <p>The five big bets and everything in flight, each with an owner, a measure and acceptance criteria.</p>
+  </div>
+  <div class="ppnotes">
+   <p><b>Decision log.</b> Every go and stop, with its reason, shared with care.</p>
+   <p><b>Impact story.</b> Back to leaders and the teams: what worked, what didn't, and why.</p>
   </div>
  </section>
-<script>
-(function(){
- var pz=document.getElementById('pz'); if(!pz) return;
- var els=[].slice.call(pz.querySelectorAll('svg [data-s]'));
- var steps=[
-  "It starts with the portfolio. In the first 30 days I build one view of the five big bets and everything else in flight, each with an owner, a measure and acceptance criteria. Everything else happens inside it.",
-  "A listening tour feeds it. I start with TnT and business unit leaders, then SAIL and the AI Champions, and ask everyone the same five questions. What I hear becomes one tagged backlog, the top of SAIL intake.",
-  "SAIL is the gate. A scoring rubric and a \"ready to graduate\" bar sort the backlog into now, later or no, with a reason people can see.",
-  "Two ways out. Go hands a pilot to the build teams as a clear brief. Stop ends it fast and cheap, and that counts as a win.",
-  "Every call is written down. Go and stop decisions live in a decision log with their reasons, shared with care, so people can see how decisions get made. A stop goes back to the team with why it's not ready yet and other options, like setting up a Claude Skill.",
-  "The impact story goes back to leaders and the teams: what worked, what didn't, and why. That keeps the portfolio trusted.",
-  "After day 90, the AI Champions and a community of practice grow around it, helping units that aren't ready yet build toward a big bet."
- ];
- var n=steps.length, cur=0, dots=document.getElementById('pzdots');
- var k=document.getElementById('pzk'), txt=document.getElementById('pztxt');
- var back=document.getElementById('pzback'), next=document.getElementById('pznext'), all=document.getElementById('pzall');
- dots.innerHTML=steps.map(function(){return '<i></i>'}).join('');
- function go(i){
-  cur=i; var whole=i===0;
-  k.textContent=whole?'the whole picture':'step '+i+' of '+n;
-  txt.textContent=whole?'Here is how the priorities fit together. Step through it to see how each piece builds on the last.':steps[i-1];
-  dots.hidden=whole;
-  [].forEach.call(dots.querySelectorAll('i'),function(d,j){d.classList.toggle('on',j<i)});
-  back.hidden=whole; back.disabled=i===1;
-  next.textContent=whole?'Step through it \u2192':(i===n?'Show the whole picture':'Next \u2192');
-  all.hidden=whole||i===n;
-  els.forEach(function(e){var s=+e.getAttribute('data-s');e.classList.toggle('off',!whole&&s>i);e.classList.toggle('now',!whole&&s===i)});
- }
- next.addEventListener('click',function(){go(cur===0?1:(cur===n?0:cur+1))});
- back.addEventListener('click',function(){go(Math.max(1,cur-1))});
- all.addEventListener('click',function(){go(0)});
- go(0);
-})();
-</script>
+
  <section id="days" class="hold" aria-labelledby="h-days">
   <div class="kicker">the plan</div>
   <h2 id="h-days">Day 30, 60 and 90, revised</h2>
