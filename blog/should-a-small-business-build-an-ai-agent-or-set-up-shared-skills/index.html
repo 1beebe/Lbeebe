@@ -337,8 +337,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 .post figure.illo { margin: 2rem 0 0; max-width: 40rem; }
 .post figure.illo img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); }
 .post figure.illo figcaption { margin-top: .6rem; font-size: var(--step-small); color: var(--ink-soft); }
-.post .ask-ligaya { background: var(--sun); border: 3px dashed var(--ink); padding: 1rem 1.25rem; margin-top: 1.5rem; }
-.post .ask-ligaya p { margin: 0; font-weight: 600; }
+.post .firsthand { border-left: 4px solid var(--ink); padding-left: 1.25rem; margin-top: 1.5rem; }
 </style>
 </head>
 <body>
@@ -417,16 +416,21 @@ p { max-width: 62ch; text-wrap: pretty; }
 <p>Starting with skills also isn't a dead end. At SWARECO, the skills behind its AI project manager are, in its words, "seven times the size of the prompt," and two of them moved across from the team's own Claude Code setup unchanged, according to <a href="https://www.swareco.com/blog/ai-project-manager-claude-managed-agents">SWARECO's build write-up</a>. If you later need an agent, a well-written skill comes with you.</p>
 <p>And "the tools you already pay for" now include some agent features. Anthropic's <a href="https://claude.com/changelog">changelog</a> says Claude Duet, a proactive agent that checks connected tools like email and calendar "and picks up tasks without waiting to be asked," came out of research preview on December 10, 2026 for Pro, Max, Ultra and Team plans. Try what's in your plan before building your own.</p>
 
-<div class="ask-ligaya"><p>[ASK LIGAYA: Have you built an agent or a skill yourself, for example the bookkeeping-export check-up you tested on fictional data? What did you learn about when a skill is enough and when you'd need an agent?]</p></div>
+<div class="firsthand">
+<p>Yes, I have built agents on a few platforms, including MindStudio, Grok Bots and OpenClaw. I think the best argument I have seen for using agents versus skills is when an organization needs more visibility into and control over usage and metrics. Skills are the grassroots, bottom-up approach. Everyone should make them and test them. Agents are top-down.</p>
+<p>The other thing agents can be useful for is if you do not want to be tied to one vendor. For example, you can build an agent harness that uses multiple models (Anthropic plus Google, for example), depending on the needs and where you're building the agent.</p>
+</div>
 
 <h2>How will you know you've outgrown shared skills?</h2>
-<p>Five signs, each drawn from a company that made the move:</p>
+<p>Five signs, each drawn from a company that made the move. I'd add two more reasons of my own, listed after them:</p>
 <ol>
 <li><strong>The work has to run with no one at a computer.</strong> SWARECO chose a managed agent because the work has to happen "with no human at a terminal," on a schedule or whenever a message arrives. According to Anthropic's case study, ABC Legal moved its early agents off individual desktops so they could run unattended.</li>
 <li><strong>It needs its own identity and permissions.</strong> SWARECO gave its agent, Clara, her own Slack account, email address and logins. "Adding her to a channel is the whole permission model," the team writes.</li>
 <li><strong>It serves people who aren't on your team.</strong> A customer on your website isn't in your Claude workspace. Anthropic's sales team built a buying agent that talks with prospective customers on its website, and <a href="https://claude.com/resources/articles/how-anthropics-sales-team-rebuilt-inbound-with-claude-managed-agents">says</a> it now holds thousands of conversations a day. (That's Anthropic writing about its own product.)</li>
 <li><strong>Several people edit it and need testing before changes go live.</strong> At Anthropic, sales and content leads edited the agent's instructions, and changes went to a test version before customers saw them. In Anthropic's case study, nothing about an ABC Legal agent changes without an approved review.</li>
 <li><strong>You need to see what's running, what it costs and whether it ran.</strong> That was ABC Legal's reason for moving, according to Anthropic: a single view of what had been built, what it cost and "whether it ran last night." SWARECO caps spending on every session.</li>
+<li><strong>You want more visibility into and control over usage and metrics.</strong> This is my view, and it's close to the sign above. I think this is the best argument for using agents versus skills: skills are the grassroots, bottom-up approach, while agents are top-down.</li>
+<li><strong>You don't want to be tied to one vendor.</strong> Also my view. An agent harness can use multiple models, Anthropic plus Google for example, depending on the needs and where you're building the agent.</li>
 </ol>
 
 <h2>What did larger companies learn building agents?</h2>

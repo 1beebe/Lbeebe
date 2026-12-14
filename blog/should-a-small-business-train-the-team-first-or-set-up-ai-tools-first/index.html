@@ -332,8 +332,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 .post figure.illo { margin: 2rem 0 0; max-width: 40rem; }
 .post figure.illo img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); }
 .post figure.illo figcaption { margin-top: .6rem; font-size: var(--step-small); color: var(--ink-soft); }
-.post .ask-ligaya { background: var(--sun); border: 3px dashed var(--ink); padding: 1rem 1.25rem; margin-top: 1.5rem; }
-.post .ask-ligaya p { margin: 0; font-weight: 600; }
+.post .firsthand { border-left: 4px solid var(--ink); padding-left: 1.25rem; margin-top: 1.5rem; }
 </style>
 </head>
 <body>
@@ -409,7 +408,15 @@ p { max-width: 62ch; text-wrap: pretty; }
 <li><strong>Write down the baseline.</strong> Time five to ten real examples of the task, and note any errors or redo work.</li>
 </ol>
 
-<div class="ask-ligaya"><p>[ASK LIGAYA: Have you run a training where the tools weren't set up yet (no accounts, no rules)? What happened, and what's the minimum setup you now ask for before a session?]</p></div>
+<div class="firsthand">
+<p>Yes, I ran a training where the tools weren't set up yet. The company wanted to make sure it had its security guardrails set up before we started working with connectors. I had to wait for the company to set up its own MCP server (a secure connection that lets the AI tool reach company data) so it had enough trust in its company data and access before I did the training.</p>
+<p>Before a session, this is the minimum setup I need to know:</p>
+<ul>
+<li>What tools the people have, and what tier.</li>
+<li>Whether IT signed off on the training.</li>
+<li>Whether they have access to connectors.</li>
+</ul>
+</div>
 
 <h2>How do you sequence training and setup together?</h2>
 <p>Run them side by side, one workflow at a time. Here's a simple plan for a small team, using the proof points from Microsoft's guide and the 30, 60 and 90-day check-ins from OpenAI's.</p>
