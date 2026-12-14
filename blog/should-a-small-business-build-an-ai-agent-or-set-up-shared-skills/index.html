@@ -422,11 +422,11 @@ p { max-width: 62ch; text-wrap: pretty; }
 <h2>How will you know you've outgrown shared skills?</h2>
 <p>Five signs, each drawn from a company that made the move:</p>
 <ol>
-<li><strong>The work has to run with no one at a computer.</strong> SWARECO chose a managed agent because the work has to happen "with no human at a terminal," on a schedule or whenever a message arrives. ABC Legal moved its early agents off individual desktops so they could run unattended.</li>
+<li><strong>The work has to run with no one at a computer.</strong> SWARECO chose a managed agent because the work has to happen "with no human at a terminal," on a schedule or whenever a message arrives. According to Anthropic's case study, ABC Legal moved its early agents off individual desktops so they could run unattended.</li>
 <li><strong>It needs its own identity and permissions.</strong> SWARECO gave its agent, Clara, her own Slack account, email address and logins. "Adding her to a channel is the whole permission model," the team writes.</li>
 <li><strong>It serves people who aren't on your team.</strong> A customer on your website isn't in your Claude workspace. Anthropic's sales team built a buying agent that talks with prospective customers on its website, and <a href="https://claude.com/resources/articles/how-anthropics-sales-team-rebuilt-inbound-with-claude-managed-agents">says</a> it now holds thousands of conversations a day. (That's Anthropic writing about its own product.)</li>
-<li><strong>Several people edit it and need testing before changes go live.</strong> At Anthropic, sales leads edited the agent's instructions, and changes went to a test version before customers saw them. At ABC Legal, nothing about an agent changes without an approved review.</li>
-<li><strong>You need to see what's running, what it costs and whether it ran.</strong> That was ABC Legal's reason for moving: a single view of what had been built, what it cost and "whether it ran last night." SWARECO caps spending on every session.</li>
+<li><strong>Several people edit it and need testing before changes go live.</strong> At Anthropic, sales and content leads edited the agent's instructions, and changes went to a test version before customers saw them. In Anthropic's case study, nothing about an ABC Legal agent changes without an approved review.</li>
+<li><strong>You need to see what's running, what it costs and whether it ran.</strong> That was ABC Legal's reason for moving, according to Anthropic: a single view of what had been built, what it cost and "whether it ran last night." SWARECO caps spending on every session.</li>
 </ol>
 
 <h2>What did larger companies learn building agents?</h2>
@@ -434,13 +434,13 @@ p { max-width: 62ch; text-wrap: pretty; }
 <ul>
 <li><strong>ABC Legal (Anthropic-published case study).</strong> According to Anthropic, a 15-person steering committee, none of them software developers, each had a working agent within a week, using templates the CTO built. Fuller's lessons: "Expect the git hurdle, not the AI hurdle," start every agent with a person reviewing its recommendations, and accept that "not every task deserves an agent."</li>
 <li><strong>SWARECO (its own blog, September 17, 2026).</strong> It wrote the agent's permission list before its instructions, denied everything not named, and gave it four write actions, all in Jira. It also admits it overbuilt at first.</li>
-<li><strong>Amplitude (its own blog, May 19, 2026).</strong> A designer built an internal <a href="https://amplitude.com/blog/design-agent">Design Agent</a> in two days. "We didn't write our own orchestration layer," he writes. What made the output good was the company's brand and design rules written into the instructions, which is the same material a shared skill holds.</li>
+<li><strong>Amplitude (its own blog, May 19, 2026).</strong> Its principal product designer writes that the team had a working internal <a href="https://amplitude.com/blog/design-agent">Design Agent</a> in two days. "We didn't write our own orchestration layer," he writes. What made the output good was the company's brand and design rules written into the instructions, which is the same material a shared skill holds.</li>
 <li><strong>Anthropic's sales team (vendor writing about itself).</strong> One engineer built the first version of its buying agent in a few weeks, and the team says giving Claude "a goal, not rules" worked better than a long flowchart of instructions.</li>
 </ul>
 <p>For a 10-to-50-person team, the shared lesson: write the process down well, decide what the AI may touch, and put a person in charge of each agent.</p>
 
 <h2>When should a small business go straight to an agent?</h2>
-<p>ABC Legal's honest counterpoint is worth hearing. Its team spent real time on scheduled tasks and local routines before moving, and Fuller now says to "go straight to Managed Agents." His reason is company-wide scale: dozens of agents, many builders, one bill. Most small teams aren't there yet.</p>
+<p>ABC Legal's honest counterpoint is worth hearing. In Anthropic's case study, its team spent real time on scheduled tasks and local routines before moving, largely because Managed Agents had only just launched in beta, and Fuller now says to "go straight to Managed Agents." Keep the setting in mind: a company of about 1,100 people running more than 50 agents. Most small teams aren't there yet.</p>
 <p>But if your first job already looks like a service, like answering website inquiries overnight, a skill on someone's laptop is the wrong start. Build it as an agent from day one, with its own access, a spending cap, a named owner and a person approving its work at first. ABC Legal's rule applies at any size: "Every agent earns trust before it acts alone."</p>
 <p>Setup is where many small businesses need help. In <a href="https://www.salesforce.com/news/stories/smb-ai-trends/">Salesforce's December 2026 survey</a> of 3,100 small and medium business leaders, 54% said setting up AI agents takes more technical expertise than their company has in-house. Salesforce sells agents, so treat it as one vendor's survey. For the basics, see <a href="/blog/what-is-an-ai-agent/">what an AI agent is</a> and <a href="/blog/how-should-a-10-person-company-start-using-ai-agents/">how a 10-person company should start using AI agents</a>.</p>
 
@@ -474,7 +474,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 <li><a href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace">Google Workspace Blog: Welcome to the agentic workspace: introducing the Gemini agent and minis in Google Workspace (December 9, 2026)</a></li>
 <li><a href="https://claude.com/platform/claude-managed-agents">Anthropic: Claude Managed Agents product page and FAQ</a></li>
 <li><a href="https://www.swareco.com/blog/ai-project-manager-claude-managed-agents">SWARECO: How We Built an AI Project Manager on Claude Managed Agents (Orr Yakobi, September 17, 2026)</a></li>
-<li><a href="https://claude.com/changelog">Anthropic: Claude changelog (entries for December 8 and December 10, 2026)</a></li>
+<li><a href="https://claude.com/changelog">Anthropic: Claude changelog (entry for December 10, 2026)</a></li>
 <li><a href="https://claude.com/resources/articles/how-anthropics-sales-team-rebuilt-inbound-with-claude-managed-agents">Anthropic (vendor writing about itself): How Anthropic&#x27;s sales team rebuilt inbound with Claude Managed Agents (Carl Johnson)</a></li>
 <li><a href="https://amplitude.com/blog/design-agent">Amplitude: How We Built a Design Agent at Amplitude with Claude Managed Agents and Cloudflare (Will Newton, May 19, 2026)</a></li>
 <li><a href="https://www.salesforce.com/news/stories/smb-ai-trends/">Salesforce: SMB Leaders Say AI Helps Them Stay Competitive and Lean, Even as 54% Lack In-House Agent-Building Expertise (December 8, 2026)</a></li>
