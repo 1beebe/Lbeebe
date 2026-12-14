@@ -42,7 +42,7 @@
       "url": "https://lbeebe.com/blog/what-is-an-ai-agent/",
       "mainEntityOfPage": "https://lbeebe.com/blog/what-is-an-ai-agent/",
       "datePublished": "2026-11-25",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-14",
       "inLanguage": "en-US",
       "image": {
         "@type": "ImageObject",
@@ -82,7 +82,8 @@
         "https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt",
         "https://learn.chatgpt.com/training/walkthroughs/getting-started",
         "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/",
-        "https://www.anthropic.com/engineering/building-effective-agents"
+        "https://www.anthropic.com/engineering/building-effective-agents",
+        "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq"
       ]
     },
     {
@@ -92,10 +93,18 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "Is ChatGPT an AI agent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A regular ChatGPT chat isn't. It answers your message and waits for the next one, and OpenAI's own guide says a simple chatbot that doesn't run the steps of a workflow isn't an agent. ChatGPT does have agent-style features: in ChatGPT Work, it can use connected apps and a cloud browser to work through several steps on its own, pausing when it needs your input, a sign-in or approval."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Is a custom GPT an agent?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends on what it does. By OpenAI's definition, an app that uses an AI model but doesn't use it to run the steps of a workflow, like a simple chatbot, isn't an agent. A GPT that only answers questions from your documents is closer to a chat."
+            "text": "OpenAI retired custom GPTs on December 11, 2026 and now points people to plugins and projects instead. The same test applies to those: by OpenAI's definition, a tool that uses an AI model but doesn't use it to run the steps of a workflow, like a simple chatbot, isn't an agent. A plugin or project that only answers questions from your documents is closer to a chat."
           }
         },
         {
@@ -394,8 +403,10 @@ p { max-width: 62ch; text-wrap: pretty; }
 
 <section class="faq" aria-labelledby="faq-h">
 <h2 id="faq-h">FAQ</h2>
+<h3>Is ChatGPT an AI agent?</h3>
+<p>A regular ChatGPT chat isn&#x27;t. It answers your message and waits for the next one, and OpenAI&#x27;s own guide says a simple chatbot that doesn&#x27;t run the steps of a workflow isn&#x27;t an agent. ChatGPT does have agent-style features: in ChatGPT Work, it can use connected apps and a cloud browser to work through several steps on its own, pausing when it needs your input, a sign-in or approval.</p>
 <h3>Is a custom GPT an agent?</h3>
-<p>It depends on what it does. By OpenAI&#x27;s definition, an app that uses an AI model but doesn&#x27;t use it to run the steps of a workflow, like a simple chatbot, isn&#x27;t an agent. A GPT that only answers questions from your documents is closer to a chat.</p>
+<p>OpenAI <a href="https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq">retired custom GPTs on December 11, 2026</a> and now points people to plugins and projects instead. The same test applies to those: by OpenAI&#x27;s definition, a tool that uses an AI model but doesn&#x27;t use it to run the steps of a workflow, like a simple chatbot, isn&#x27;t an agent. A plugin or project that only answers questions from your documents is closer to a chat.</p>
 <h3>Is &quot;agentic&quot; the same thing as an agent?</h3>
 <p>Not quite. Anthropic uses &quot;agentic systems&quot; as an umbrella for both workflows, which follow predefined steps, and agents, which decide their own steps.</p>
 <h3>Will an agent buy things or send messages without asking me?</h3>
@@ -411,7 +422,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 </main>
 
 <footer class="foot">
-  <p>© 2026 L.&nbsp;Beebe, LLC, Estero, Florida. Updated <time datetime="2026-11-25">November 25, 2026</time>.</p>
+  <p>© 2026 L.&nbsp;Beebe, LLC, Estero, Florida. Updated <time datetime="2026-12-14">December 14, 2026</time>.</p>
   <ul>
     <li><a href="/hire">For hiring managers</a></li>
     <li><a href="/portfolio/">Portfolio</a></li>
