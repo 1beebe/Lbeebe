@@ -1,0 +1,35 @@
+name: Publish approved December blog posts
+
+on:
+  schedule:
+    # 14:00 UTC = 9:00 AM Eastern in December.
+    - cron: '0 14 16,18 12 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: december-blog-publishing
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Publish due posts
+        run: python3 scripts/publish_december_batch.py
+      - name: Disable this one-time batch after the final publication
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if test -f blog/should-a-small-business-build-an-ai-agent-or-set-up-shared-skills/index.html; then
+            gh workflow disable publish-december-batch.yml
+          fi
