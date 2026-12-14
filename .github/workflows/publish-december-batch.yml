@@ -1,6 +1,11 @@
 name: Publish approved December blog posts
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-december-batch.yml'
+      - 'scripts/publish_december_batch.py'
   schedule:
     # 14:00 UTC = 9:00 AM Eastern in December.
     - cron: '0 14 16,18 12 *'
