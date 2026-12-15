@@ -18,6 +18,20 @@ def git(*args):
 def source(path):
     return git("show", f"{SOURCE}:{path}")
 
+# The posts were drafted before the Dec 15 nav and footer change, so bring
+# them in line with the rest of the site as they are copied in.
+OLD_NAV = '    <li><a href="/#work">Work</a></li>\n'
+NEW_NAV = '    <li><a href="/#designed">Courses</a></li>\n    <li><a href="/portfolio/">Portfolio</a></li>\n'
+HIRE_FOOTER = '    <li><a href="/hire">For hiring managers</a></li>\n'
+
+def match_site_nav(page):
+    html = page.read_text()
+    for old in (OLD_NAV, HIRE_FOOTER):
+        assert html.count(old) <= 1
+    html = html.replace(OLD_NAV, NEW_NAV).replace(HIRE_FOOTER, "")
+    assert "/#work" not in html and 'href="/hire"' not in html
+    page.write_text(html)
+
 def publish(slug, date):
     directory = f"blog/{slug}"
     if Path(f"{directory}/index.html").exists():
@@ -41,6 +55,7 @@ def publish(slug, date):
     assert sitemap_current.count("</urlset>") == 1
     sitemap_current = sitemap_current.replace("</urlset>", url + "\n</urlset>", 1)
     subprocess.run(["git", "checkout", SOURCE, "--", directory], check=True)
+    match_site_nav(Path(f"{directory}/index.html"))
     listing.write_text(current)
     llms.write_text(llms_current)
     sitemap.write_text(sitemap_current)
