@@ -178,7 +178,15 @@
         "addressRegion": "FL",
         "addressCountry": "US"
       },
-      "areaServed": "United States",
+      "areaServed": [
+        { "@type": "City", "name": "Naples, Florida" },
+        { "@type": "City", "name": "Fort Myers, Florida" },
+        { "@type": "City", "name": "Cape Coral, Florida" },
+        { "@type": "City", "name": "Sarasota, Florida" },
+        { "@type": "City", "name": "Tampa, Florida" },
+        { "@type": "City", "name": "Miami, Florida" },
+        { "@type": "Country", "name": "United States" }
+      ],
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "sales",
@@ -656,6 +664,10 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
 .designed-head .lead { margin-top: 1.25rem; max-width: 40ch; }
 .des-all { margin-top: .5rem; }
 .des-all .tlink { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.picks { padding: var(--section) var(--margin); }
+.pick-list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .75rem; max-width: 46rem; }
+.pick-list .tlink, .picks-all .tlink { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.picks-all { margin-top: 1rem; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .card { background: var(--white); display: flex; flex-direction: column; }
 .card-art { aspect-ratio: 8 / 5; padding: clamp(.6rem, 1.2vw, 1rem); border-bottom: 2px solid var(--ink); }
@@ -1071,6 +1083,16 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
   </div>
 </section>
 
+<section class="picks" aria-labelledby="picks-h">
+  <h2 class="h2 display" id="picks-h">From the blog</h2>
+  <ul class="pick-list">
+    <li><a class="tlink" href="/blog/whats-the-difference-between-ai-training-and-ai-implementation/">What’s the difference between AI training and AI implementation for a small business?</a></li>
+    <li><a class="tlink" href="/blog/how-can-a-small-business-in-southwest-florida-get-its-team-trained-on-ai/">How can a small business in Southwest Florida get its team trained on AI?</a></li>
+    <li><a class="tlink" href="/blog/how-do-you-roll-out-ai-to-non-technical-employees/">How do you roll out AI to non-technical employees?</a></li>
+  </ul>
+  <p class="picks-all"><a class="tlink" href="/blog/">See all posts</a></p>
+</section>
+
 <section class="close" aria-labelledby="close-h">
   <h2 class="display" id="close-h">Tell me about <span class="ink-wrap ink-under" id="close-ink">your team<svg class="ink" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M4 12 C 70 5, 170 4, 296 8"/><path pathLength="1" d="M34 17 C 110 12, 200 12, 272 14"/></svg></span></h2>
   <p class="lead">A free 30-minute call about where your team is and what would help. No pitch deck.</p>
@@ -1084,9 +1106,8 @@ mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decorati
 </main>
 
 <footer class="foot">
-  <p>© 2026 L.&nbsp;Beebe, LLC, Estero, Florida. Updated <time datetime="2026-12-03">December 3, 2026</time>.</p>
+  <p>© 2026 L.&nbsp;Beebe, LLC, Estero, Florida. Updated <time datetime="2026-12-15">December 15, 2026</time>.</p>
   <ul>
-    <li><a href="/hire">For hiring managers</a></li>
     <li><a href="/portfolio/">Portfolio</a></li>
     <li><a href="/implementation/">Implementation</a></li>
     <li><a href="https://10xjobs.co/" target="_blank" rel="noopener">10xJobs</a></li>
