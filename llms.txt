@@ -93,6 +93,7 @@ Ligaya writes for SMB owners and ops leads with practical questions about AI: ho
 - [Why does AI make teams feel busier instead of saving time?](https://lbeebe.com/blog/why-does-ai-make-teams-feel-busier-instead-of-saving-time/): AI makes teams busier when it lands on top of the same deadlines and habits. Trade something off, schedule learning time, check AI work, and set a rhythm.
 - [What's the difference between AI training and AI implementation for a small business?](https://lbeebe.com/blog/whats-the-difference-between-ai-training-and-ai-implementation/): Training changes what people know and do with AI; implementation changes what the tools are set up to do. Find the gap that's stopping the work, and measure one workflow.
 - [Should a small business train the team first or set up the AI tools first?](https://lbeebe.com/blog/should-a-small-business-train-the-team-first-or-set-up-ai-tools-first/): Set up the minimum so people can sign in and practice safely, train a small group on one real workflow, then add seats, connections and agents once it works.
+- [Should a small business build an AI agent or set up shared skills?](https://lbeebe.com/blog/should-a-small-business-build-an-ai-agent-or-set-up-shared-skills/): Start with shared skills in the tools you already pay for. Build an agent when the work has to run unattended, with its own access, for people outside the team.
 - [Editorial standards](https://lbeebe.com/editorial-standards/): How the blog is made. Ligaya Beebe is the author; nothing publishes itself.
 
 ## Contact
