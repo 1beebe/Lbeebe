@@ -1,0 +1,62 @@
+name: Lint blog posts
+
+on:
+  pull_request:
+    paths:
+      - "blog/**"
+      - "scripts/lint_blog_posts.py"
+      - "scripts/test_lint_blog_posts.py"
+      - ".github/workflows/lint-blog-posts.yml"
+  push:
+    branches:
+      - "**"
+    paths:
+      - "blog/**"
+      - "scripts/lint_blog_posts.py"
+      - "scripts/test_lint_blog_posts.py"
+      - ".github/workflows/lint-blog-posts.yml"
+  workflow_dispatch:
+    inputs:
+      lint_all:
+        description: Lint every blog post instead of only changed files
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lint-blog-posts-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Self-check the blog post linter
+        run: python3 scripts/test_lint_blog_posts.py
+
+      - name: Lint blog posts
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE_SHA: ${{ github.event.before }}
+          LINT_ALL: ${{ inputs.lint_all }}
+        run: |
+          set -euo pipefail
+          if [ "${EVENT_NAME}" = "workflow_dispatch" ] && [ "${LINT_ALL}" = "true" ]; then
+            python3 scripts/lint_blog_posts.py --all
+          elif [ "${EVENT_NAME}" = "pull_request" ]; then
+            git fetch origin "${BASE_REF}"
+            python3 scripts/lint_blog_posts.py --changed --base "origin/${BASE_REF}"
+          elif [ -n "${BEFORE_SHA}" ] && [ "${BEFORE_SHA}" != "0000000000000000000000000000000000000000" ]; then
+            python3 scripts/lint_blog_posts.py --changed --base "${BEFORE_SHA}"
+          else
+            python3 scripts/lint_blog_posts.py --changed --base origin/main
+          fi
