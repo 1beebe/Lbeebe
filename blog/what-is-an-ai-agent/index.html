@@ -84,7 +84,8 @@
         "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/",
         "https://www.anthropic.com/engineering/building-effective-agents",
         "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq",
-        "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+        "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt"
       ]
     },
     {
@@ -384,7 +385,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 
 <h2>What can go wrong with an agent?</h2>
 <p>More than with a chat, because an agent acts instead of just answering. Anthropic says the autonomy of agents means higher costs and "the potential for compounding errors." A wrong turn in step two gets carried into step five.</p>
-<p>There's also a risk called prompt injection. OpenAI's agent help page gives an example: while researching a restaurant using your calendar and email, an agent might run into a hidden instruction on a web page telling it to fetch a password reset code and send it somewhere. OpenAI describes several safeguards, including confirmations for high-impact actions, and says those measures don't eliminate all risks.</p>
+<p>There's also a risk called prompt injection. OpenAI's <a href="https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt">cloud browser help page</a> says OpenAI tests for risks such as prompt injection, phishing, and unintended actions, and that "Those safeguards do not eliminate every risk, so review sensitive steps and important results." The same page says ChatGPT is designed to request confirmation before actions that could be hard to reverse or create a financial, legal, account, or other real-world commitment.</p>
 <p>OpenAI's practical advice from the same page is worth keeping:</p>
 <ol class="steps">
 <li>Enable only the apps the current task needs.</li>
@@ -395,7 +396,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 <p>Some websites also block automated browsers, OpenAI notes, so an agent may not be able to finish every task.</p>
 
 <h2>When should you use a chat instead of an agent?</h2>
-<p>More often than you'd think. OpenAI's Work guide says longer or more complex tasks can take more time and use more credits, and suggests starting in Chat if a conversation is enough. Anthropic's advice to builders is the same idea: find the simplest solution that works, which sometimes means no agent at all.</p>
+<p>More often than you'd think. OpenAI's help page on <a href="https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt">bringing Chat and Work together</a> says "More advanced models and more complex tasks generally use more of your allowance," and higher reasoning levels give ChatGPT more time to work through complex tasks. You can stay on Instant, ChatGPT's default for everyday conversation. Anthropic's advice to builders is the same idea: find the simplest solution that works, which sometimes means no agent at all.</p>
 <p>A chat is the right tool for drafting, brainstorming, editing, and thinking out loud. Reach for an agent when the job spans several apps, repeats often, and ends in something you can check. If you're deciding where your team should start, read <a href="/blog/how-should-a-10-person-company-start-using-ai-agents/">How should a 10-person company start using AI agents?</a></p>
 
 <aside class="cta">
