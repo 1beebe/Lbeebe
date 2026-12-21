@@ -42,7 +42,7 @@
       "url": "https://lbeebe.com/blog/what-is-an-ai-agent/",
       "mainEntityOfPage": "https://lbeebe.com/blog/what-is-an-ai-agent/",
       "datePublished": "2026-11-25",
-      "dateModified": "2026-12-14",
+      "dateModified": "2026-12-21",
       "inLanguage": "en-US",
       "image": {
         "@type": "ImageObject",
@@ -83,7 +83,8 @@
         "https://learn.chatgpt.com/training/walkthroughs/getting-started",
         "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/",
         "https://www.anthropic.com/engineering/building-effective-agents",
-        "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq"
+        "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq",
+        "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
       ]
     },
     {
@@ -96,7 +97,7 @@
           "name": "Is ChatGPT an AI agent?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A regular ChatGPT chat isn't. It answers your message and waits for the next one, and OpenAI's own guide says a simple chatbot that doesn't run the steps of a workflow isn't an agent. ChatGPT does have agent-style features: in ChatGPT Work, it can use connected apps and a cloud browser to work through several steps on its own, pausing when it needs your input, a sign-in or approval."
+            "text": "Not by itself. A regular ChatGPT chat isn't an agent. It answers your message and waits for the next one, and OpenAI's own guide says a simple chatbot that doesn't run the steps of a workflow isn't an agent. ChatGPT does have agent-style features: inside the normal conversation, it can use connected apps and a cloud browser to work through several steps on its own, pausing when it needs your input, a sign-in or approval. OpenAI removed the separate Work tab on December 14, 2026."
           }
         },
         {
@@ -128,7 +129,7 @@
           "name": "Can an agent keep working after I close my laptop?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In ChatGPT Work with cloud browser, yes. OpenAI's help page says tasks run on a remote computer and continue in the background, pausing when they need information, a sign-in, or confirmation."
+            "text": "With cloud browser, yes. OpenAI's help page says tasks run on a remote computer and continue in the background, pausing when they need information, a sign-in, or confirmation."
           }
         },
         {
@@ -136,7 +137,7 @@
           "name": "Do I need a paid ChatGPT plan to use agent features?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For cloud browser, yes. OpenAI says it's available in ChatGPT Work on paid plans in supported regions, excluding Free and Go."
+            "text": "For cloud browser, yes. OpenAI's help page says, \"On eligible paid plans, you can use Work's tools in ChatGPT.\""
           }
         }
       ]
@@ -334,14 +335,14 @@ p { max-width: 62ch; text-wrap: pretty; }
 <figure class="card"><img src="/blog/what-is-an-ai-agent/og.png" width="1200" height="630" alt="What is an AI agent, and how is it different from a ChatGPT chat?"></figure>
 <p class="made"><strong>How I write these posts:</strong> I use my own AI-assisted research and drafting workflow to pull primary sources, verify every number, and shape the draft, then I review, edit, then approve the final piece myself. <a href="/editorial-standards/">Read how my process works.</a></p>
 
-<p class="answer"><strong>The short answer:</strong> OpenAI defines agents as "systems that independently accomplish tasks on your behalf." In a ChatGPT chat, you send a message, it replies, and it waits for you. An agent takes a goal, works out the steps, uses tools like a browser or your connected apps, checks how it's doing, and comes back when the job is finished or it needs you. OpenAI's own guide says a simple chatbot that doesn't run the workflow isn't an agent.</p>
+<p class="answer"><strong>The short answer:</strong> Is ChatGPT an AI agent? Not when you use it as a plain chat: it answers your message and waits for you. It acts as an agent when it takes a goal and works through several steps with tools, which in ChatGPT now happens inside the normal conversation. OpenAI defines agents as "systems that independently accomplish tasks on your behalf." In a ChatGPT chat, you send a message, it replies, and it waits for you. An agent takes a goal, works out the steps, uses tools like a browser or your connected apps, checks how it's doing, and comes back when the job is finished or it needs you. OpenAI's own guide says a simple chatbot that doesn't run the workflow isn't an agent.</p>
 
 <div class="tldr">
 <p class="tldr-h"><strong>TL;DR</strong></p>
 <ul>
 <li>A chat responds to one message at a time. You decide every next step.</li>
 <li>An agent works toward a goal across several steps and chooses its own tools along the way.</li>
-<li>In ChatGPT, agent-style work now happens in Work, which can use a cloud browser and connected apps and pauses for your approval on big actions.</li>
+<li>In ChatGPT, agent-style work happens inside the normal conversation, where ChatGPT can use a cloud browser and connected apps and pauses for your approval on big actions. OpenAI removed the separate Work tab on December 14, 2026.</li>
 <li>Agents take more time and credits, and they can make bigger mistakes. Use a chat when a chat is enough.</li>
 </ul>
 </div>
@@ -352,18 +353,18 @@ p { max-width: 62ch; text-wrap: pretty; }
 <p>Anthropic's <a href="https://www.anthropic.com/engineering/building-effective-agents">post on building effective agents</a> describes agents as "systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks." The key idea in both: the AI decides what to do next, within limits you set.</p>
 
 <h2>How is an agent different from a ChatGPT chat?</h2>
-<p>OpenAI's <a href="https://learn.chatgpt.com/training/walkthroughs/getting-started">getting-started guide for ChatGPT Work</a> draws the line in practical terms. Use Chat when you want a thoughtful answer, to explore an idea, or to work through a question. Use Work when a task needs information from other apps, several steps, or a finished result you can review. Its example: confirming a team dinner when the restaurant's email is in Gmail and the headcount and dietary needs are in Slack. Work can pull those together and draft the reply.</p>
+<p>Until December 14, 2026, ChatGPT had separate Chat and Work tabs. OpenAI's <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes">ChatGPT release notes</a> for that day say, "We're removing the separate Chat and Work tabs," and note that users "can also choose higher reasoning from the start to use the capabilities that were previously available in the Work tab." The line is still practical. Ask in the normal conversation when you want a thoughtful answer, to explore an idea, or to work through a question. Choose a higher reasoning level when a task needs information from other apps, several steps, or a finished result you can review. OpenAI's earlier example still applies: confirming a team dinner when the restaurant's email is in Gmail and the headcount and dietary needs are in Slack. Work can pull those together and draft the reply.</p>
 <div class="table-wrap"><table>
 <thead><tr><th></th><th>A chat</th><th>An agent</th></tr></thead>
 <tbody>
 <tr><td>Who decides the next step</td><td>You, every time</td><td>The agent, within the instructions and limits you set</td></tr>
-<tr><td>What it can reach</td><td>What you paste or upload, plus any plugins you've connected</td><td>Connected apps, files, and in ChatGPT Work a cloud browser that can click and fill in forms</td></tr>
-<tr><td>How long it runs</td><td>One reply</td><td>Several steps. In ChatGPT Work it can keep going after you close the conversation.</td></tr>
+<tr><td>What it can reach</td><td>What you paste or upload, plus any plugins you've connected</td><td>Connected apps, files, and a cloud browser that can click and fill in forms</td></tr>
+<tr><td>How long it runs</td><td>One reply</td><td>Several steps. With its agent-style tools, ChatGPT can keep going after you close the conversation.</td></tr>
 <tr><td>What you get back</td><td>An answer or a draft</td><td>A finished result to review, like a drafted reply or an updated spreadsheet</td></tr>
 <tr><td>Where you step in</td><td>After every message</td><td>When it asks for input, a sign-in, or approval for a consequential action</td></tr>
 </tbody>
 </table></div>
-<p>One honest wrinkle: the line blurs. OpenAI notes that both Chat and Work can use plugins. What makes something an agent is who's running the sequence of steps.</p>
+<p>One honest wrinkle: the line blurs. Plugins can be used in an ordinary conversation too, and since December 14, 2026 there is no separate Work tab to switch to. What makes something an agent is who's running the sequence of steps.</p>
 
 <h2>What's the difference between an agent and a workflow?</h2>
 <p>Anthropic makes a distinction that's handy for anyone planning automation. A <strong>workflow</strong> is a system where the AI and tools follow steps that someone laid out in advance. An <strong>agent</strong> decides its own steps as it goes. Anthropic calls both "agentic systems."</p>
@@ -371,7 +372,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 <p>In plain terms: if you can write the steps down and they never change, you probably want a workflow. If the steps depend on what the AI finds along the way, that's agent territory.</p>
 
 <h2>What does an agent look like inside ChatGPT today?</h2>
-<p>This has changed recently, so it's worth being precise. OpenAI's help page for <a href="https://help.openai.com/en/articles/11752874-chatgpt-agent">ChatGPT agent</a> now says that ChatGPT agent is no longer available, and points people to ChatGPT Work for longer, multi-step tasks and finished deliverables.</p>
+<p>This has changed recently, so it's worth being precise. OpenAI's help page on <a href="https://help.openai.com/en/articles/11752874-chatgpt-agent">agentic tools in ChatGPT</a> says that ChatGPT agent mode is no longer available, and that "Chat and Work are now together on ChatGPT Pro and in eligible self-serve ChatGPT Business workspaces." For longer, multi-step tasks, you describe what you want ChatGPT to do in the message box.</p>
 <p>Work can use a <a href="https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt">cloud browser</a>, a browser running on a separate computer in the cloud. OpenAI's help page says it can read web pages, click buttons, fill in forms, and carry out steps on supported websites, including ones you sign in to. A few details from that page that show the agent pattern at work:</p>
 <ul>
 <li>You describe the outcome you want, and ChatGPT decides when to use the browser or a connected app.</li>
@@ -379,7 +380,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 <li>A task can keep running after you close your computer.</li>
 <li>OpenAI's example tasks include requesting quotes from businesses, tracking a package using a connected email account, and reconciling invoices in accounting software.</li>
 </ul>
-<p>OpenAI says cloud browser is available in ChatGPT Work on paid plans in supported regions, excluding Free and Go.</p>
+<p>OpenAI's help page says, "On eligible paid plans, you can use Work's tools in ChatGPT."</p>
 
 <h2>What can go wrong with an agent?</h2>
 <p>More than with a chat, because an agent acts instead of just answering. Anthropic says the autonomy of agents means higher costs and "the potential for compounding errors." A wrong turn in step two gets carried into step five.</p>
@@ -405,7 +406,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 <section class="faq" aria-labelledby="faq-h">
 <h2 id="faq-h">FAQ</h2>
 <h3>Is ChatGPT an AI agent?</h3>
-<p>A regular ChatGPT chat isn&#x27;t. It answers your message and waits for the next one, and OpenAI&#x27;s own guide says a simple chatbot that doesn&#x27;t run the steps of a workflow isn&#x27;t an agent. ChatGPT does have agent-style features: in ChatGPT Work, it can use connected apps and a cloud browser to work through several steps on its own, pausing when it needs your input, a sign-in or approval.</p>
+<p>Not by itself. A regular ChatGPT chat isn&#x27;t an agent. It answers your message and waits for the next one, and OpenAI&#x27;s own guide says a simple chatbot that doesn&#x27;t run the steps of a workflow isn&#x27;t an agent. ChatGPT does have agent-style features: inside the normal conversation, it can use connected apps and a cloud browser to work through several steps on its own, pausing when it needs your input, a sign-in or approval. OpenAI removed the separate Work tab on December 14, 2026.</p>
 <h3>Is a custom GPT an agent?</h3>
 <p>OpenAI <a href="https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq">retired custom GPTs on December 11, 2026</a> and now points people to plugins and projects instead. The same test applies to those: by OpenAI&#x27;s definition, a tool that uses an AI model but doesn&#x27;t use it to run the steps of a workflow, like a simple chatbot, isn&#x27;t an agent. A plugin or project that only answers questions from your documents is closer to a chat.</p>
 <h3>Is &quot;agentic&quot; the same thing as an agent?</h3>
@@ -413,9 +414,9 @@ p { max-width: 62ch; text-wrap: pretty; }
 <h3>Will an agent buy things or send messages without asking me?</h3>
 <p>OpenAI says ChatGPT is designed to ask for confirmation before actions that are hard to reverse or create a financial, legal, or account commitment, like confirming a booking or making a payment.</p>
 <h3>Can an agent keep working after I close my laptop?</h3>
-<p>In ChatGPT Work with cloud browser, yes. OpenAI&#x27;s help page says tasks run on a remote computer and continue in the background, pausing when they need information, a sign-in, or confirmation.</p>
+<p>With cloud browser, yes. OpenAI&#x27;s help page says tasks run on a remote computer and continue in the background, pausing when they need information, a sign-in, or confirmation.</p>
 <h3>Do I need a paid ChatGPT plan to use agent features?</h3>
-<p>For cloud browser, yes. OpenAI says it&#x27;s available in ChatGPT Work on paid plans in supported regions, excluding Free and Go.</p>
+<p>For cloud browser, yes. OpenAI&#x27;s help page says, &quot;On eligible paid plans, you can use Work&#x27;s tools in ChatGPT.&quot;</p>
 </section>
 
 <p class="more"><a class="tlink" href="/blog/">More from the blog</a> · <a class="tlink" href="/editorial-standards/">Editorial standards</a></p>
@@ -423,7 +424,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 </main>
 
 <footer class="foot">
-  <p>© 2026 L.&nbsp;Beebe, LLC, Estero, Florida. Updated <time datetime="2026-12-14">December 14, 2026</time>.</p>
+  <p>© 2026 L.&nbsp;Beebe, LLC, Estero, Florida. Updated <time datetime="2026-12-21">December 21, 2026</time>.</p>
   <ul>
     <li><a href="/portfolio/">Portfolio</a></li>
     <li><a href="/implementation/">Implementation</a></li>
