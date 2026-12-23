@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI training and implementation services · L. Beebe, LLC</title>
+<meta name="description" content="Two ways to work with Ligaya Beebe: AI Advisory for Owners &amp; CEOs, and AI Implementation and Training for non-technical teams. Tool setup in Copilot, ChatGPT and Claude, hands-on training, course builds, agents and AI program management. Starts with a free 30-minute call.">
+<meta name="author" content="Ligaya Beebe">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://lbeebe.com/services/">
+<link rel="describedby" type="text/markdown" title="Plain-text profile for AI agents" href="https://lbeebe.com/llms.txt">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lbeebe.com/services/">
+<meta property="og:title" content="AI training and implementation services · L. Beebe, LLC">
+<meta property="og:description" content="AI Advisory for Owners &amp; CEOs, and AI Implementation and Training for non-technical teams. Starts with a free 30-minute call.">
+<meta property="og:image" content="https://lbeebe.com/og-card.jpg?v=2026-12-04">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI training and implementation. Ligaya Beebe, lbeebe.com">
+<meta property="og:site_name" content="L. Beebe, LLC">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lbeebe.com/og-card.jpg?v=2026-12-04">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://lbeebe.com/services/#webpage",
+      "url": "https://lbeebe.com/services/",
+      "name": "AI training and implementation services · L. Beebe, LLC",
+      "isPartOf": { "@id": "https://lbeebe.com/#website" },
+      "about": { "@id": "https://lbeebe.com/#business" },
+      "mainEntity": { "@id": "https://lbeebe.com/#business" },
+      "dateModified": "2026-12-23",
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://lbeebe.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://lbeebe.com/services/" }
+      ]
+    }
+  ]
+}
+</script>
+<meta name="theme-color" content="#ffd249">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800&family=Public+Sans:wght@400;600&family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+/* Copied from index.html; keep in sync. Layout: three colour fields (sun, blackwater, spoonbill) on white; value first, a quiet door for recruiters, one pinned action. */
+:root {
+  color-scheme: light;
+  --sun: #ffd249;
+  --white: #ffffff;
+  --white-2: #f2f1ee;
+  --spoonbill: #ffc0d6;
+  --spoonbill-2: #ffaac8;
+  --spoonbill-3: #ff97bd;
+  --spoonbill-wash: #fff3f8;
+  --spoonbill-ink: #4a2a36;
+  --sun-ink: #5e4a0a;
+  --blackwater: #15130f;
+  --blackwater-2: #26231d;
+  --ink: #0a0a0a;
+  --ink-soft: #46423a;
+  --paper: #f2f2f2;
+  --paper-soft: #bdb6a6;
+  --gulf: #a4f0ec;
+  --accent: #ef3d8a;
+  --accent-ink: #0a0a0a;
+
+  --font-display: "Big Shoulders", "Arial Narrow", Impact, sans-serif;
+  --font-text: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-hand: "Gochi Hand", "Comic Sans MS", cursive;
+
+  --step-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(1.875rem, 1rem + 2.9vw, 3.5rem);
+  --step-display: clamp(3rem, 1rem + 7.6vw, 9rem);
+
+  --margin: clamp(1.25rem, 3vw, 3rem);
+  --section: clamp(4.5rem, 2.5rem + 6vw, 8.5rem);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--white); color: var(--ink); font-family: var(--font-text); font-size: var(--step-body); line-height: 1.5; text-rendering: optimizeLegibility; }
+/* Pink square cursor, only on devices with a precise pointer (touch screens keep their defaults).
+   Over links and buttons it flips to an ink square with a pink edge, so clickable things still read as clickable. */
+@media (pointer: fine) {
+  html, body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Crect x='1' y='1' width='14' height='14' fill='%23ef3d8a' stroke='%230a0a0a' stroke-width='2'/%3E%3C/svg%3E") 2 2, auto;
+  }
+  a, button, [role="tab"], summary, label[for] {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Crect x='1.5' y='1.5' width='17' height='17' fill='%230a0a0a' stroke='%23ef3d8a' stroke-width='3'/%3E%3C/svg%3E") 2 2, pointer;
+  }
+}
+img, video, svg { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 0.07em; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.quote-lead :focus-visible, .foot :focus-visible { outline-color: var(--sun); }
+.pin:focus-visible { outline-offset: -6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: var(--margin); top: -4rem; background: var(--ink); color: var(--sun); padding: .6rem 1rem; z-index: 20; }
+.skip:focus { top: .75rem; }
+p { max-width: 62ch; text-wrap: pretty; }
+
+.display { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: -0.005em; line-height: 0.9; text-wrap: balance; }
+.h2 { font-size: var(--step-head); max-width: 18ch; }
+.lead { font-size: var(--step-lead); line-height: 1.38; }
+.small { font-size: var(--step-small); }
+.wrap { padding-inline: var(--margin); }
+
+.btn { display: inline-flex; align-items: center; min-height: 3.25rem; padding: .85rem 1.4rem; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; transition: transform 140ms var(--ease-out), background-color 180ms ease, color 180ms ease; }
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn:active { transform: translateY(2px) scale(.98); }
+.btn-dark { background: var(--ink); color: var(--paper); }
+.btn-dark:hover { background: var(--accent); color: var(--accent-ink); }
+.tlink { font-weight: 600; }
+.tlink:hover { text-decoration-thickness: .14em; }
+
+/* ink marks: the page marks itself up like Ligaya's sketchbook, at three moments only */
+.ink:not(.drawn) { visibility: hidden; }
+.ink-wrap { position: relative; display: inline-block; white-space: nowrap; }
+.ink { position: absolute; overflow: visible; pointer-events: none; max-width: none; }
+.ink path { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ink.drawn path { stroke-dashoffset: 0; transition: stroke-dashoffset 650ms cubic-bezier(.65, 0, .35, 1); }
+.ink.drawn path + path { transition-delay: 220ms; }
+.ink-under > .ink { left: -2%; width: 104%; bottom: -.16em; height: .24em; }
+@media (prefers-reduced-motion: reduce) { .ink.drawn path { transition: none; } }
+
+/* nav */
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .5rem var(--margin); background: var(--sun); font-size: var(--step-small); }
+.bar .mark { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; text-decoration: none; font-size: var(--step-body); }
+.bar ul { display: flex; gap: clamp(1rem, 2.4vw, 2rem); align-items: center; }
+.bar ul a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; font-weight: 600; }
+.bar ul a:hover, .bar ul a[aria-current] { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 2px; }
+@media (min-width: 641px) {
+  html { scroll-padding-top: 4.5rem; }
+  .bar { position: sticky; top: 0; z-index: 20; box-shadow: 0 1px 0 rgba(10, 10, 10, .1); }
+  .bar ul a.bar-book { padding: 0 1.1rem; background: var(--accent); color: var(--accent-ink); text-decoration: none; transition: background-color 180ms ease, color 180ms ease; }
+  .bar ul a.bar-book:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+  .pin { display: none; }
+  .preview-frame { top: 5.5rem; }
+}
+
+/* pinned action */
+.pin {
+  position: fixed; right: var(--margin); bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 15;
+  opacity: 0; transform: translateY(12px); pointer-events: none;
+  transition: opacity 220ms ease, transform 220ms var(--ease-out), background-color 180ms ease, color 180ms ease;
+}
+.pin.show { opacity: 1; transform: none; pointer-events: auto; }
+
+/* hero */
+.hero { background: var(--sun); padding: clamp(2.5rem, 5vw, 5rem) var(--margin) clamp(3rem, 6vw, 5.5rem); display: grid; grid-template-columns: minmax(0, 1fr) clamp(13rem, 19vw, 18rem); gap: clamp(2rem, 4vw, 4rem); align-items: end; }
+.hero h1 { font-size: clamp(2.75rem, 1rem + 4.4vw, 6rem); max-width: 16ch; }
+.hero-me img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 22%; }
+.hero-me figcaption { margin-top: .9rem; font-size: var(--step-small); color: var(--sun-ink); }
+.hero-me figcaption a { color: var(--ink); font-weight: 600; }
+.hero-sub { margin-top: 1.75rem; max-width: 40ch; }
+.hero-sub strong { display: block; margin-bottom: .4rem; font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.25rem); line-height: 1.35; font-weight: 600; }
+.hero-does { list-style: none; margin: .75rem 0 0; padding: 0; max-width: 40ch; display: grid; gap: .3rem; }
+.hero-does li { position: relative; padding-left: 1.6rem; }
+.hero-does li::before { content: "\2713"; position: absolute; left: 0; top: -.1em; font-family: var(--font-hand); font-size: 1.35rem; color: var(--ink); }
+.hero-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; align-items: center; }
+
+/* proof */
+.fit { background: var(--white); padding: clamp(3rem, 2rem + 4vw, 6rem) var(--margin); }
+.fit-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 4rem); }
+.fit .lead { max-width: 46ch; }
+.fit .lead + p { margin-top: 1.25rem; max-width: 60ch; }
+.stats { background: var(--gulf); color: var(--ink); padding: clamp(2rem, 4vw, 3.25rem) var(--margin); }
+.trusted { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem 2rem; margin-bottom: clamp(1.75rem, 3vw, 2.5rem); padding-bottom: clamp(1.25rem, 2.5vw, 2rem); border-bottom: 2px solid var(--ink); }
+.trusted-label { font-size: var(--step-small); font-weight: 600; }
+.trusted-list { display: flex; flex-wrap: wrap; gap: .6rem clamp(1.5rem, 3vw, 2.75rem); }
+.trusted-list li { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.25rem, 1rem + .8vw, 1.75rem); line-height: 1; letter-spacing: .01em; }
+.stats .quote { margin-bottom: clamp(1.25rem, 2.5vw, 2rem); }
+.stats-rfp { margin: 0 0 clamp(1.15rem, 2vw, 1.5rem); max-width: 42em; }
+.stats .num strong { font-size: clamp(2.5rem, 1.6rem + 2.4vw, 4.25rem); }
+.proof { background: var(--gulf); color: var(--ink); padding: var(--section) var(--margin); }
+.proof .quotes { margin-top: 0; }
+.nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3vw, 3rem); }
+.num strong { display: block; font-size: clamp(3.75rem, 1.5rem + 5.4vw, 7.5rem); color: var(--blackwater); font-variant-numeric: tabular-nums; }
+
+.num p { margin-top: .75rem; color: var(--ink); font-size: var(--step-small); max-width: 30ch; }
+.quotes { margin-top: var(--section); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.quote-lead { grid-row: span 3; display: flex; flex-direction: column; justify-content: space-between; }
+.quote { background: var(--white); padding: clamp(1.5rem, 3vw, 2.5rem); }
+.quote blockquote { font-size: var(--step-lead); line-height: 1.35; }
+.quote-lead blockquote { font-size: clamp(1.5rem, 1rem + 1.6vw, 2.5rem); line-height: 1.3; }
+.quote figcaption { margin-top: 1.25rem; font-size: var(--step-small); color: var(--ink-soft); }
+.quote-lead { background: var(--blackwater); color: var(--paper); }
+.quote-lead figcaption { color: var(--paper-soft); }
+.quote-lead figcaption a { color: var(--paper); }
+.proof-h, .about-h { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem); margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.partners { margin-top: 3.5rem; font-size: var(--step-small); color: var(--ink-soft); max-width: 80ch; }
+.partners b { color: var(--ink); font-weight: 600; }
+
+.more-quotes { display: none; }
+@media (max-width: 640px) {
+  /* First child is the lead-in line, so the third quote card is nth-child(4). */
+  .quotes:not(.open) .quote:nth-child(n+3) { display: none; }
+  .more-quotes { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 1rem; padding: 0 1.1rem; font: inherit; font-weight: 600; color: var(--ink); background: transparent; border: 2px solid var(--ink); }
+}
+
+/* services */
+.services { padding: var(--section) var(--margin); }
+.services-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.svc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.svc { background: var(--white-2); padding: clamp(1.5rem, 2.6vw, 2.25rem); display: flex; flex-direction: column; gap: 1rem; }
+.svc h3 { font-size: clamp(1.625rem, 1.1rem + 1.4vw, 2.5rem); }
+.svc .tags { margin-top: auto; padding-top: .5rem; font-size: var(--step-small); color: var(--ink-soft); }
+
+/* picker */
+.picker { background: var(--spoonbill); padding: var(--section) var(--margin); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); }
+.picker-intro { margin-top: 1.25rem; }
+.teams { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .9rem; }
+.teams button { display: inline-flex; align-items: center; gap: .5rem; font: inherit; font-weight: 600; border: 0; min-height: 2.9rem; padding: .5rem 1.1rem .5rem .8rem; background: var(--spoonbill-2); color: var(--ink); transition: background-color 180ms ease, color 180ms ease; }
+.teams button:hover { background: var(--spoonbill-3); }
+.teams button[aria-selected="true"] { background: var(--ink); color: var(--spoonbill); }
+/* a small hand-drawn icon for each team; the chosen team's icon draws itself in */
+.teams .team-ico { flex: none; display: block; width: 1.9rem; height: 1.9rem; }
+.team-ico .tp { fill: none; stroke: currentColor; stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.teams button[aria-selected="true"] .team-ico .tp { animation: team-draw 700ms cubic-bezier(.65, 0, .35, 1) both; }
+@keyframes team-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .teams button[aria-selected="true"] .team-ico .tp { animation: none; } }
+.picker-note { margin-top: 1.5rem; font-size: var(--step-small); color: var(--spoonbill-ink); }
+.exchange { min-height: 34rem; }
+.exchange-step + .exchange-step { margin-top: 1.75rem; }
+.exchange-step > p:first-child { font-weight: 600; }
+.call { margin-top: .6rem; padding: 1.1rem 1.3rem; background: var(--spoonbill-wash); font-size: var(--step-lead); line-height: 1.35; max-width: none; }
+.call::before { content: "\201C"; }
+.call::after { content: "\201D"; }
+.response { margin-top: .6rem; max-width: 52ch; }
+.result-panel { margin-top: .6rem; background: var(--ink); color: var(--spoonbill); padding: 1.25rem 1.4rem; font-size: var(--step-lead); line-height: 1.35; }
+.picker-cta { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; }
+.picker-cta p { font-weight: 600; }
+
+/* work */
+.work { padding: var(--section) var(--margin); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2rem, 4vw, 4rem); }
+.work-head { grid-column: 1 / -1; }
+.work-head p { margin-top: 1rem; }
+.ledger li + li { margin-top: .25rem; }
+.row { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: .2rem 1.25rem; align-items: center; padding: .9rem 1rem; text-decoration: none; transition: background-color 180ms ease; }
+.row:hover, .row.is-on { background: var(--white-2); }
+.row-thumb { grid-row: 1 / 4; aspect-ratio: 4 / 3; background: var(--white-2); overflow: hidden; }
+.row-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.row .name { font-size: var(--step-lead); font-weight: 600; line-height: 1.2; }
+.row .kind { grid-column: 2; color: var(--ink-soft); font-size: var(--step-small); }
+.row .taught { grid-column: 2; margin-top: .35rem; font-size: var(--step-small); line-height: 1.45; max-width: 52ch; }
+.row .go { grid-column: 3; grid-row: 1 / 4; font-size: var(--step-small); font-weight: 600; }
+.preview-frame { position: sticky; top: 2rem; }
+.preview figure { display: none; }
+.preview figure.is-on { display: block; }
+.preview .media { background: var(--white-2); aspect-ratio: 4 / 3; overflow: hidden; }
+.preview video { width: 100%; height: 100%; object-fit: contain; }
+.preview figcaption { margin-top: 1rem; max-width: 46ch; }
+.work-more { display: inline-block; margin-top: 1.5rem; padding-left: 1rem; }
+/* click ripple: faint code characters wake up in a ring around each click */
+.work { position: relative; isolation: isolate; }
+.work > :not(.ripple) { position: relative; z-index: 1; }
+.ripple { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+/* about */
+.about { background: var(--white-2); padding: var(--section) var(--margin); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(2rem, 5vw, 5rem); }
+.story p + p { margin-top: 1em; }
+.story { font-size: var(--step-lead); line-height: 1.42; }
+mark { background: var(--sun); color: var(--ink); padding: 0 .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.creds li { padding-block: .7rem; }
+.creds li + li { border-top: 0; }
+.creds b { display: block; }
+.creds span { font-size: var(--step-small); color: var(--ink-soft); }
+.strengths { margin-top: 2rem; }
+.strengths h3 { font-family: var(--font-text); font-weight: 600; font-size: var(--step-body); margin: 0; }
+.strengths p { margin: .25rem 0 .7rem; font-size: var(--step-small); color: var(--ink-soft); }
+.strengths ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem .6rem; }
+.strengths li { font-family: var(--font-hand); font-size: 1.3rem; line-height: 1; padding: .4rem .75rem .35rem; background: var(--white); border: 1.5px solid var(--ink); }
+.hire-note { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--paper-soft); font-size: var(--step-small); color: var(--ink-soft); }
+
+/* close */
+.close { background: var(--accent); padding: var(--section) var(--margin) clamp(3rem, 5vw, 4rem); }
+.close h2 { font-size: clamp(3rem, 1rem + 6.4vw, 8.5rem); max-width: 12ch; }
+.close .lead { margin-top: 1.5rem; max-width: 40ch; }
+.close-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem 1.75rem; align-items: center; }
+.close-actions .btn { background: var(--ink); color: var(--paper); }
+.close-actions .btn:hover { background: var(--sun); color: var(--ink); }
+.foot { background: var(--blackwater); color: var(--paper-soft); padding: 2rem var(--margin); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem; font-size: var(--step-small); }
+.foot ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: -.75rem; }
+.foot a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--paper); text-decoration: none; }
+.foot a:hover { text-decoration: underline; }
+
+
+/* field notes: loose ink doodles in the same hand as the sketchbook marks */
+.hand { font-family: var(--font-hand); }
+.doodle { display: block; width: 100%; height: auto; overflow: visible; filter: url(#wobble); }
+.pen { fill: none; stroke: #333333; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pen.thin { stroke-width: 2; }
+.pen.dash { stroke-width: 2.4; stroke-dasharray: 3 8; }
+.solid { fill: #333333; stroke: none; }
+.w-pink { fill: #fce3de; stroke: none; }
+.w-gulf { fill: var(--gulf); stroke: none; }
+.w-sun { fill: var(--sun); stroke: none; }
+.w-paper { fill: #fffbf6; stroke: none; }
+.w-green { fill: #c9efb4; stroke: none; }
+.w-pink, .w-gulf, .w-sun, .w-green { transform: translate(3px, 4px); }
+.doodle text { font-family: var(--font-hand); fill: #333333; }
+.graph { background-color: #fbfaf6; background-image: linear-gradient(rgba(10,10,10,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(10,10,10,.055) 1px, transparent 1px); background-size: 18px 18px; }
+
+/* services: five cards, each with a small doodle */
+.svc-art { width: min(100%, 15rem); margin-bottom: .25rem; }
+/* the sketch and the card's links share a wrapper so the stacked cards can pin them to the left column; elsewhere it disappears and the sketch leads the card */
+.svc-act { display: contents; }
+.svc-act .svc-art { order: -1; }
+.svc .ticks { display: grid; gap: .35rem; }
+.svc .ticks li { position: relative; padding-left: 1.6rem; }
+.svc .ticks li::before { content: "\2713"; position: absolute; left: 0; top: -.15em; font-family: var(--font-hand); font-size: 1.35rem; color: var(--ink); }
+.svc .svc-cta, .svc .svc-proof { align-self: flex-start; }
+.svc-proof { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.svc-feature { background: var(--sun); }
+.svc-flag { align-self: flex-start; justify-self: start; width: fit-content; max-width: 100%; margin: 0 0 -.45rem; padding: .12rem .55rem .16rem; background: var(--ink); color: var(--sun); font-family: var(--font-hand); font-size: 1.3rem; line-height: 1.15; }
+.svc-for { margin-top: -.45rem; max-width: 36ch; font-size: var(--step-small); color: var(--ink-soft); }
+/* an odd last card spans the two-column grid instead of sitting alone in half of it */
+.svc-list > .svc:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* how we start: a short strip above the five offers */
+.how { display: grid; grid-template-columns: minmax(11rem, 16rem) minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2.75rem); align-items: start; margin-bottom: clamp(2.25rem, 4vw, 3.5rem); padding-bottom: clamp(1.75rem, 3vw, 2.5rem); border-bottom: 2px solid var(--ink); }
+.how .h2 { font-size: clamp(1.75rem, 1rem + 1.8vw, 2.75rem); }
+.how-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.15rem, 2.4vw, 2rem); }
+.how-steps li { border-top: 3px solid var(--ink); padding-top: .75rem; }
+.how-title { font-weight: 600; margin-bottom: .35rem; }
+.how-n { display: inline-block; margin-right: .35rem; font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; line-height: 1; letter-spacing: .02em; }
+.how-steps p { max-width: 36ch; }
+#ai-architect { scroll-margin-top: 1.5rem; }
+
+/* services: stacking cards on wide screens (armed by script; the grid above is the fallback) */
+.svc-n { display: none; }
+.svc-stack.is-armed { --top: 6.5rem; --run: 58svh; height: calc(var(--stage-h) + (var(--n) - 1) * var(--run)); margin-bottom: calc(-1 * var(--tuck, 0px)); }
+.svc-stack.is-armed .svc-stage { position: sticky; top: var(--top); height: var(--stage-h); overflow: hidden; margin-top: -1.5rem; padding-top: 1.5rem; -webkit-mask-image: linear-gradient(to bottom, #000 var(--fade, calc(100% - 7rem)), transparent); mask-image: linear-gradient(to bottom, #000 var(--fade, calc(100% - 7rem)), transparent); }
+.svc-stack.is-armed .svc-list { display: block; position: relative; height: 100%; }
+.svc-stack.is-armed .svc { position: absolute; left: 0; right: 0; top: 0; display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); grid-template-rows: repeat(4, auto) 1fr; gap: 0 clamp(2rem, 4vw, 4.5rem); align-content: start; clip-path: inset(-4rem -4rem var(--clip, -4rem) -4rem); padding: clamp(2rem, 3vw, 2.75rem); transform-origin: 50% 0; transform: translateY(var(--y, 0px)) scale(var(--s, 1)); box-shadow: 0 -1px 0 rgba(10, 10, 10, .08), 0 -1.25rem 2.5rem -1.75rem rgba(10, 10, 10, .45); will-change: transform; }
+.svc-stack.is-armed .svc > * { grid-column: 2; margin-top: 1rem; }
+.svc-stack.is-armed .svc > h3, .svc-stack.is-armed .svc > .svc-n, .svc-stack.is-armed .svc > .svc-flag { margin-top: 0; }
+.svc-stack.is-armed .svc > .svc-flag + h3 { margin-top: .4rem; }
+.svc-stack.is-armed .svc > .svc-for { margin-top: .3rem; }
+.svc-stack.is-armed .svc .tags { margin-top: 1rem; padding-top: 0; }
+.svc-stack.is-armed .svc-n { display: block; grid-column: 1; grid-row: 1; margin: 0; font-size: var(--step-small); font-weight: 600; letter-spacing: .06em; }
+.svc-stack.is-armed .svc-n span { font-weight: 400; color: var(--ink-soft); }
+.svc-stack.is-armed .svc > .svc-act { grid-column: 1; grid-row: 2 / -1; display: flex; flex-direction: column; align-items: flex-start; align-self: start; margin-top: 1.25rem; }
+.svc-stack.is-armed .svc-act .svc-art { width: 100%; margin-bottom: .5rem; }
+.svc-stack.is-armed .svc-act .svc-for { margin-top: .25rem; }
+.svc-stack.is-armed .svc-act .tags { margin-top: .75rem; padding-top: 0; }
+.svc-stack.is-armed .svc p:not(.svc-n):not(.tags) { max-width: 60ch; }
+.svc-stack.is-armed .svc::after { content: ""; position: absolute; inset: 0; background: var(--ink); opacity: var(--dim, 0); pointer-events: none; }
+
+/* learning I've designed */
+.designed { padding: var(--section) var(--margin); background: var(--spoonbill-wash); }
+.designed-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.designed-head .lead { margin-top: 1.25rem; max-width: 40ch; }
+.des-all { margin-top: .5rem; }
+.des-all .tlink { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.picks { padding: var(--section) var(--margin); }
+.pick-list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .75rem; max-width: 46rem; }
+.pick-list .tlink, .picks-all .tlink { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.picks-all { margin-top: 1rem; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.card { background: var(--white); display: flex; flex-direction: column; }
+.card-art { aspect-ratio: 8 / 5; padding: clamp(.6rem, 1.2vw, 1rem); border-bottom: 2px solid var(--ink); }
+.card-art .doodle { width: 100%; height: 100%; }
+.card-body { padding: clamp(1.25rem, 2vw, 1.75rem); display: flex; flex-direction: column; gap: .8rem; flex: 1; }
+.card h3 { font-size: var(--step-lead); font-weight: 600; line-height: 1.2; }
+.card-label { font-size: var(--step-small); line-height: 1.4; color: var(--ink-soft); }
+.facts { display: grid; gap: .45rem; font-size: var(--step-small); line-height: 1.45; }
+.facts b { font-weight: 600; }
+.card .tlink { margin-top: auto; padding-top: .35rem; align-self: flex-start; display: inline-flex; align-items: center; min-height: 2.75rem; }
+/* learning cards: they slide up and stack as you scroll on wide screens (armed by script; the grid above is the fallback) */
+.cs-stack.is-armed { --top: 6.5rem; --run: 45svh; height: calc(var(--stage-h) + (var(--n) - 1) * var(--run)); margin-bottom: calc(-1 * var(--tuck, 0px)); }
+.cs-stack.is-armed .cs-stage { position: sticky; top: var(--top); height: var(--stage-h); overflow: hidden; margin-top: -1.5rem; padding-top: 1.5rem; -webkit-mask-image: linear-gradient(to bottom, #000 var(--fade, calc(100% - 7rem)), transparent); mask-image: linear-gradient(to bottom, #000 var(--fade, calc(100% - 7rem)), transparent); }
+.cs-stack.is-armed .cards { display: block; position: relative; height: 100%; }
+.cs-stack.is-armed .card { position: absolute; left: 0; right: 0; top: 0; display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); clip-path: inset(-4rem -4rem var(--clip, -4rem) -4rem); transform-origin: 50% 0; transform: translateY(var(--y, 0px)) scale(var(--s, 1)); box-shadow: 0 -1px 0 rgba(10, 10, 10, .08), 0 -1.25rem 2.5rem -1.75rem rgba(10, 10, 10, .45); will-change: transform; }
+.cs-stack.is-armed .card-art { aspect-ratio: auto; align-self: stretch; border-bottom: 0; border-right: 2px solid var(--ink); }
+.cs-stack.is-armed .card-body { padding: clamp(1.5rem, 2.4vw, 2.25rem); }
+.cs-stack.is-armed .card::after { content: ""; position: absolute; inset: 0; background: var(--ink); opacity: var(--dim, 0); pointer-events: none; }
+
+/* builds: drawn thumbs and image previews */
+.row-thumb.graph { display: grid; place-items: center; padding: .35rem; }
+.preview .media img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.preview .media.graph { display: grid; place-items: center; padding: 1.5rem; }
+.row-demo { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; margin: -.55rem 0 .2rem calc(1rem + 120px + 1.25rem); font-size: var(--step-small); font-weight: 600; color: var(--ink); text-decoration: none; }
+.row-demo svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; transition: transform 160ms ease; }
+.row-demo svg path { fill: var(--sun); }
+.row-demo:hover { text-decoration: underline; text-underline-offset: .2em; }
+.row-demo:hover svg { transform: rotate(-8deg) scale(1.08); }
+@media (prefers-reduced-motion: reduce) { .row-demo svg { transition: none; } .row-demo:hover svg { transform: none; } }
+
+@media (max-width: 1000px) {
+  .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quote-lead { grid-row: auto; }
+  .quotes, .services-head, .picker, .about, .fit-body, .how, .how-steps { grid-template-columns: minmax(0, 1fr); }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .hero-me { margin-top: 2.25rem; display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1.1rem; align-items: center; max-width: 34rem; }
+  .hero-me figcaption { margin-top: 0; }
+  .work { grid-template-columns: minmax(0, 1fr); }
+  .preview { display: none; }
+  .row.is-on { background: transparent; }
+  .row:hover { background: var(--white-2); }
+}
+@media (max-width: 640px) {
+  .bar { flex-wrap: wrap; row-gap: 0; }
+  .bar ul { width: 100%; justify-content: space-between; gap: .5rem; }
+  .hero h1 { font-size: 11.5vw; }
+  .svc-list, .cards { grid-template-columns: minmax(0, 1fr); }
+  .row-demo { margin-left: calc(88px + 1.25rem); }
+  .row { grid-template-columns: 88px minmax(0, 1fr); padding-inline: 0; }
+  .row .go { display: none; }
+  .row-thumb { grid-row: 1 / 4; align-self: start; }
+  .work-more { padding-left: 0; }
+  .close h2 { font-size: 11.5vw; }
+  .pin { left: 0; right: 0; bottom: 0; justify-content: center; padding-bottom: calc(.85rem + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -1px 0 rgba(10, 10, 10, .18); }
+  .foot { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* home, Dec 2026: one idea per screen, one ask. Two offers replace the five cards (those moved to /services/). */
+.offers { padding: var(--section) var(--margin); }
+.offers-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: end; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.offers .svc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.offers .svc p { max-width: 46ch; }
+.offer-for { font-size: var(--step-small); font-weight: 600; color: var(--ink-soft); }
+.offer-start { margin-top: auto; padding-top: 1rem; border-top: 2px solid var(--ink); }
+.offers-more { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: .5rem 2rem; }
+.offers-more .tlink { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.hero-intro { margin-top: 1.75rem; max-width: 44ch; }
+.hero-intro + .hero-intro { margin-top: 1rem; }
+.hero-hook { font-size: clamp(1.4rem, 1.05rem + 1.2vw, 2.1rem); line-height: 1.3; font-weight: 600; max-width: 30ch; }
+.stats .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 52rem; }
+.designed .cards { margin-top: 0; }
+@media (max-width: 1000px) { .offers-head, .offers .svc-list { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .stats .nums { grid-template-columns: minmax(0, 1fr); } }
+
+/* services page: the detail that used to sit on the home page (Dec 2026) */
+.hero-solo { grid-template-columns: minmax(0, 1fr); }
+.hero-solo h1 { max-width: 20ch; }
+.advisory { padding: var(--section) var(--margin) 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 4rem); }
+.advisory p + p { margin-top: 1rem; }
+.proof .nums { margin-bottom: var(--section); }
+@media (max-width: 1000px) { .advisory { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- shared field-notes pen: a wobble filter so every doodle looks hand drawn (per the owl spec sheet) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="wobble" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/>
+    </filter>
+  </defs>
+</svg>
+
+
+<nav class="bar" aria-label="Main">
+  <a class="mark" href="/">Ligaya Beebe</a>
+  <ul>
+    <li><a href="/#services">Services</a></li>
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a class="tlink bar-book" href="https://calendly.com/ligaya-b/chat?utm_source=lbeebe.com&amp;utm_medium=website&amp;utm_campaign=services&amp;utm_content=nav" target="_blank" rel="noopener">Book a call</a></li>
+  </ul>
+</nav>
+
+<main id="main">
+
+<header class="hero hero-solo">
+  <div>
+    <h1 class="display">AI training and implementation services</h1>
+    <p class="hero-intro lead">Two tracks: AI Advisory for Owners &amp; CEOs, and AI Implementation and Training for teams. Priced by the project or by the month, not by the hour.</p>
+    <div class="hero-actions">
+      <a class="btn" href="https://calendly.com/ligaya-b/chat?utm_source=lbeebe.com&amp;utm_medium=website&amp;utm_campaign=services&amp;utm_content=hero" target="_blank" rel="noopener">Book a free 30-minute call</a>
+    </div>
+  </div>
+</header>
+
+<section class="fit" aria-labelledby="fit-h">
+  <div class="fit-body">
+  <h2 class="h2 display" id="fit-h">Who trains non-technical teams to use AI?</h2>
+  <div>
+    <p class="lead">L.&nbsp;Beebe, LLC is my AI training practice for small and mid-sized companies and nonprofits: I teach non-technical teams to apply tools like Claude and ChatGPT to the workflows they already run. I do this through hands-on workshops, custom agent builds, AI tool setup and fractional AI program leadership.</p>
+    <p>I’m a good fit if your engineers already use AI and the rest of the company doesn’t. I don’t build production software, but I’ll set up and run the AI tools your team relies on. If you bought licenses and can’t tell whether anyone uses them, <a href="/implementation/">that’s exactly where I start</a>.</p>
+  </div>
+  </div>
+</section>
+
+<section class="advisory" id="advisory" aria-labelledby="adv-h">
+  <h2 class="h2 display" id="adv-h">AI Advisory for Owners &amp; CEOs</h2>
+  <div>
+    <p class="lead">For owners, founders and CEOs: one-on-one advisory and coaching to decide where AI fits, what to buy and what to skip, and a sounding board for tool decisions.</p>
+    <p>It’s its own offer, and owners who want their teams set up can move into implementation.</p>
+  </div>
+</section>
+
+<section class="services" id="implementation-training" aria-labelledby="svc-h">
+  <section class="how" aria-labelledby="how-h">
+    <h2 class="h2 display" id="how-h">How we start</h2>
+    <ol class="how-steps">
+      <li>
+        <p class="how-title"><span class="how-n" aria-hidden="true">1</span> A free 30-minute call</p>
+        <p>We talk about where your team is and what would help.</p>
+      </li>
+      <li>
+        <p class="how-title"><span class="how-n" aria-hidden="true">2</span> The AI Opportunity Session</p>
+        <p>A 2-hour session. $700, credited to your program if you continue.</p>
+      </li>
+      <li>
+        <p class="how-title"><span class="how-n" aria-hidden="true">3</span> The program</p>
+        <p>Built for your team. Most programs begin with training.</p>
+      </li>
+    </ol>
+  </section>
+  <div class="services-head">
+    <div><h2 class="h2 display" id="svc-h">AI Implementation and Training</h2></div>
+    <p class="lead">Five ways in. Start with one, and add another when your team is ready.</p>
+  </div>
+  <div class="svc-stack">
+  <div class="svc-stage">
+  <ul class="svc-list">
+    <li class="svc svc-feature"><p class="svc-n" aria-hidden="true">01 <span>/ 05</span></p><h3 class="display">Set up the tools</h3><p>I set up and run testing workspaces for your team in Copilot, ChatGPT or Claude, so people can try AI on their real work within your IT team’s guidelines.</p><ul class="ticks"><li>Accounts, seats and named-user access, handled</li><li>Admin settings configured to match your policies</li><li>Testing accounts kept apart from your main systems, set up in your tenant or held by me, whichever your IT team prefers</li><li>Training included, so people use the seats you pay for</li></ul><div class="svc-act"><svg class="doodle svc-art" viewBox="0 0 240 120" aria-hidden="true" focusable="false">
+<rect class="w-paper" x="30" y="12" width="128" height="96" rx="6"/><rect class="pen" x="30" y="12" width="128" height="96" rx="6"/>
+<path class="pen thin" d="M44 36 h44 M44 60 h36 M44 84 h40"/>
+<rect class="w-sun" x="104" y="28" width="38" height="16" rx="8"/><rect class="pen thin" x="104" y="28" width="38" height="16" rx="8"/><circle class="w-paper" cx="134" cy="36" r="6"/><circle class="pen thin" cx="134" cy="36" r="6"/>
+<rect class="w-pink" x="104" y="52" width="38" height="16" rx="8"/><rect class="pen thin" x="104" y="52" width="38" height="16" rx="8"/><circle class="w-paper" cx="134" cy="60" r="6"/><circle class="pen thin" cx="134" cy="60" r="6"/>
+<rect class="w-gulf" x="104" y="76" width="38" height="16" rx="8"/><rect class="pen thin" x="104" y="76" width="38" height="16" rx="8"/><circle class="w-paper" cx="134" cy="84" r="6"/><circle class="pen thin" cx="134" cy="84" r="6"/>
+<circle class="w-sun" cx="200" cy="40" r="15"/><circle class="pen" cx="200" cy="40" r="15"/><circle class="pen thin" cx="200" cy="40" r="5"/>
+<path class="pen" d="M200 55 V108 M200 88 h11 M200 100 h8"/>
+</svg><a class="tlink svc-proof" href="/implementation/">See how implementation works</a><p class="svc-for">If your team is ready to test AI tools and your IT team wants a hand setting them up.</p><p class="tags">Microsoft 365 Copilot, ChatGPT Business and Claude Team.</p></div></li>
+    <li class="svc"><p class="svc-n" aria-hidden="true">02 <span>/ 05</span></p><h3 class="display">Train the team</h3><p>Custom workshops for non-technical teams, online or in person, as a cohort or 1:1.</p><ul class="ticks"><li>Hands on the keyboard from the first session</li><li>Built on your team’s actual work</li><li>Real time to experiment, because curiosity is what keeps people using these tools</li><li>A recorded training library, so new hires get trained too</li></ul><div class="svc-act"><svg class="doodle svc-art" viewBox="0 0 240 120" aria-hidden="true" focusable="false">
+<rect class="w-sun" x="70" y="10" width="100" height="64"/><rect class="pen" x="70" y="10" width="100" height="64"/>
+<path class="pen thin" d="M84 64 l16 -14 l14 8 l20 -18 l20 6"/>
+<path class="pen" d="M100 74 l-12 32 M140 74 l12 32"/>
+<circle class="w-paper" cx="32" cy="70" r="11"/><circle class="pen" cx="32" cy="70" r="11"/><path class="pen" d="M12 112 q20 -32 40 0"/>
+<circle class="w-paper" cx="208" cy="70" r="11"/><circle class="pen" cx="208" cy="70" r="11"/><path class="pen" d="M188 112 q20 -32 40 0"/>
+</svg><a class="tlink svc-proof" href="#start">See how a first session goes</a><p class="svc-for">If you want a workshop or a recorded library for one team.</p><p class="tags">Copilot, ChatGPT, Claude and Gemini.</p></div></li>
+    <li class="svc"><p class="svc-n" aria-hidden="true">03 <span>/ 05</span></p><h3 class="display">Run the program</h3><p>A fractional lead for your AI adoption: curriculum, rollout, peer champions and measurement.</p><ul class="ticks"><li>A rollout plan and curriculum for each team</li><li>Training is how it’s delivered</li><li>Peer champions and communities of practice that keep learning going after launch</li><li>Measurement that shows who is actually using the tools</li><li>An acceptable-use policy and approved tool list your compliance team can sign off on</li></ul><div class="svc-act"><svg class="doodle svc-art" viewBox="0 0 240 120" aria-hidden="true" focusable="false">
+<path class="pen dash" d="M10 104 C50 104 56 72 98 74 S160 44 228 30"/>
+<path class="pen" d="M34 102 V70"/><path class="w-sun" d="M34 70 h24 l-7 8 l7 8 h-24 z"/><path class="pen thin" d="M34 70 h24 l-7 8 l7 8 h-24"/>
+<path class="pen" d="M108 72 V40"/><path class="w-pink" d="M108 40 h24 l-7 8 l7 8 h-24 z"/><path class="pen thin" d="M108 40 h24 l-7 8 l7 8 h-24"/>
+<path class="pen" d="M198 36 V6"/><path class="w-gulf" d="M198 6 h24 l-7 8 l7 8 h-24 z"/><path class="pen thin" d="M198 6 h24 l-7 8 l7 8 h-24"/>
+</svg><a class="tlink svc-proof" href="/#ai-architect">See a cohort I ran</a><p class="tags">PMP. Custom, starting with the $700 Opportunity Session.</p></div></li>
+    <li class="svc"><p class="svc-n" aria-hidden="true">04 <span>/ 05</span></p><h3 class="display">Build the course</h3><p>You have the expertise and the content. I turn it into a course people finish.</p><ul class="ticks"><li>Outcomes first</li><li>Practice in every lesson</li><li>Async that works without a live session</li><li>Built in your platform, so you own it when I’m done</li></ul><div class="svc-act"><svg class="doodle svc-art" viewBox="0 0 240 120" aria-hidden="true" focusable="false">
+<rect class="w-gulf" x="62" y="20" width="72" height="88" transform="rotate(-7 98 64)"/><rect class="pen" x="62" y="20" width="72" height="88" transform="rotate(-7 98 64)"/>
+<rect class="w-paper" x="80" y="12" width="72" height="92"/><rect class="pen" x="80" y="12" width="72" height="92"/>
+<rect class="pen thin" x="90" y="26" width="10" height="10"/><path class="pen thin" d="M106 31 h36"/><path class="pen" d="M91 30 l4 4 l7 -9"/>
+<rect class="pen thin" x="90" y="46" width="10" height="10"/><path class="pen thin" d="M106 51 h30"/><path class="pen" d="M91 50 l4 4 l7 -9"/>
+<rect class="pen thin" x="90" y="66" width="10" height="10"/><path class="pen thin" d="M106 71 h34"/><path class="pen" d="M91 70 l4 4 l7 -9"/>
+<rect class="pen thin" x="90" y="86" width="10" height="10"/><path class="pen thin" d="M106 91 h26"/>
+<path class="pen" d="M196 110 V30"/><path class="w-pink" d="M196 30 h34 l-9 10 l9 10 h-34 z"/><path class="pen thin" d="M196 30 h34 l-9 10 l9 10 h-34"/>
+</svg><a class="tlink svc-proof" href="/#designed">See courses I’ve designed</a><p class="tags">M.S. in Education. Nine years designing education programs, using ADDIE.<br>Articulate Rise, LearnWorlds, Canvas, HighLevel, SCORM and teacher-ready files.</p></div></li>
+    <li class="svc"><p class="svc-n" aria-hidden="true">05 <span>/ 05</span></p><h3 class="display">Build the agent</h3><p>Lightweight workflows and agents that fit how your team already works, delivered with the training to run them.</p><ul class="ticks"><li>Built around a task your team already does</li><li>Stress-tested before your team relies on it</li><li>Training included, so your team learns to run and change it</li><li>For deeper technical builds, I partner with Yong Tian, my 10xJobs co-founder and an experienced engineer</li></ul><div class="svc-act"><svg class="doodle svc-art" viewBox="0 0 240 120" aria-hidden="true" focusable="false">
+<path class="w-paper" d="M14 32 h38 l12 12 v50 h-50 z"/><path class="pen" d="M14 32 h38 l12 12 v50 h-50 z M52 32 v12 h12"/>
+<path class="pen thin" d="M22 58 h32 M22 68 h26 M22 78 h30"/>
+<path class="pen" d="M74 66 h22 M90 60 l6 6 l-6 6"/>
+<rect class="w-pink" x="106" y="38" width="56" height="58" rx="8"/><rect class="pen" x="106" y="38" width="56" height="58" rx="8"/>
+<circle class="solid" cx="123" cy="60" r="4"/><circle class="solid" cx="145" cy="60" r="4"/><path class="pen thin" d="M124 76 q10 8 20 0"/>
+<path class="pen" d="M134 38 v-12"/><circle class="pen thin" cx="134" cy="21" r="5"/>
+<path class="pen" d="M170 66 h22 M186 60 l6 6 l-6 6"/>
+<circle class="w-gulf" cx="216" cy="66" r="17"/><circle class="pen" cx="216" cy="66" r="17"/><path class="pen" d="M207 66 l6 7 l12 -14"/>
+</svg><a class="tlink svc-proof" href="/#work">See what I’ve built</a><p class="tags">Certified AI agent builder (MindStudio Level 3). Claude, ChatGPT, Codex, NotebookLM.</p></div></li>
+  </ul>
+  </div>
+  </div>
+</section>
+
+<section class="picker" id="start" aria-labelledby="pick-h">
+  <div>
+    <h2 class="h2 display" id="pick-h">Which team is stuck?</h2>
+    <p class="picker-intro lead">Pick one to see how I’d start.</p>
+    <div class="teams" role="tablist" aria-label="Teams">
+      <button role="tab" id="t-help" aria-selected="true" aria-controls="p-help"><svg class="doodle team-ico" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path pathLength="1" class="tp" d="M16 46 V38 C16 22 28 12 40 12 C52 12 64 22 64 38 V46"/><rect pathLength="1" class="tp" x="10" y="40" width="12" height="20" rx="4"/><rect pathLength="1" class="tp" x="58" y="40" width="12" height="20" rx="4"/><path pathLength="1" class="tp" d="M64 60 C64 68 56 71 46 71"/><circle pathLength="1" class="tp" cx="42" cy="71" r="3"/></svg><span>Help desk</span></button>
+      <button role="tab" id="t-impl" aria-selected="false" aria-controls="p-impl" tabindex="-1"><svg class="doodle team-ico" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path pathLength="1" class="tp" d="M56 12 C44 8 34 18 38 28 L14 52 C9 57 16 66 21 61 L45 37 C55 41 66 34 64 22 L56 28 L50 22 Z"/><circle pathLength="1" class="tp" cx="18" cy="57" r="1.5"/></svg><span>Onboarding</span></button>
+      <button role="tab" id="t-ops" aria-selected="false" aria-controls="p-ops" tabindex="-1"><svg class="doodle team-ico" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><rect pathLength="1" class="tp" x="18" y="14" width="44" height="56" rx="3"/><rect pathLength="1" class="tp" x="30" y="8" width="20" height="10" rx="2"/><path pathLength="1" class="tp" d="M26 33 l5 5 l9 -10 M46 34 H56"/><path pathLength="1" class="tp" d="M26 51 l5 5 l9 -10 M46 52 H56"/></svg><span>Operations</span></button>
+      <button role="tab" id="t-mkt" aria-selected="false" aria-controls="p-mkt" tabindex="-1"><svg class="doodle team-ico" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path pathLength="1" class="tp" d="M12 34 H24 L54 18 V62 L24 46 H12 Z"/><path pathLength="1" class="tp" d="M20 46 L24 62 H30 L29 46"/><path pathLength="1" class="tp" d="M62 30 C67 34 67 46 62 50 M68 22 C77 30 77 50 68 58"/></svg><span>Marketing</span></button>
+      <button role="tab" id="t-lead" aria-selected="false" aria-controls="p-lead" tabindex="-1"><svg class="doodle team-ico" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><path pathLength="1" class="tp" d="M30 70 V12"/><path pathLength="1" class="tp" d="M30 14 C42 8 50 20 62 14 V36 C50 42 42 30 30 36"/><path pathLength="1" class="tp" d="M8 70 C26 61 54 61 72 70"/></svg><span>Leadership</span></button>
+    </div>
+    <p class="picker-note">Illustrative examples of how a first session might go.</p>
+  </div>
+  <div class="exchange">
+    <div role="tabpanel" id="p-help" aria-labelledby="t-help">
+      <div class="exchange-step"><p>What I hear first</p><p class="call">I pasted a ticket into ChatGPT once. It made up a refund policy.</p></div>
+      <div class="exchange-step"><p>Session one</p><p class="response">We take twenty real tickets and build a reply assistant that only answers from your own help-center articles. Everyone leaves with it running.</p></div>
+      <div class="exchange-step"><p>A month later</p><p class="result-panel">First drafts come from the assistant, people check them against policy, and the saved time goes to the tickets that need a human.</p></div>
+    </div>
+    <div role="tabpanel" id="p-impl" aria-labelledby="t-impl" hidden>
+      <div class="exchange-step"><p>What I hear first</p><p class="call">Every kickoff, I rewrite the same project plan from a sales call I wasn’t on.</p></div>
+      <div class="exchange-step"><p>Session one</p><p class="response">We turn three past kickoff calls into a template, then build a prompt that drafts the plan from a transcript, with open questions flagged.</p></div>
+      <div class="exchange-step"><p>A month later</p><p class="result-panel">New projects start from a draft the team trusts, and the kickoff hour goes to the customer.</p></div>
+    </div>
+    <div role="tabpanel" id="p-ops" aria-labelledby="t-ops" hidden>
+      <div class="exchange-step"><p>What I hear first</p><p class="call">Our SOPs live in six places, and three of them are wrong.</p></div>
+      <div class="exchange-step"><p>Session one</p><p class="response">We pick the process everyone complains about, let AI interview the person who actually does it, and turn the transcript into a living SOP.</p></div>
+      <div class="exchange-step"><p>A month later</p><p class="result-panel">The team keeps a notebook of its own processes and asks it before asking each other.</p></div>
+    </div>
+    <div role="tabpanel" id="p-mkt" aria-labelledby="t-mkt" hidden>
+      <div class="exchange-step"><p>What I hear first</p><p class="call">Everything AI writes for us sounds like everyone else.</p></div>
+      <div class="exchange-step"><p>Session one</p><p class="response">We build a voice guide from your ten best pieces, then an agent that drafts in that voice and flags generic phrasing.</p></div>
+      <div class="exchange-step"><p>A month later</p><p class="result-panel">Drafts arrive sounding like you, and the team spends its hours on ideas.</p></div>
+    </div>
+    <div role="tabpanel" id="p-lead" aria-labelledby="t-lead" hidden>
+      <div class="exchange-step"><p>What I hear first</p><p class="call">We bought the licenses. I can’t tell if anyone uses them.</p></div>
+      <div class="exchange-step"><p>Session one</p><p class="response">We map who uses what, where the worry is, and which three workflows pay back first. You leave with a 90-day adoption plan.</p></div>
+      <div class="exchange-step"><p>A month later</p><p class="result-panel">A program with owners, peer champions in each team, and a number you can report upward.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="proof" aria-labelledby="proof-h">
+  <h2 class="sr-only" id="nums-h">Results</h2>
+  <div class="nums">
+    <div class="num"><strong class="display">27%</strong><p>fewer support requests after an onboarding redesign across eight countries.</p></div>
+    <div class="num"><strong class="display">96%</strong><p>satisfaction across the 2025 AI Architect Program, with zero paid marketing.</p></div>
+    <div class="num"><strong class="display">200+</strong><p>professionals trained as of October 2026, most of whom would never call themselves technical.</p></div>
+    <div class="num"><strong class="display">$8M+</strong><p>in grant funding and renewals for State Department-funded programs in 12+ countries.</p></div>
+  </div>
+  <h2 class="proof-h display" id="proof-h">What participants say</h2>
+  <div class="quotes" id="quotes">
+    <figure class="quote"><blockquote>“I use ChatGPT and that’s about it. This is the first time I’ve ever gone in. I didn’t know that you could create AI agents.”</blockquote><figcaption>Marketing team member, Clear Digital Labs AI bootcamp pilot</figcaption></figure>
+    <figure class="quote"><blockquote>“[By] the capstone, I knew exactly what this is going to do and what this is going to streamline and automate.”</blockquote><figcaption>Marketing team member, Clear Digital Labs pilot</figcaption></figure>
+    <figure class="quote"><blockquote>“Super clear explanation and demos too, absolutely feel more confident in agent vs. workflow.”</blockquote><figcaption>AI Architect Program participant</figcaption></figure>
+  </div>
+  <button type="button" class="more-quotes" aria-controls="quotes" aria-expanded="false">Show one more quote</button>
+  <p class="partners"><b>Worked with:</b> iEARN-USA, State Department-funded exchanges, Clear Digital Labs, Never Search Alone, 10xJobs, universities in Qinghai, New York City public schools.</p>
+</section>
+
+<section class="close" aria-labelledby="close-h">
+  <h2 class="display" id="close-h">Tell me about <span class="ink-wrap ink-under" id="close-ink">your team<svg class="ink" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M4 12 C 70 5, 170 4, 296 8"/><path pathLength="1" d="M34 17 C 110 12, 200 12, 272 14"/></svg></span></h2>
+  <p class="lead">A free 30-minute call about where your team is and what would help. No pitch deck.</p>
+  <div class="close-actions">
+    <a class="btn" href="https://calendly.com/ligaya-b/chat?utm_source=lbeebe.com&amp;utm_medium=website&amp;utm_campaign=services&amp;utm_content=footer" target="_blank" rel="noopener">Book a free 30-minute call</a>
+    <a class="tlink" href="https://www.linkedin.com/in/ligaya-beebe/" target="_blank" rel="noopener">Or message me on LinkedIn</a>
+    <a class="tlink" href="mailto:me@lbeebe.com">Or email me@lbeebe.com</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>© 2026 L.&nbsp;Beebe, LLC, Estero, Florida. Updated <time datetime="2026-12-23">December 23, 2026</time>.</p>
+  <ul>
+    <li><a href="/services/">Services</a></li>
+    <li><a href="/portfolio/">Portfolio</a></li>
+    <li><a href="/implementation/">Implementation</a></li>
+    <li><a href="https://10xjobs.co/" target="_blank" rel="noopener">10xJobs</a></li>
+    <li><a href="https://github.com/1beebe" target="_blank" rel="noopener">GitHub</a></li>
+    <li><a href="/llms.txt">For AI agents</a></li>
+    <li><a href="https://share.google/yvxJ38c38Kt9C4pcQ" rel="noopener">See L. Beebe LLC on Google</a></li>
+    <li><a href="#main">Back to top</a></li>
+  </ul>
+</footer>
+
+<script>
+// quotes: on phones, show two and let people open the rest
+(() => {
+  const btn = document.querySelector('.more-quotes'), q = document.getElementById('quotes');
+  if (!btn || !q) return;
+  btn.addEventListener('click', () => { const open = q.classList.toggle('open'); btn.setAttribute('aria-expanded', open); btn.textContent = open ? 'Show fewer' : 'Show one more quote'; });
+})();
+
+// team picker
+(() => {
+  const tabs = [...document.querySelectorAll('.teams [role=tab]')];
+  const pick = (tab, focus) => {
+    tabs.forEach(t => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
+    if (focus) tab.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); } });
+  });
+})();
+
+// ink mark: close underline on arrival
+(() => {
+  const draw = el => el && el.querySelector('.ink').classList.add('drawn');
+  if (!('IntersectionObserver' in window)) { draw(document.getElementById('close-ink')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); draw(e.target); }), { rootMargin: '0px 0px -25% 0px' });
+  io.observe(document.getElementById('close-ink'));
+})();
+</script>
+
+</body>
+</html>
