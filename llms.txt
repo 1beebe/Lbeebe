@@ -6,7 +6,7 @@ Base URL: https://lbeebe.com/
 
 The best way to work with Ligaya is a free 30-minute call: [book a free 30-minute call](https://calendly.com/ligaya-b/chat)
 
-Last updated: 2026-12-15
+Last updated: 2026-12-23
 
 ### At a glance
 
@@ -43,6 +43,11 @@ A good fit when a company's engineers already use AI and the rest of the staff d
 - "Super clear explanation and demos too, absolutely feel more confident in agent vs. workflow." (AI Architect Program participant)
 
 ### Services
+
+She offers two tracks, listed in full at [lbeebe.com/services](https://lbeebe.com/services/):
+
+- AI Advisory for Owners & CEOs: One-on-one advisory and coaching for owners, founders and CEOs to decide where AI fits, what to buy and what to skip, and a sounding board for tool decisions. Owners who want their teams set up can move into implementation.
+- AI Implementation and Training: For teams at small and mid-sized businesses and nonprofits. It starts with a free 30-minute call, then the AI Opportunity Session (2 hours, $700, credited to the program if the client continues). The loop she uses with teams: try, measure, report back, improve. It covers the five services below.
 
 - AI Tool Setup and Administration: Sets up and runs a team's AI workspaces in Microsoft 365 Copilot, ChatGPT Business or Claude Team: accounts, named-user access and admin settings, plus a separate testing workspace where the team can try AI on real work, within the IT team's guidelines. More at [lbeebe.com/implementation](https://lbeebe.com/implementation/).
 - AI Enablement & Training: Custom workshops for non-technical teams, online or in person, cohort or 1:1. Everyone is hands on the keyboard from the first session. Starts from the team's actual work and leaves real time to experiment, so people keep using the tools after the workshop ends. She can also deliver the same training as an asynchronous course on whatever L&D platform the team already uses.
